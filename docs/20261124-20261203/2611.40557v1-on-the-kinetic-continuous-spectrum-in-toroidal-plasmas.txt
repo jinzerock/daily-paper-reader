@@ -1,0 +1,3855 @@
+Title: On the kinetic continuous spectrum in toroidal plasmas
+
+URL Source: https://arxiv.org/pdf/2611.40557v1
+
+Published Time: Tue, 01 Dec 2026 05:07:16 GMT
+
+Number of Pages: 23
+
+Markdown Content:
+IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+# Journal Name 
+
+> PAPER
+
+Crossmark 
+
+> RECEIVED
+
+dd Month yyyy 
+
+> REVISED
+
+dd Month yyyy 
+
+# On the kinetic continuous spectrum in toroidal plasmas 
+
+Fulvio Zonca 1,2,∗ , Liu Chen 3,1 , Matteo V. Falessi 1,4 , Ruirui Ma 5,1 , Zhiyong Qiu 6,1 and Guangyu Wei 3  
+
+> 1Center for Nonlinear Plasma Science and C.R. ENEA Frascati, C.P. 65, Frascati 00044, Italy
+> 2Institute for Advanced Study in Physics, Zhejiang University, Hangzhou 310027, People’s Republic of China
+> 3Institute for Fusion Theory and Simulation, School of Physics, Zhejiang University, Hangzhou 310027, People’s Republic of China
+> 4Istituto Nazionale di Fisica Nucleare (INFN), Sezione di Roma, Piazzale Aldo Moro 2, 00185 Roma, Italy
+> 5Southwestern Institute of Physics, P.O. Box 432, Chengdu 610041, People’s Republic of China
+> 6Key Laboratory of Frontier Physics in Controlled Nuclear Fusion and Institute of Plasma Physics, Chinese Academy of Sciences, Hefei 230031, People’s Republic of China
+> ∗Author to whom any correspondence should be addressed.
+> E-mail: fulvio.zonca@enea.it
+> Keywords: toroidal plasmas, kinetic continuous spectrum, kinetic Alfv´ en waves
+
+Abstract 
+
+We develop a general linear gyrokinetic theory of the low-frequency shear Alfv´ en wave and slow sound wave continuous spectra in toroidal plasmas, valid for arbitrary axisymmetric magnetic equilibria and equilibrium particle distribution functions within the adopted orderings. The kinetic continuous spectrum is interpreted as an intermediate asymptotic limit of the local plasma response, characterized by radial scales short compared with the poloidal wavelength but long compared with particle gyroradii and magnetic drift orbit widths. In ballooning space, quasineutrality and vorticity equations, closed by the drift/banana-center gyrokinetic response, form a coupled non-self-adjoint system of integro-differential equations with periodic coefficients and nonlocal kinetic kernels. An extended Bloch–Floquet formulation yields the renormalized plasma response in quadrature form, accounting for Landau damping, kinetic compressibility, finite parallel electric fields and toroidal multiscale structure. Retaining finite Larmor radius and magnetic drift orbit width effects extends the kinetic-continuum description to dispersive wave propagation and collisionless absorption, with the polarization of the different branches determined self-consistently. The theory illuminates the peculiar properties of low-frequency kinetic Alfv´ en waves in toroidal geometry and recovers their well-known high-frequency limit. Within the general fishbone-like dispersion-relation framework, the preferential excitation of Alfv´ enic polarization by energetic particles is explained in terms of both weaker collisionless damping and greater susceptibility to resonant energetic particle drive. The formulation provides a theoretical foundation for investigating the spectral properties underlying cross-scale interactions in toroidal plasmas. 
+
+1 Introduction 
+
+At low frequencies comparable to characteristic thermal-particle frequencies, kinetic effects modify the compressional response in high-temperature toroidal plasmas, with important consequences for the stability of drift Alfv´ en waves (DAWs) driven by both thermal free energy and resonant energetic particles (EPs) [1]. Using linear gyrokinetic theory, we analyze the shear Alfv´ en wave (SAW) and slow sound wave (SSW) continuous spectra and show how mode polarization and dispersion are altered by Landau damping and kinetic compressibility, including finite parallel electric field effects. We first formulate the low-frequency kinetic continuous-spectrum problem in ballooning space [2, 3, 4, 5]. This representation is particularly convenient because it captures the local structure of the fluctuations and their intrinsic multiscale character, including parallel mode structure and wave–particle resonances [6, 7, 8]. The fundamental field variables are the shear Alfv´ en stream 1arXiv:2611.40557v1 [physics.plasm-ph] 30 Nov 2026 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+function 
+
+δψ = − 1
+
+c ∇−1 
+
+> ∥
+
+∂tδA ∥,
+
+which determines the perpendicular magnetic perturbation through the parallel vector potential, and the scalar potential δϕ . We work instead with the generalized parallel potential δϕ ∥ ≡ δϕ − δψ ,for which 
+
+δE ∥ = −∇ ∥δϕ ∥.
+
+Thus, the ideal-MHD condition δE ∥ = 0 corresponds, up to a field-line constant, to δϕ ∥ = 0. The quasineutrality condition determines the generalized parallel potential, while the vorticity equation determines the Alfv´ enic stream function and the associated generalized inertia and Floquet exponent. Both equations are closed by the gyrokinetic particle-compression response obtained from the drift/banana-center gyrokinetic equation, yielding a coupled integro-differential problem. Floquet solutions [5] can be constructed for general tokamak geometries, and the renormalized plasma response is expressed analytically in quadrature form. Floquet analysis of integro-differential equations with periodic coefficients and Volterra-type kernels has been developed in the literature [9]. The present analysis extends these approaches to magnetized toroidal plasmas, where the relevant operators are generally non-self-adjoint and the solutions cannot, in general, be constructed from a finite-dimensional monodromy matrix because of the intrinsic spatial and temporal nonlocality of the kinetic response. At short wavelengths the formulation recovers the kinetic Alfv´ en wave (KAW) dispersion and damping, providing a robust test case for gyrokinetic codes. This is particularly important because the generation of zonal electromagnetic fields depends sensitively on the spectral properties of the underlying fluctuations [10, 11], including their KAW absorption and propagation characteristics [12]. Within the general fishbone-like dispersion relation (GFLDR) framework [2, 3], the theory provides a compact description of resonant low-frequency DAW excitation by EPs and explains the preferential excitation of Alfv´ enic polarization. The plan of this work is as follows. Section 2 presents the theoretical formulation of the problem of interest. The concept of continuous spectrum and its physical meaning within the framework of gyrokinetic theory is presented in Section 3, explaining that it should be rigorously intended as asymptotic limit of the local plasma response. Consistently with its definition, the Bloch-Floquet reduction of the kinetic problem remains valid, although the standard approach based on monodromy-matrix methods cannot be applied. The importance of mode polarization as characterization of the fluctuation structures is also introduced here, arguing its implications for the stability properties. The properties of KAW in tokamak plasmas are discussed in Section 4, where it is shown that the general description recovers the well-known high frequency limit. There, the KAW propagation and absorption in the long wavelength limit are also presented. Section 5 provides final discussions and conclusions, while technical details regarding the derivation of KAW in the long wavelength limit and the specialization to well circulating particle responses in circular plasmas are given in two appendixes for interested readers. 
+
+2 Theoretical formulation 
+
+In this work we focus our attention on the low frequency continuous spectra, where ω is comparable to characteristic thermal-particle transit, bounce, and toroidal precession frequencies. In fact, the parallel electric field in toroidal plasmas is due to either finite Larmor radius (FLR) of thermal ions or to kinetic compressional particle response. The latter becomes negligible for increasing frequency, since it scales as ωd/ω , ωd = k · vd with k the wave vector and vd the magnetic drift velocity. Thus, peculiar behaviors connected with KAW propagation and absorption in toroidal geometry are expected to become increasingly more important at low frequency. Furthermore, this is also the frequency range where resonant low-frequency DAW excitation by EPs plays crucial roles in cross scale couplings between drift wave turbulence and Alfv´ enic fluctuations [1, 13], with possible beneficial impact of EPs on turbulent transport [14, 15, 16, 17]. We adopt straight magnetic field line flux coordinates ( r, θ, ζ ), with r a radial-like flux variable, 
+
+θ the poloidal angle and ζ the generalized toroidal angle, which the equilibrium is independent of. Thus, the safety factor q(ψ) = B0 · ∇ζ/ B0 · ∇θ is a magnetic flux function, the generic tokamak equilibrium magnetic field is given by B0 = ∇(ζ − qθ ) × ∇ψ and the Jacobian 
+
+J = ( ∇ψ × ∇ θ · ∇ζ)−1 is such that J B20 is a flux function itself (Boozer coordinates). For 
+
+|ω|2 ≪ ω2
+
+> A
+
+, with ωA = vA/(qR 0) the Alfv´ en frequency, vA the Alfv´ en speed and R0 the tokamak major radius, low frequency fluctuations in the ballooning space, denoted by the extended poloidal 2IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+angle ϑ, are characterized by two characteristic scales; a ϑ0 ∼ O (1) scale reflecting equilibrium modulations in the poloidal angle, and a long scale of variation, ϑ1 ∼ O (ωA/|ω|) ≫ 1, which describes the flute-like nature of underlying parallel mode structures; i.e. , |k∥|qR 0 ≪ 1 [2, 3]. Introduce now the ballooning space representation of δϕ ∥,
+
+δϕ ∥ 7 → |∇ r|δ ¯Φ∥0/ˆκ⊥,
+
+with ˆ κ2 
+
+> ⊥
+
+the ballooning space representation of −∇ 2
+
+> ⊥
+
+/k 2 
+
+> ϑ
+
+and kϑ = −nq/r , with n the toroidal mode number. Similarly, let 
+
+δψ 7 → |∇ r|δ ¯Ψ0/ˆκ⊥
+
+be the ballooning space representation of δψ . We also represent δ ¯Φ∥0 and δ ¯Ψ0 as asymptotic expansions in the perturbation parameter |ω|/ω A ≪ 1. Thus, we formally write 
+
+δ ¯Φ∥0 = δ ¯Φ(0)  
+
+> ∥0
+
++ δ ¯Φ(1)  
+
+> ∥0
+
++ ..., 
+
+and 
+
+δ ¯Ψ0 = δ ¯Ψ(0) 0 + δ ¯Ψ(1) 0 + .... 
+
+Following [1, 2, 3], it is possible to show that ∂2 
+
+> ϑ0
+
+δ ¯Ψ(0) 0 = ∂2 
+
+> ϑ0
+
+δ ¯Ψ(1) 0 = 0 up to the first two orders; 
+
+i.e. , that δ ¯Ψ(0) 0 (ϑ1) is a function of ϑ1 only, while δ ¯Ψ(1) 0 (ϑ1) = 0 without loss of generality [18]. It is possible to show that, for |ϑ1| ≫ 1, δ ¯Ψ(0) 0 satisfies the vorticity equation 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 + Λ 2δ ¯Ψ(0) 0 = 0 , (1) where, in the limit of vanishing FLR, λ2 
+
+> L
+
+= ˆ κ2
+
+> ⊥
+
+k2
+
+> ϑ
+
+μB 0/Ω2 → 0, Λ2 = lim 
+
+> λL→0
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+  
+
+1 + δ ¯Φ∥0/δ ¯Ψ(0) 0
+
+
+
+> ϑ0
+
++ X Z
+
+EdEdλ (2) 
+
+× X
+
+> σ
+
+τb
+
+"
+
+4πω J B0/ ¯B0
+
+kϑc κg sgn( sϑ 1) m(μB 0 + v2 
+
+> ∥
+
+)J0(λL)δ ˆK
+
+|∇r|δ ¯Ψ(0) 0
+
+#
+
+.
+
+is the generalized inertia. Here, for simplicity, we have considered one single ion species 1, various symbols are introduced as the magnetic moment μ = v2
+
+> ⊥
+
+/(2 B0), the cyclotron frequency Ω = eB 0/(mc ) for particles of charge e and mass m, the thermal ion diamagnetic frequency ω∗pi ,
+
+κg = ( RB ϕ/|∇ ψ|)∂θ B0/(J B20 ) is the geodesic curvature, RB ϕ is a magnetic flux function with Bϕ
+
+the equilibrium toroidal magnetic field, s = rd ln q/dr is the magnetic shear, ¯B0 is the equilibrium magnetic field value on axis, and we have introduced velocity space variables E = v2/2 and 
+
+λ = μ ¯B0/E, with J0(λL) denoting the Bessel function accounting for FLR effects. Furthermore, P
+
+with no index/subscripts denotes summation on particle species, τb = H dθ/ ˙θ is the particle bounce/transit time on a closed poloidal orbit, ( ... ) = τ −1
+
+> b
+
+H dθ (... )/ ˙θ denotes orbit averaging along particle equilibrium orbits, summation on σ = v∥/|v∥| applies to circulating particles only, and (... )ϑ0 denotes ϑ0-scale averaging. As a result of Eq. (1), δ ¯Ψ(0) 0 ∼ eiΛ|ϑ1| asymptotically [2, 3]. Note that the dependence on |ϑ1| in the exponential is consistent with causality constraints and yields to the general fishbone-like dispersion relation (GFLDR) when proper matching of the large-|ϑ1|
+
+solution is imposed with the ϑ0-scale averaged potential, which vanishes for large |ϑ1|; i.e. ,
+
+iΛ = δ ¯Wf + δ ¯Wk , (3) with δ ¯Wf and δ ¯Wk the fluid and kinetic contribution to the normalized potential energy, respectively [2, 3]. Equations (1) and (2) illuminate the physical meaning of kinetic continuous spectrum being characterized, on the one hand, by sufficiently long scales with respect to the thermal ion FLR ( λL → 0); and, on the other hand, by sufficiently short scales with respect to the poloidal wavelength of the considered fluctuation ( |sϑ 1| ∼ ˆκ⊥/|∇r| → ∞ ) [2, 3]. This is clearly a conceptual abstraction that we will overcome when addressing KAW in Section 4. It is also a clear definition of the concept of kinetic continuous spectrum as asymptotic limit of the local plasma response, connected with physical spatial scales. Introduction of KAW in Section 4 will also illuminate the temporal scales involved with the kinetic continuous spectrum. 
+
+> 1The case of multiple ion species can be recovered with some additional formal complication and without qualita-tively altering the present approach.
+
+3IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+Equation (1) is closed by the kinetic particle compressional response, δ ˆK, which is most conveniently expressed in terms of the magnetic-drift/banana-center response δ ˆKB = ei ˆQB δ ˆK
+
+[7, 8, 19, 20], with ˆQB ≃ RB ϕ/(dψ/dr ) ( kϑv∥/Ω) sϑ 1 asymptotically, for |∇r|/ˆκ⊥ ∼ | sϑ 1|−1
+
+∼ O (|ω|/ω A) ≪ 1, describing finite magnetic drift orbit width effects (FOW). Meanwhile, δ ˆKB is obtained from the solution of the magnetic-drift/banana-center gyrokinetic equation (ωb∂θc − iω + in ¯ωd) δ ˆKB = i em ei ˆQB J0(λL)Q ¯F0
+
+ |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0 + ωd
+
+ω
+
+|∇ r|
+
+ˆκ⊥
+
+δ ¯Ψ(0) 0
+
+
+
+, (4) where the canonical angle θc maps into the ballooning angle ϑ via the definition ˙ϑ∂ ϑ = ωb∂θc [21], 
+
+ωb = 2 π/τ b is the transit/bounce frequency, ¯ ωd is the toroidal precession frequency, 
+
+ωd ≃ (μB 0 + v2 
+
+> ∥
+
+)( −kϑ/Ω) κg ˆκ⊥sgn( sϑ 1) is the asymptotic expression of the magnetic drift frequency for large |sϑ 1|, and 
+
+Q ¯F0 = − mT0
+
+ω
+
+
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ 
+
+¯F0 (5) for the case of a (canonical) Maxwellian distribution function that will be of interest here, with T0
+
+the local equilibrium temperature, and ω∗n and ω∗T the diamagnetic frequencies due to density and temperature gradients, respectively; i.e. , ω∗p = ω∗n + ω∗T . The general solution of Eq. (4) can be written as 
+
+δ ˆKB =
+
+X
+
+> p∈Z
+
+emei ˆQB Q ¯F0(J0|∇r|δ ¯Φ∥0/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω (6) + X
+
+> p∈Z
+
+emei ˆQB Q ¯F0(ωd/ω )( J0|∇r|δ ¯Ψ(0) 0 /ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+ eiΛsgn( ϑ1)¯θc+ipθ c ,
+
+where the extended ballooning angle has been mapped into θc as ϑ ≡ ¯θc + ˜Θ( θc), ˙¯θc = σω b for circulating particles and vanishes otherwise, and ˜Θ( θc) is a periodic function of θc vanishing at 
+
+θc = 2 πℓ with ℓ ∈ Z [7, 8, 21]. Equation (6) is the general solution of Eq. (4) given as expansion in bounce/transit harmonics of θc.Following [1, 2, 3], Eqs. (1) and (2) are closed by the quasineutrality condition 
+
+X n0e2
+
+T0
+
+|∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0 = X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+X Z
+
+EdEdλτ b
+
+X
+
+> σ
+
+"
+
+e−iℓϑ 0 eJ 0(λL)δ ˆK
+
+J ¯B0
+
+#
+
+. (7) These equations form a closed system that allows computing the low frequency kinetic continuous spectrum in general toroidal geometry, when Eq. (6) is substituted back into them in the limit 
+
+λ2
+
+> L
+
+, ˆQ2 
+
+> B
+
+→ 0, ˆ κ2 
+
+> ⊥
+
+→ ∞ ; i.e. , neglecting FLR and FOW effects. This will be investigated in more detail in the next Section. Meanwhile the role of FOW and FLR in KAW excitation in toroidal geometry will be addressed in Section 4. 
+
+3 Kinetic continuous spectrum, Floquet solutions and polarization 
+
+Equations (1), (2), and (7), together with the gyrokinetic response in Eq. (6), define a closed integro-differential problem for the kinetic continuous spectrum. In the limit λ2
+
+> L
+
+, ˆQ2 
+
+> B
+
+→ 0 and ˆκ2 
+
+> ⊥
+
+→ ∞ , the coefficients and kinetic-response kernels become 2 π-periodic in the ballooning coordinate within each asymptotic region of large positive or negative ϑ1.2 The corresponding kinetic-response kernels inherit the same periodic-lattice structure, in the sense of invariance under simultaneous translation of their ballooning-space arguments by 2 π. As anticipated in Section 2, the kinetic continuous spectrum is intended as asymptotic limit of the local plasma response, implied by the condition ˆ κ2 
+
+> ⊥
+
+→ ∞ , subject to the constraint of neglecting FLR and FOW effects as expressed by λ2
+
+> L
+
+, ˆQ2 
+
+> B
+
+→ 0. It is worthwhile noting that spatial locality is embedded in the intrinsic one-dimensional nature of the problem of interest, which, from tokamak geometry, can be extended to general stellarator equilibria under the condition of near integrability of the equilibrium magnetic field lines. In that case, it is possible to show that the periodic-lattice structures, typical of tokamaks, is replaced by quasiperiodic-lattice strucures of stellarators. The novel features that  
+
+> 2The global matching between the large-|ϑ1|asymptotic regions is imposed by the GFLDR, Eq. (3), as discussed in Sec. 2.
+
+4IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+are implied by this property will be discussed in a separate work and will not be mentioned any further in the present study. For definiteness, consider the asymptotic region ϑ1 → +∞. The solutions can then be decomposed into Bloch sectors. In particular, a Bloch-sector solution satisfies the quasiperiodicity condition  δΨ0(ϑ0 + 2 π)
+
+δΦ∥0(ϑ0 + 2 π)
+
+
+
+= e2πi Λ
+
+ δΨ0(ϑ0)
+
+δΦ∥0(ϑ0)
+
+
+
+, (8) where e2πi Λ is the Floquet multiplier and Λ is the corresponding characteristic exponent. An analogous construction applies in the asymptotic region ϑ1 → −∞ , with the global connection between the two regions determined by the GFLDR. The Bloch–Floquet reduction remains applicable because the limiting problem retains its periodic-lattice structure, despite the nonlocality of the kinetic response. The analysis can therefore be restricted to a single Bloch sector of the 2 π-periodic ballooning lattice, with Λ serving as the associated characteristic exponent. This kinetic Floquet problem differs fundamentally from the corresponding ideal-MHD problem. In the ideal-MHD limit, the continuous SAW and SSW spectra can be formulated in terms of ordinary differential equations and analyzed using standard monodromy-matrix methods [5, 6]. In the kinetic problem, resonant particle dynamics and Landau damping make the operator non-self-adjoint, and the characteristic exponent can consequently become complex. Moreover, because the kinetic response is represented by nonlocal integro-differential kernels, the solution is not generally determined by a finite-dimensional set of local initial data. Consequently, the kinetic Floquet problem cannot, in general, be reduced to a finite-dimensional monodromy matrix, as is possible for the Hill equation describing the simplest SAW continuum or for the corresponding coupled SAW–SSW system [5, 6]. All subsequent expressions in this section are evaluated in the limit λ2
+
+> L
+
+, ˆQ2 
+
+> B
+
+→ 0. Substituting Eq. (6) into the quasineutrality condition Eq. (7), we obtain 
+
+Al,l ′
+
+ |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> l′
+
+= Cl
+
+
+
+|∇r|δ ¯Ψ(0) 0 /ˆκ⊥
+
+
+
+,Al,l ′ = − X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+X
+
+> p∈Z
+
+T0i
+
+n0m Q ¯F0eil ′ϑ0 e−ipθ c
+
+×
+
+ J ¯B0
+
+−1 eipθ c e−ilϑ 0
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω +
+
+
+
+1 + 1
+
+τ
+
+
+
+δl,l ′ , (9) 
+
+Cl = X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+X
+
+> p∈Z
+
+T0i
+
+n0m Q ¯F0(ωd/ω )e−ipθ c
+
+×
+
+ J ¯B0
+
+−1 eipθ c e−ilϑ 0
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω .
+
+Here, repeated Fourier indices are summed over Z unless otherwise indicated,  |∇r|δ ¯Φ∥0/ˆκ⊥
+
+
+
+> l
+
+denote the l-Fourier harmonic in ϑ0 of the considered field and τ = T0e/T 0i. It is worthwhile noting that 
+
+ϵs ≡ τ A l,l ′ (10) is the projection of the electrostatic drift wave dispersion tensor on the Fourier basis in the vanishing FLR limit. Specializing this result to |ω| ≪ ωbi , we can estimate [22] 
+
+ |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> l
+
+∼ ft(ωdi ω)/ω 2
+
+> bi
+
+
+
+|∇r|δ ¯Ψ(0) 0 /ˆκ⊥
+
+
+
+, (11) with ft the trapped particle fraction; which implies that the nonconstant Fourier harmonics of the parallel electric-field component are negligible at this order, consistently with the ideal-MHD limit. Meanwhile,  |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> 0
+
+is finite and given by 
+
+A0,0
+
+ |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> 0
+
+= C0
+
+
+
+|∇r|δ ¯Ψ(0) 0 /ˆκ⊥
+
+
+
+,A0,0 =
+
+
+
+1 + 1
+
+τ
+
+
+
++ X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+T0i
+
+n0m
+
+ J ¯B0
+
+−1 Q ¯F0(ω − n¯ωd)(ω − n¯ωd)2 − Λ2 ˙¯θ2
+
+> c
+
+, (12) 
+
+C0 = − X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+T0i
+
+n0m
+
+ J ¯B0
+
+−1 (Q ¯F0/ω )n¯ωd(ω − n¯ωd)(ω − n¯ωd)2 − Λ2 ˙¯θ2
+
+> c
+
+.
+
+5IOP Publishing Journal vv (yyyy) aaaaaa Author et al      
+
+> Figure 1. Reference DTT magnetic equilibrium [23, 24] adopted in Fig. 2 for illustrating the behavior of SAW and SSW continuous spectra vs. the parallel wave-vector. (a) Magnetic flux surfaces are shown along with Boozer coordinates. (b) Equilibrium pressure and qprofiles are shown vs. ρtor defined as the square root of the normalized toroidal flux.
+
+This means that both magnetically trapped electrons and ions can contribute to the violation of the ideal MHD condition  |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> 0
+
+= 0. This is connected with the non cancellation of precessional drifts at low frequency. However, when mode frequency becomes significantly larger than the precession frequency, the trapped particle contribution becomes negligible. Note that EPs can also contribute to this process if their energy is not too high, so that their density response in the quasineutrality condition is not ignorable. Strictly speaking, the estimate in Eq. (11) applies to v∥-symmetric particle equilibrium distribution functions and up-down symmetric magnetic equilibria, for which, for example, B0 is an even function of ϑ0. In a generic equilibrium, breaking v∥ particle distribution symmetry and/or up-down magnetic equilibrium symmetry can produce a finite parallel electric field through geodesic-curvature effects. This effect scales as ∼ kϑsϑ 1δ ¯Ψ(0) 0 and results from the incomplete cancellation of radial magnetic-drift contributions 3. The corresponding l-Fourier harmonics of  |∇r|δ ¯Φ∥0/ˆκ⊥
+
+ 
+
+> l
+
+scale as ∼ ωdi /ω bi , as follows from Eq. (9), rather than as ∼ ωdi ω/ω 2 
+
+> bi
+
+as in Eq. (11). This contribution remains small and is associated with finite-orbit-width effects. Following the same procedure, substitution of Eq. (6) into the generalized inertia expression Eq. (2) yields Λ2 =
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+
+
+(1 + C0/A 0,0)
+
+
+
+> ϑ0
+
+− 4πω 2J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2
+
+X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+X
+
+> p∈Z
+
+Q ¯F0
+
+e2
+
+m
+
+ (ωd/ω ) eipθ c
+
+ˆκ⊥|∇r|
+
+
+
+(13) 
+
+×
+
+"
+
+(|∇r|/ˆκ⊥) e−ipθ c (ωd/ω + eilϑ 0 (A−1)l,l ′ Cl′ )
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+#
+
+.
+
+Here, we have used the fact that we are working in Boozer coordinates to extract J B20 from the orbit integral. Furthermore, we have considered only the parallel electric field contribution from Eq. (12), since it is the only contribution that can be O(1) in Eq. (13). Meanwhile, formally, 
+
+Cl ∼ ˆκ⊥ for l̸ = 0. Thus, Eq. (13) is independent of ˆ κ⊥ in the limit ˆ κ⊥ → ∞ , and provides the expression for the generalized inertial at low-frequency, |ω| ≪ ωA, which applies for general tokamak plasma equilibria, including non up-down symmetric ones. Equation (13) can be used as a definition of the kinetic continuous spectrum given by [2, 3] Λ2 =
+
+
+
+k2
+
+> ∥
+
+J 2B20
+
+
+
+> ϑ0
+
+. (14) These expressions are generally valid and are applicable to long wavelength drift Alfv´ en waves (DAW). Equations (9) and (13 ) show that one can solve for the low frequency fluctuation spectrum 
+
+> 3This is consistent with the integrability of equilibrium particle motion and with the existence of closed particle orbits in the poloidal cross section of an axisymmetric tokamak.
+
+6IOP Publishing Journal vv (yyyy) aaaaaa Author et al             
+
+> Figure 2. (a) Low-frequency SAW and SSW continuous spectra for n= 10 for the reference DTT magnetic equilibrium of Fig. 1. The continuous spectra are represented for ω/ω A0in the MHD limit solely for illustration, with ωA0=vA0/R 0and vA0the Alfv´ en velocity on axis. A similar figure can be obtained for the kinetic case, as shown in Ref. [31] (cf. Fig. 6 therein) and in Appendix B (cf. Fig. 3). (b) The KBM, BAAE and BAE branches are clearly identified. The shaded area in the left figure is expanded and plotted as a function of k∥R0/(Γ 1/2β1/2), with Γ the ratio of specific heats. Lines are colored and reflect the value of Alfv´ enicity, defined in Eq. (15), as reported in the color palette.
+
+by means of quadratures involving equilibrium quantities only. These results generalize earlier ones [18, 22, 25, 26] to arbitrary tokamak equilibria and particle distribution functions. In particular, they recover the expressions of generalized inertia in the limit of well-circulating thermal ions [18, 25] and well-circulating and deeply trapped particles [22, 26]. A key result remains that the strength of Landau damping is connected with the role of δ ¯Φ∥0; i.e. , with the mode polarization, which can be generally defined as a scalar quantity that measures the relative strength of the components in the solution of Eq. (8). Possible definitions of polarization are the Alfv´ enicity [5] 
+
+A =
+
+
+
+|δ ¯Ψ(0) 0 |2
+
+
+
+> ϑ0
+
+
+
+|δ ¯Ψ(0) 0 |2
+
+
+
+> ϑ0
+
++  |δ ¯Φ∥0|2
+
+> ϑ0
+
+; (15) or the acoustic polarization [27] 
+
+PA =
+
+ |δ ¯Φ∥0|2
+
+> ϑ0
+> 1/2
+
+
+
+|δ ¯Ψ(0) 0 |2
+
+
+
+> ϑ0
+> 1/2
+
++  |δ ¯Φ∥0|2
+
+> ϑ0
+> 1/2
+
+. (16) The values of A and PA are ∈ [0 , 1] by definition, and need to be determined self-consistently after solving GFLDR and corresponding mode structures. Higher PA, or equivalently lower A,corresponds to stronger Landau damping [22, 25, 26]. This theoretical prediction has been supported by comparisons with experimental observations [28, 29, 30] and helps explain why EP-driven resonant excitation preferentially favors Alfv´ enic polarization. Another reason is connected with the structure of the GFLDR. From a comparison of Eqs. (3) and (14), one readily recognizes that δ ¯Wf + δ ¯Wk can be considered as an “effective parallel wave-vector” for physical fluctuations excited, e.g. , by EPs. Meanwhile, Fig. 2 illustrates the behaviors of kinetic ballooning mode (KBM) and beta-induced Alfv´ en Eigenmode (BAE) continuous spectra (predominantly Alfv´ enic) vs. k∥R0/(Γ 1/2β1/2) compared with the corresponding behavior of the beta-induced Alfv´ en acoustic Eigenmode (BAAE) continuum (mixed polarization). To illustrate the changing polarization of the different branches with frequency, the line color reflects the value of Alfv´ enicity as specified in the color palette. It is evident that the BAAE continuum has a much weaker dependence on k∥R0/(Γ 1/2β1/2) than the KBM/BAE continua. Correspondingly, the BAAE response to resonant excitation by EPs is weaker than that of fluctuations with Alfv´ enic polarization, as originally noted in [4]. 7IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+4 Kinetic Alfv´ en Waves in tokamak plasmas 
+
+In order to explore the properties of KAW in tokamak plasmas, we need to take into account FLR and FOW effects in the vorticity equation, Eq. (1), which can be written as [2, 32] 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 +
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗ni 
+
+ω
+
+ 1 − Γ0(b)
+
+b − ω∗T i 
+
+ω (Γ 0(b) − Γ1(b)) 
+
+ 
+
+δ ¯Ψ(0) 0 + δ ¯Φ∥0
+
+
+
+> ϑ0
+
+− X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2 e ωd
+
+ˆκ⊥|∇r| J0(λL)δ ˆK
+
+
+
+= 0 . (17) Here, Γ 0,1(b) = e−bI0,1(b), I0,1(b) are modified Bessel functions of the first kind and 
+
+b = ˆ κ2
+
+> ⊥
+
+k2
+
+> ϑ
+
+(T0i/m i)/Ω2 
+
+> i
+
+, while we still have δ ˆK = e−i ˆQB δ ˆKB , with δ ˆKB given by Eq. (6). Meanwhile, the quasineutrality condition becomes [2, 32] 
+
+
+
+1 + 1
+
+τ
+
+ |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0 +
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+(1 − Γ0(b)) − ω∗T i 
+
+ω b (Γ 0(b) − Γ1(b)) 
+
+i |∇ r|
+
+ˆκ⊥
+
+δ ¯Ψ(0) 0 == T0i
+
+n0e2
+
+X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+"
+
+e−iℓϑ 0 eJ 0(λL)δ ˆK
+
+J ¯B0
+
+#
+
+, (18) with τ = T0e/T 0i. Equations (17) and (18), supplemented by vanishing boundary conditions on 
+
+δ ¯Ψ(0) 0 and δ ¯Φ∥0 as ˆ κ2 
+
+> ⊥
+
+→ ∞ , form a closed set of well posed equations for KAW in tokamak plasmas for arbitrarily short wavelength. As such, they allow us to explore the behavior of continuous spectra as b → ∞ and generalize the problem of “influence of gyroradius and dissipation on the Alfv´ en wave continuum” originally posed by Connor, Tang and Taylor for a magnetized plasma slab [33]. In particular, it is possible to explore the transition from solutions of the discretized spectrum due to FLR/FOW effects to genuine continuous spectrum solutions connected with the singularity at ω = 0. The general structure of these equations suggests that toroidal geometry introduces an important novelty in Eq. (17), which modifies both KAW propagation and absorption due to geodesic curvature coupling. Without geodesic curvature, such as in a dipole field, the last term in Eq. (17) would be suppressed and KAW properties would be determined by the parallel electric field, δ ¯Φ∥0, due to finite particle kinetic compression in Eq. (18). As a result, KAW behavior would still be modified by geometry via the precessional motion of trapped particles but, except for that, it would closely follow the well known description in a plasma slab [34, 35, 36, 37]. Another property of Eqs. (17) and (18), anticipated in Section 3 with the discussion of the concept of kinetic continuous spectrum, is that they are posed in the form of a one dimensional problem, notwithstanding their intrinsic integro-differential nature due to the spatiotemporal nonlocality of the particle response, embedded in Eq. (6). This makes them suitable of numerical solution with high accuracy in phase space for general tokamak equilibria, resolving for parallel mode structures and for wave-particle resonances responsible of collisionless dissipation. For this reason, Eqs. (17) and (18) may offer a useful test case for benchmarking gyrokinetic codes and their ability of reproducing KAW propagation and absorption. 
+
+4.1 High frequency limit and recovery of KAW in a plasma slab 
+
+An interesting limit to investigate to explore these properties is |ωde | ∼ | ωdi | ∼ ωbi ≪ | ω| ≪ ωbe .For such a case, the FLR effects are fully retained but FOW effects are suppressed because of the frequency ordering with respect to the thermal ion bounce motion. Qualitatively, thermal ions do not have time to experience/recognize their magnetic drift motion since the response of thermal ions is given by 
+
+δ ˆKi ≃ − 
+
+ emQ ¯F0
+
+ω
+
+ |∇ r|
+
+ˆκ⊥
+
+J0(λL)δ ¯Φ∥0
+
+ 
+
+> i
+
+. (19) Meanwhile, thermal electrons are well described by their bounce averaged response 
+
+δ ˆKe ≃
+
+(
+
+emQ ¯F0
+
+ω
+
+ |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0
+
+
+
+> ϑ0
+
+ω
+
+Λ ˙¯θcsgn( ϑ1) − ω
+
+)
+
+> e
+
+. (20) 8IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+When substituted back into the quasineutrality condition, Eq. (18), these expressions yield 
+
+ 1
+
+τ + ω∗ni 
+
+ω
+
+ |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0 +
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+(1 − Γ0(b)) (21) 
+
+− ω∗T i 
+
+ω b (Γ 0(b) − Γ1(b)) 
+
+i |∇ r|
+
+ˆκ⊥
+
+
+
+δ ¯Ψ(0) 0 + δ ¯Φ∥0
+
+
+
++ X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+τ
+
+Z
+
+EdEdλ 
+
+× X
+
+> σ
+
+(
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ ¯F0
+
+n0
+
+ω2τb
+
+Λ2 ˙¯θ2 
+
+> c
+
+− ω2
+
+)
+
+> e
+
+ e−iℓϑ 0
+
+J ¯B0
+
+  |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0
+
+
+
+> ϑ0
+
+= 0 .
+
+This equation allows solving for δ ¯Φ∥0 as a function of δ ¯Ψ(0) 0 and shows that nonconstant Fourier harmonics in δ ¯Φ∥0 are predominantly due to ϑ0 scale modulation in the plasma equilibrium magnetic field B0. Equation (21) also reduces exactly to the well known result of a uniform plasma slab [36, 37], where KAW absorption is dominated by electron Landau damping. In the present case, it is evident that Landau damping is due to circulating electrons, while trapped electron contribution due to precession resonance is suppressed here, due to the considered frequency ordering. Furthermore, the structure of the resonant denominator suggests that electron Landau damping is characterized by sharply localized radial structures corresponding to |Λ| = |qR 0k∥| → 0. Exponentially small ion Landau damping is also readily restored by perturbatively adding its contribution on the right hand side of Eq. (21), which becomes 
+
+ 1
+
+τ + ω∗ni 
+
+ω
+
+ |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0 +
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+(1 − Γ0(b)) (22) 
+
+− ω∗T i 
+
+ω b (Γ 0(b) − Γ1(b)) 
+
+i |∇ r|
+
+ˆκ⊥
+
+
+
+δ ¯Ψ(0) 0 + δ ¯Φ∥0
+
+
+
++ X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+τ
+
+Z
+
+EdEdλ 
+
+× X
+
+> σ
+
+(
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ ¯F0
+
+n0
+
+ω2τb
+
+Λ2 ˙¯θ2 
+
+> c
+
+− ω2
+
+)
+
+> e
+
+ e−iℓϑ 0
+
+J ¯B0
+
+  |∇ r|
+
+ˆκ⊥
+
+δ ¯Φ∥0
+
+
+
+> ϑ0
+
+= − X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+Z
+
+EdEdλ X
+
+> σ
+
+
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ ¯F0
+
+n0
+
+X
+
+> p∈Z
+
+p2ω2 
+
+> b
+
+τb
+
+p2ω2 
+
+> b
+
+− ω2
+
+×eiΛsgn( ϑ1)¯θc
+
+ eipθ c−iℓϑ 0
+
+J ¯B0
+
+J0e−i ˆQB
+
+
+
+ei ˆQB J0
+
+ |∇r|
+
+ˆκ⊥
+
+δ ¯Φ∥0
+
+
+
+e−iΛsgn( ϑ1)¯θc−ipθ c
+
+)
+
+> i
+
+.
+
+Note that, here, consistent with the perturbation approach, the ion Landau damping on the right hand side is evaluated assuming δ ¯Φ∥0 as obtained from the solution of Eq. (21) without electron Landau damping contribution. Meanwhile, noting the present frequency ordering and b ∼ O (1), we have dropped a O(ωd/ω ) term for simplicity, which has a similar form as the term on the right hand side and could be readily restored if needed. Given the relation between δ ¯Φ∥0 and δ ¯Ψ(0) 0 as obtained from the solution of Eq. (21) or Eq. (22), the KAW mode structure and dispersive properties are obtained by solving the vorticity equation, Eq. (17), which, noting Eqs. (19) and (20), can be cast as 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 +
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗ni 
+
+ω
+
+ 1 − Γ0(b)
+
+b − ω∗T i 
+
+ω (Γ 0(b) − Γ1(b)) 
+
+ 
+
+δ ¯Ψ(0) 0 + δ ¯Φ∥0
+
+
+
+> ϑ0
+
+= 0 .
+
+(23) 
+
+4.2 KAW propagation and absorption in the long wavelength limit 
+
+The complex features of KAW propagation and absorption in general tokamak geometry can be made more explicit in the long wavelength limit, where Eqs. (17) and (18) can be solved by perturbation expansion. Detailed derivations are given in Appendix A, while only the important physics are highlighted here. For simplicity, let us consider the case of equilibrium distribution functions that are symmetric in v∥ and up-down symmetric magnetic equilibria, although the methodology presented in Appendix A is applicable in general. Following Ref. [38], in Appendix A it is shown that the long wavelength KAW spectrum near the accumulation point Λ 2 → 0 is obtained for 
+
+ϑ1 = O(ω3/2 
+
+> A
+
+/ω 3/2); i.e. , Λ 2 = O(ω3/ω 3
+
+> A
+
+). The small FLR and FOW asymptotic expansions are 9IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+carried out in the smallness parameter ωd/ω b and are obtained for b = O(ω/ω A) and 
+
+ω2
+
+> d
+
+/ω 2 
+
+> b
+
+= O(ω/ω A). The gyrokinetic particle compression response, thus, is formally written as 
+
+δ ˆK = δ ˆK(0) + δ ˆK(1) + δ ˆK(2) + δ ˆK(3) + ... ; (24) and similar formal expansions are assumed for the field variables. Equations (17) and (18) are then systematically solved order by order, showing that the first two orders reproduce the results discussed already in Section 3. The next two orders of Eq. (18) provide explicit expressions of 
+
+δ ¯Φ(2)  
+
+> ∥0
+
+and δ ¯Φ(3)  
+
+> ∥0
+
+in terms of δ ¯Ψ(0) 0 , while Eq. (17) yields δ ¯Ψ(1) 0 = δ ¯Ψ(2) 0 = δ ¯Ψ(3) 0 = 0 and, thus, all pure ϑ1 dependences can be incorporated in δ ¯Ψ(0) 0 . Meanwhile, the O(ω3/ω 3
+
+> A
+
+) ϑ0-averaged gyrokinetic vorticity equation yields Eq. (39), reproduced here for the readers’ convenience: 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 + Λ 2δ ¯Ψ(0) 0 −
+
+ ω2J 2B20
+
+v2
+
+> A
+
+ 34 b
+
+
+
+1 − ω∗pi 
+
+ω − ω∗T i 
+
+ω
+
+ 
+
+δ ¯Ψ(0) 0 + δ ¯Φ(0) 
+
+> ∥0
+
+
+
+> ϑ0
+
++
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+
+
+δ ¯Φ(2) 
+
+> ∥0
+
+
+
+> ϑ0
+
+− X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20
+
+k2
+
+> ϑ
+
+c2 ¯B0
+
+eω d
+
+ˆκ⊥|∇r|
+
+δ
+
+
+
+δ ˆK(1) 
+
+
+
+δ
+
+
+
+δ ¯Φ(0) 
+
+> ∥0
+
+ δ ¯Φ(2) 
+
+> ∥0
+
+
+
+− X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2 e ωd
+
+ˆκ⊥|∇r|
+
+
+
+δ ˆK(3) − k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2 δ ˆK(1) 
+
+ 
+
+= 0 . (25) Here, δ
+
+
+
+δ ˆK(1) 
+
+
+
+/δ 
+
+
+
+δ ¯Φ(0) 
+
+> ∥0
+
+
+
+denotes the functional derivative of δ ˆK(1) with respect to δ ¯Φ(0)  
+
+> ∥0
+
+[39]. Following Appendix A, it is possible to show that Eq. (25) can be cast in the form of Eq. (44), which is also reproduced below for the readers’ convenience; that is, 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 + Λ 2δ ¯Ψ(0) 0 − s2ϑ21k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+Q2δ ¯Ψ(0) 0 = 0 , (26) with ¯ ρ2 
+
+> Li
+
+= T0i/(mi ¯Ω2 
+
+> i
+
+) and ¯Ωi = e ¯B0/(mic). Expressions of Λ 2 and Q2, given in Appendix A for arbitrary tokamak geometry and particle distribution functions in the form of quadratures involving equilibrium quantities only, generalize earlier results given for circular geometry and simplified particle responses [18, 22, 25, 26, 38]. Following Ref. [38], Appendix B also provides a detailed derivation of the Λ 2 and Q2 functions for circular magnetic flux surfaces and well-circulating particles, showing that the present general approach reproduces known results in the relevant limits. In particular, it can be shown that the well-known KAW dispersion relation in nonuniform plasmas is obtained for ωbi /ω → 0, which yields Λ2 = ω2
+
+ω2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+
+
+, (27) 
+
+Q2 = ω2
+
+ω2
+
+> A
+
+"
+
+34
+
+
+
+1 − ω∗pi 
+
+ω − ω∗T i 
+
+ω
+
+
+
++ (1 − ω∗pi /ω )2
+
+(1 /τ + ω∗ni /ω )
+
+#
+
+. (28) Equations (27) and (28), as expected, can also be obtained from Eqs. (21) and (23) for b ≪ 1 and dropping electron Landau damping. The structure of Eq. (26) with vanishing boundary conditions for δ ¯Ψ(0) 0 as 2ϑ21 → ∞ is of a Weber equation, which admits an infinite spectrum of solutions written in terms of the parabolic cylinder function U (a, x ) that solves the standard differential equation U ′′ − (x2/4 + a)U = 0 with 
+
+∼ e−x2/4x−a−1/2 asymptotic behavior for x → ∞ . One can show [2, 3] lim 
+
+> ϑ1→0+
+
+∂ϑ1 δ ¯Ψ(0) 0
+
+δ ¯Ψ(0) 0
+
+= −2Q1/2|sk ϑ ¯ρLi |1/2 Γ(3 /4 − Λ2/4|sk ϑ ¯ρLi |Q)Γ(1 /4 − Λ2/4|sk ϑ ¯ρLi |Q) , (29) where Γ( x) denotes the Euler Gamma-function. Assuming solutions in the form δ ¯Ψ(0) 0 ∼ eiΛ|ϑ1|,consistent with Eq. (3) as |ϑ1| → 0, it can be verified that Eq. (29) recovers iΛ as logarithmic derivative in the limit ϑ1 → 0+ for |Λ2|/4s2k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+Q2 ≫ 1. Equation (29) can then be used to extend the GFLDR to short wavelengths, including KAW [2, 3, 40] 
+
+−2Q1/2|sk ϑ ¯ρLi |1/2 Γ(3 /4 − Λ2/4|sk ϑ ¯ρLi |Q)Γ(1 /4 − Λ2/4|sk ϑ ¯ρLi |Q) = δ ¯Wf + δ ¯Wk . (30) 10 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+Even and odd solutions corresponding to the discretized KAW spectrum are obtained for Λ2
+
+4|sk ϑ ¯ρLi |Q = ℓ + 14 ℓ ∈ N (even) , (31) Λ2
+
+4|sk ϑ ¯ρLi |Q = ℓ + 34 ℓ ∈ N (odd) .
+
+Near k∥qR 0 = 0, Eq. (31) suggest that time asymptotic solutions should be characterized by 
+
+k2 
+
+> r
+
+¯ρ2 
+
+> Li
+
+= 4 |sk ϑ ¯ρLi |(ℓ + 1 /4) /Q (even modes) and k2 
+
+> r
+
+¯ρ2 
+
+> Li
+
+= 4 |sk ϑ ¯ρLi |(ℓ + 3 /4) /Q (odd modes), consistent with the WKB dispersion relation. In either case, |kr /k ϑ| ∼ O(|kϑ ¯ρLi |−1/2) ≫ 1, consistent with the present asymptotic approach. Equation (31) does not represent physical solutions of the real system, which are given by Eq. (30). Nonetheless, the even/odd roots of Eq. (31) are a useful visualization of the discrete KAW spectrum near the k∥qR 0 = 0 accumulation point. Meanwhile, the frequency difference between neighboring roots is ∆ω ≃ 4|sk ϑ ¯ρLi |Q
+
+ ∂Λ2
+
+∂ω 
+
+−1
+
+. (32) This means that, in an initial value problem, it takes a finite time for the distinctive features of neighboring roots to manifests themselves; and that the most likely observed behavior would be the superposition of multiple KAW in a wavepacket due, e.g. , to finite growth time and/or nonlinear characteristic time scale. This remark is crucial to understand the intrinsic time scales involved with the discretization of the kinetic continuous spectrum and completes the discussion anticipated in Section 3 about the fundamental spatial scales connected with the concept of kinetic continuous spectrum itself. As a final remark, it is worthwhile noting that Eqs. (17) and (18), and their long wavelength limit Eq. (26), do not describe KAW only. More generally, they describe the role of FLR/FOW effects on the discretization of kinetic continuous spectra with Alfv´ en ic, acoustic, or mixed polarization, which is determined self-consistently with the governing equations. For example, Eq. (30) describes the formation of kinetic ion acoustic waves near the BAAE accumulation point shown in Fig. 3. Recalling that the present analysis provides an accurate description of an asymptotic limit of the local plasma response, determining whether or not local fluctuation structures manifest themselves as physical fluctuations in cases of practical interest (see, e.g. , [27, 30, 41]) also depends on the meso- and macro-scale physics, which is embedded in δ ¯Wf + δ ¯Wk in the GFLDR. 
+
+5 Discussions and conclusions 
+
+In this work, we have developed a general linear gyrokinetic theory of the low-frequency shear Alfv´ en wave and slow sound wave continuous spectra in toroidal plasmas, accounting self-consistently for kinetic particle compressibility, finite parallel electric field effects and resonant wave–particle interactions. The formulation applies to general axisymmetric magnetic equilibria and equilibrium particle distribution functions within the adopted orderings and naturally extends to the description of dispersive wave propagation and collisionless absorption when finite Larmor radius and magnetic drift orbit width effects are retained. A distinctive feature of the present approach is that fluctuation polarization is not prescribed a priori, but emerges self-consistently from the coupled quasineutrality and vorticity equations, both in the kinetic-continuum limit and when dispersive effects are accounted for. A fundamental issue addressed in this work is the physical meaning of the continuous spectrum within the framework of gyrokinetic theory. In fact, a peculiar feature of toroidal plasmas, such as tokamaks, with respect to simpler magnetic configurations, such as a sheared slab or an axisymmetric dipole magnetic field, is the finite geodesic curvature of equilibrium magnetic field lines. The associated magnetic drifts introduce particle motion across magnetic flux surfaces, which themselves provide the spatial label of the continuous spectrum. Thus, the notion of continuous spectrum, conventionally associated with the limit of vanishing radial wavelength, needs to be reconsidered when accounting for the microscopic dynamics of the plasma. As shown in this work, the kinetic continuous spectrum should be rigorously understood as an intermediate asymptotic limit of the local plasma response, characterized by radial spatial scales that are sufficiently short with respect to the poloidal wavelength of the considered fluctuation and sufficiently long with respect to the characteristic particle gyroradii and magnetic drift orbit widths. Nonetheless, even in this limit, geodesic curvature effects remain crucial in determining the kinetic compressional response and, thereby, the dispersion and polarization of the underlying fluctuations. In fact, the 11 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+increasing magnetic drift frequency with decreasing radial wavelength compensates for the corresponding decrease of the geometrical factor multiplying the shear Alfv´ en stream function in the gyrokinetic equation, such that the magnetic drift contribution to the kinetic response remains finite in the adopted asymptotic limit. This observation illuminates the fundamentally different nature of the kinetic continuous spectrum in tokamak plasmas with respect to magnetic configurations where particle magnetic drifts are confined to magnetic flux surfaces. The intrinsic multiscale character of low-frequency fluctuations in toroidal plasmas allows a systematic separation of the spatial scales associated with equilibrium geometry modulations and those characterizing the flute-like nature of the underlying parallel mode structures. Meanwhile, the kinetic particle response introduces spatial and temporal nonlocality associated with particle equilibrium motion and resonant wave–particle interactions. As a consequence, although the periodicity of the equilibrium allows a Bloch-Floquet representation of the fluctuation structures, the conventional construction of Floquet solutions based on a finite-dimensional monodromy matrix is generally not applicable. The extended Bloch-Floquet formulation developed here overcomes this difficulty and yields the renormalized plasma response in quadrature form. In particular, the Floquet exponent enters explicitly the resonance condition for circulating particles, while being itself determined by the resonant particle response. Thus, the present formulation provides a self-consistent description of the interplay between fluctuation parallel mode structures, polarization and resonant wave–particle interactions, without requiring restrictive assumptions on equilibrium geometry or particle dynamics beyond the adopted gyrokinetic and asymptotic orderings. The generality of this formulation also provides a systematic basis for assessing the validity of approximations commonly adopted in the description of low-frequency fluctuations in toroidal plasmas. An important consequence of the present analysis is the clarification of the role of fluctuation polarization in determining the stability properties of low-frequency drift Alfv´ en waves. In this respect, the distinction between predominantly Alfv´ enic and acoustic fluctuations is not merely a characterization of their electromagnetic properties, but reflects different susceptibilities of the plasma to resonant excitation. As discussed within the framework of the general fishbone-like dispersion relation, the preferential excitation of Alfv´ enic polarization by energetic particles is connected with two distinct physical mechanisms. On the one hand, predominantly Alfv´ enic fluctuations are generally characterized, in the cases investigated here, by significantly weaker collisionless damping than their predominantly acoustic counterparts. On the other hand, the different dispersive properties of the underlying branches, reflected by the frequency dependence of the generalized inertia, imply a stronger response of Alfv´ enic fluctuations to a given potential energy contribution associated with resonant energetic particles. The latter feature is particularly important, since the relative ease with which different branches of the kinetic continuous spectrum can be resonantly excited cannot be inferred from their damping rates alone. These considerations also emphasize the importance of experimentally assessing fluctuation polarization, in addition to fluctuation frequency, for the proper identification of low-frequency drift Alfv´ en waves in toroidal plasmas and the interpretation of their excitation mechanisms. Retaining finite Larmor radius and magnetic drift orbit width effects allows us to overcome the conceptual abstraction involved in the definition of the kinetic continuous spectrum and to address fluctuation propagation and absorption on physical spatial and temporal scales. Although the discussion in Section 4 has been primarily focused on kinetic Alfv´ en waves, the present formulation is not restricted to fluctuations of Alfv´ enic polarization. Rather, it provides a general framework for describing the dispersive extensions of the different branches of the kinetic continuous spectrum, with their peculiar polarization properties determined self-consistently by the governing equations. In this respect, the kinetic continuous spectrum and the corresponding dispersive waves can be regarded as different manifestations of the same underlying plasma response. Their polarization properties, which play a crucial role in determining the susceptibility to resonant excitation, are also important in determining their propagation and collisionless absorption. Thus, the self-consistent determination of fluctuation polarization is central to the description of both the excitation of fluctuations and the subsequent spatial redistribution and absorption of their energy. A peculiar feature of the low-frequency plasma response in toroidal geometry is that finite parallel electric fields are not solely connected with finite Larmor radius effects, but also with the kinetic compressional particle response associated with magnetic drifts. The relative importance of the latter increases with decreasing fluctuation frequency, such that the properties of low-frequency kinetic Alfv´ en waves in toroidal plasmas cannot generally be inferred by extrapolating their well-known high-frequency behavior. While the present formulation recovers the conventional kinetic Alfv´ en wave dispersion and damping in the appropriate high-frequency limit, their 12 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+low-frequency propagation and collisionless absorption reflect the peculiarities of particle equilibrium motion, fluctuation polarization and resonant wave–particle interactions in toroidal geometry. Besides illuminating the physical mechanisms underlying these processes, the analytical description developed here provides a stringent benchmark for gyrokinetic calculations of wave propagation and absorption in toroidal plasmas. Although the present work is concerned with linear plasma response, its implications extend to the description of nonlinear fluctuation dynamics. In fact, the spectral properties of the underlying fluctuations, including their polarization, dispersion, propagation and collisionless absorption, are crucial ingredients in determining nonlinear wave-wave and wave-particle interactions. This is particularly relevant in the low-frequency range considered here, where resonantly excited drift Alfv´ en waves may play an important role in mediating cross-scale interactions between energetic particles, Alfv´ enic fluctuations and drift wave turbulence. Furthermore, the generation of zonal electromagnetic fields and their impact on turbulent transport depend sensitively on the spectral properties of the fluctuations involved and on the spatial scales of their propagation and absorption. Thus, the present formulation provides a theoretical foundation for investigating these processes on the basis of a self-consistent description of the underlying kinetic plasma response, with potentially important implications for the understanding of energetic particle effects on turbulent transport in burning plasmas. Finally, we note that, although the present analysis has been developed for axisymmetric toroidal plasmas, its underlying physical and mathematical structure suggests possible extensions to non-axisymmetric magnetic configurations, such as stellarators. Such extensions require proper consideration of the peculiarities of particle equilibrium motion and of the spatial structure of fluctuations in the absence of toroidal symmetry. More generally, the present work illustrates how the interplay between magnetic geometry, microscopic particle dynamics and the multiscale nature of fluctuations determines the spectral properties of magnetized plasmas. The unified description of kinetic continuous spectra and their dispersive extensions developed here provides a natural framework for addressing this interplay and its consequences for the polarization, excitation, propagation and absorption of fluctuations in toroidal plasmas. 
+
+A Kinetic Alfv´ en Waves in the long wavelength limit 
+
+Let us consider Eqs. (17) and (18), derived in Sec. 4, and specialize them to the case of small FLR/FOW. In Ref. [38], it has been shown that the self consistent ordering for KAW perturbation expansion near the accumulation point of the continuous spectrum is obtained considering Λ2 = O(ω3/ω 3
+
+> A
+
+) and, thus, ϑ1 = O(ω3/2 
+
+> A
+
+/ω 3/2), which is consistent with Λ 2 → 0 since, formally, Λ2 = O(ω2/ω 2
+
+> A
+
+) as shown in Sec. 2. For consistency, small FLR and FOW asymptotic expansions in the smallness parameter ωd/ω b are obtained for b = O(ω/ω A) and ω2
+
+> d
+
+/ω 2 
+
+> b
+
+= O(ω/ω A). Thus, 
+
+δ ˆK = δ ˆK(0) + δ ˆK(1) + δ ˆK(2) + δ ˆK(3) + ... denotes the asymptotic expansion of the gyrokinetic particle compression response and similar formal expansions are used for the field variables. Furthermore, we limit the present analysis to equilibrium distribution functions that are symmetric in v∥ and to up-down symmetric equilibria in order to avoid complications discussed in Sec. 3. This does not limit the generality of the present approach, which can be adopted also for generic ¯F0 and up-down asymmetric equilibria with additional formal complications. By inspection of the vorticity equation, Eq. (17), we recognize that both inertia and pressure-curvature coupling terms due to kinetic particle compression responses are formally of 
+
+O(ω2/ω 2
+
+> A
+
+), that is of fourth order in our asymptotic expansion. Thus, since we formally have 
+
+∂2 
+
+> ϑ
+
+= ∂2 
+
+> ϑ0
+
++ 2 ∂ϑ0 ∂ϑ1 + ∂2 
+
+> ϑ1
+
+,
+
+we readily have 
+
+∂2 
+
+> ϑ0
+
+δ ¯Ψ(0) 0 = ∂2 
+
+> ϑ0
+
+δ ¯Ψ(1) 0 = ∂2 
+
+> ϑ0
+
+δ ¯Ψ(2) 0 = ∂2 
+
+> ϑ0
+
+δ ¯Ψ(3) 0 = 0 ; and, thus, δ ¯Ψ(1) 0 = δ ¯Ψ(2) 0 = δ ¯Ψ(3) 0 = 0, since all pure ϑ1 dependences can be incorporated in δ ¯Ψ(0) 0
+
+[38]. Meanwhile, the lowest order solution for the gyrokinetic particle compression response yields 
+
+δ ˆK(0) = emQ ¯F0
+
+ωω(|∇r|δ ¯Φ(0)  
+
+> ∥0
+
+/ˆκ⊥) + n¯ωd(|∇r|δ ¯Ψ(0) 0 /ˆκ⊥)
+
+n¯ωd + Λ ˙¯θcsgn( ϑ1) − ω , (33) which, substituted back into the quasineutrality condition, Eq. (7), yields Eq. (12) with 13 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+δ ¯Φ∥0 → δ ¯Φ(0)  
+
+> ∥0
+
+. At next order, the gyrokinetic particle compression response is given by 
+
+δ ˆK(1) = X
+
+> p̸=0
+
+
+
+emQ ¯F0
+
+ωω(|∇r|δ ¯Φ(1)  
+
+> ∥0
+
+/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω (34) + emQ ¯F0
+
+ωωde−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+
+
+|∇r|(δ ¯Ψ(0) 0 + δ ¯Φ(0)  
+
+> ∥0
+
+)/ˆκ⊥
+
+
+
+e−iΛsgn( ϑ1)¯θc
+
+− emQ ¯F0
+
+ωn¯ωd
+
+
+
+ωde−ipθ c
+
+
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+
+
+|∇r|(δ ¯Ψ(0) 0 + δ ¯Φ(0)  
+
+> ∥0
+
+)/ˆκ⊥
+
+
+
+n¯ωd + Λ ˙¯θcsgn( ϑ1) − ω e−iΛsgn( ϑ1)¯θc
+
+− emQ ¯F0
+
+ω
+
+Λ ˙¯θcsgn( ϑ1)
+
+
+
+ωde−ipθ c
+
+
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+
+
+|∇r|δ ¯Φ(0)  
+
+> ∥0
+
+/ˆκ⊥
+
+
+
+n¯ωd + Λ ˙¯θcsgn( ϑ1) − ω e−iΛsgn( ϑ1)¯θc
+
+ eiΛsgn( ϑ1)¯θc+ipθ c .
+
+The third and fourth line in this expression correspond to higher order contributions, respectively of O(ω2/ω 2
+
+> A
+
+) and O(ω3/2/ω 3/2 
+
+> A
+
+) with respect to the leading order terms, due to the presence of the two resonant denominators and the asymptotic expansion approach adopted here. Thus, they will be dropped, since they contribute to higher order than that required for evaluation of KAW propagation and absorption. The corresponding simplified δ ˆK(1) response can be formally written as 
+
+δ ˆK(1) = X
+
+> p̸=0
+
+eipθ c δ ˆK(1)  
+
+> p
+
+, (35) with the partial amplitudes δ ˆK(1)  
+
+> p
+
+defined by inspection of Eq. (34). Upon substitution into Eq. (7), this yields the results of Eq. (9) where the nonconstant Fourier harmonics of the parallel electric-field, ( |∇r|δ ¯Φ(1)  
+
+> ∥0
+
+/ˆκ⊥)l, are solved as a function of ( |∇r|δ ¯Ψ(0) 0 /ˆκ⊥) with an approximated expression of the quasineutrality matrix Al,l ′ , truncated to l, l ′̸ = 0, and with Cl renormalized as [22, 26] 
+
+Cl 7 → (1 + C0/A 0,0) Cl (36) for l̸ = 0. When used in Eq. (17) neglecting FLR/FOW, Eq. (34) consistently yields the generalized inertia expression of Eq. (13), with repeated Fourier indexes running on l, l ′̸ = 0 and Cl
+
+given by Eq. (36). At fourth order, O(ω2/ω 2
+
+> A
+
+), the vorticity equation becomes 
+
+∂2 
+
+> ϑ0
+
+δ ¯Ψ(4) 0 + Λ 2δ ¯Ψ(0) 0 − X X 
+
+> ℓ̸=0
+
+eiℓϑ 0
+
+Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2 e ωd
+
+ˆκ⊥|∇r| e−iℓϑ 0 δ ˆK(1) 
+
+
+
+= 0 . (37) This implies that Λ 2 → 0 at O(ω2/ω 2
+
+> A
+
+), while the periodic variation of δ ¯Ψ(4) 0 in ϑ0 with zero average can be solved from Eq. (37), although its explicit expression does not modify the KAW dispersion relation as shown below. Proceeding further at fifth order, we have 
+
+∂2 
+
+> ϑ0
+
+δ ¯Ψ(5) 0 + Λ 2δ ¯Ψ(0) 0 + X
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+ ω2J 2B20
+
+v2
+
+> A
+
+h 
+
+1 − ω∗pi 
+
+ω
+
+
+
+e−iℓϑ 0 δ ¯Φ(1) 
+
+> ∥0
+
+
+
+> ϑ0
+
+− X X 
+
+> ℓ∈Z
+
+eiℓϑ 0
+
+Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2 e ωd
+
+ˆκ⊥|∇r| e−iℓϑ 0 δ ˆK(2) 
+
+
+
+= 0 . (38) The presence of non-vanishing ℓ = 0 terms in Eq. (38) is related to the symmetry properties of the considered magnetic equilibrium and to the discussion introduced in Sec. 3 below Eq. (12). There, we argued that breaking up-down symmetry can produce a finite parallel electric field through geodesic-curvature effects due to δ ¯Φ(1)  
+
+> ∥0
+
+and modify the corresponding KAW propagation and absorption properties by redefinition of Λ 2 at O(ω5/2/ω 5/2 
+
+> A
+
+). Similar argument applies to the ℓ = 0 term due to the gyrokinetic particle compression response ∼ δ ˆK(2) . In an up-down symmetric equilibrium with equilibrium particle distribution functions that are symmetric in v∥, both these terms vanish. Thus, similar to Eq. (37), Eq. (38) implies that Λ 2 → 0 at O(ω5/2/ω 5/2 
+
+> A
+
+), while the 
+
+ℓ̸ = 0 terms yield the solution for δ ¯Ψ(5) 0 with zero average, which, analogously to δ ¯Ψ(4) 0 , does not modify the KAW dispersion relation; so, it will be left undetermined. The KAW dispersion relation 14 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+is determined at sixth order, O(ω3/ω 3
+
+> A
+
+), by the ϑ0 averaged gyrokinetic vorticity equation, which annihilates δ ¯Ψ(6) 0 and yields 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 + Λ 2δ ¯Ψ(0) 0 −
+
+ ω2J 2B20
+
+v2
+
+> A
+
+ 34 b
+
+
+
+1 − ω∗pi 
+
+ω − ω∗T i 
+
+ω
+
+ 
+
+δ ¯Ψ(0) 0 + δ ¯Φ(0) 
+
+> ∥0
+
+
+
+> ϑ0
+
++
+
+ ω2J 2B20
+
+v2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+
+
+δ ¯Φ(2) 
+
+> ∥0
+
+
+
+> ϑ0
+
+− X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20
+
+k2
+
+> ϑ
+
+c2 ¯B0
+
+eω d
+
+ˆκ⊥|∇r|
+
+δ
+
+
+
+δ ˆK(1) 
+
+
+
+δ
+
+
+
+δ ¯Φ(0) 
+
+> ∥0
+
+ δ ¯Φ(2) 
+
+> ∥0
+
+
+
+− X Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+ 4πω J B20 / ¯B0
+
+k2
+
+> ϑ
+
+c2 e ωd
+
+ˆκ⊥|∇r|
+
+
+
+δ ˆK(3) − k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2 δ ˆK(1) 
+
+ 
+
+= 0 . (39) Here, δ
+
+
+
+δ ˆK(1) 
+
+
+
+/δ 
+
+
+
+δ ¯Φ(0) 
+
+> ∥0
+
+
+
+denotes the functional derivative of δ ˆK(1) with respect to δ ¯Φ(0)  
+
+> ∥0
+
+(see, 
+
+e.g. , [39]). Equation (39) generalizes the former result of [38], obtained for circular magnetic flux surfaces and well-circulating particles, to general tokamak geometry 4 and particle orbits. The gyrokinetic vorticy equation in the form of Eq. (39) can be cast in the form of a KAW dispersion relation upon deriving expressions for the kinetic particle compression responses, δ ˆK(1) 
+
+and δ ˆK(3) , and of the generalized parallel potential δ ¯Φ(2)  
+
+> ∥0
+
+. We already demonstrated that the first two orders in the perturbation expansion are identical to the solution discussed in Sec. 3 for the derivation of the kinetic continuous spectrum. Meanwhile, 
+
+δ ˆK(2) = X
+
+> p∈Z
+
+
+
+emQ ¯F0
+
+ωω(|∇r|δ ¯Φ(2)  
+
+> ∥0
+
+/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω (40) 
+
+− emQ ¯F0
+
+ω
+
+ k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+ ω(|∇r|δ ¯Φ(0)  
+
+> ∥0
+
+/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+− X 
+
+> p′̸=p∈Z
+
+ωde−ip ′θc δ ˆK(1)  
+
+> p−p′
+
+e−iΛsgn( ϑ1)¯θc
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+ eiΛsgn( ϑ1)¯θc+ipθ c .
+
+When substituted back into the quasineutrality condition, Eq. (18), this expression yields 
+
+All ′ (|∇r|δ ¯Φ(2)  
+
+> ∥0
+
+/ˆκ⊥)l′ = −
+
+
+
+1 − ω∗pi 
+
+ω
+
+ 
+
+e−ilϑ 0 k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+T0i/m i
+
+Ω2
+
+> i
+
+
+
+> ϑ0
+
+ |∇r|
+
+ˆκ⊥
+
+δ ¯Ψ(0) 0
+
+
+
+(41) +
+
+Z
+
+EdEdλ X
+
+> σ
+
+(
+
+τb
+
+
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ ¯F0
+
+n0
+
+" e−iℓϑ 0
+
+J ¯B0
+
+  k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+
+
+× ωn¯ωd + Λ ˙¯θcsgn( ϑ1) − ω
+
+ |∇r|
+
+ˆκ⊥
+
+δ ¯Φ(0) 
+
+> ∥0
+
+
+
++ X
+
+> p∈Z
+
+ eipθ c−iℓϑ 0
+
+J ¯B0
+
+  
+
+e−ipθ c
+
+k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+
+
+× ω(|∇r|δ ¯Φ(0)  
+
+> ∥0
+
+/ˆκ⊥) + n¯ωd(|∇r|δ ¯Ψ(0) 0 /ˆκ⊥)
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+i
+
+− X X 
+
+> p∈Z
+
+Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+× T0i
+
+n0e
+
+X 
+
+> p′̸=p∈Z
+
+ eipθ c−iℓϑ 0 /J ¯B0
+
+ ωde−ip ′θc δ ˆK(1) 
+
+> p−p′
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω ;for the l-Fourier harmonic in ϑ0 of the generalized parallel potential, ( |∇r|δ ¯Φ(2)  
+
+> ∥0
+
+/ˆκ⊥)l. Equation (41) illuminates the nature of the generation of parallel electric field in toroidal geometry. The last term is due to toroidal FOW effects associated with geodesic curvature, and it involves thermal ion as well as thermal electron responses. However, while thermal ions provide the dominant Hermitian response, connected with KAW propagation properties, the anti-Hermitian response defining KAW absorption is due to both thermal ions and electrons. Other terms on the right hand side, meanwhile, are genuinely due to FLR. While the first one is the usual contribution to parallel electric that appears in slab geometry, the second is due to normal curvature and originates from 
+
+> 4The extension to non up-down symmetric equilibria and general particle distribution functions can be obtained in the light of the discussion following Eq. (38) above.
+
+15 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+toroidal precession and magnetic drifts within the considered magnetic flux surface. This effect is important at very low frequencies, comparable with the thermal plasma precession frequencies, and may impact on both KAW propagation and absorption. For this reason, it is not expected to be crucial for DAW excitation by EPs but rather for shorter wavelength fluctuations for which thermal plasma effects become increasingly more important. Proceeding further at next order, we finally have 
+
+δ ˆK(3) = X
+
+> p∈Z
+
+
+
+emQ ¯F0
+
+ωω(|∇r|δ ¯Φ(3)  
+
+> ∥0
+
+/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω (42) 
+
+− emQ ¯F0
+
+ω
+
+ k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+ ω(|∇r|δ ¯Φ(1)  
+
+> ∥0
+
+/ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+− emQ ¯F0
+
+ω
+
+ k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+ ωd(|∇r|δ ¯Ψ(0) 0 /ˆκ⊥)e−iΛsgn( ϑ1)¯θc−ipθ c
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+− X
+
+> p′∈Z
+
+ωde−ip ′θc δ ˆK(2)  
+
+> p−p′
+
+e−iΛsgn( ϑ1)¯θc
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+ eiΛsgn( ϑ1)¯θc+ipθ c ,
+
+where we have decomposed δ ˆK(2) as shown in Eq. (35) for δ ˆK(1) but including the p = 0 harmonic. Using this expression in the quasineutrality condition, Eq. (18), we obtain, similar to Eq. (41), 
+
+All ′ (|∇r|δ ¯Φ(3)  
+
+> ∥0
+
+/ˆκ⊥)l′ =
+
+Z
+
+EdEdλ X
+
+> σ
+
+
+
+τb
+
+
+
+1 − ω∗n
+
+ω − ω∗T
+
+ω
+
+ mE
+
+T0
+
+− 32
+
+ ¯F0
+
+n0
+
+(43) 
+
+× X
+
+> p∈Z
+
+ eipθ c−iℓϑ 0
+
+J ¯B0
+
+  
+
+e−ipθ c
+
+k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+ ω(|∇r|δ ¯Φ(1)  
+
+> ∥0
+
+/ˆκ⊥) + ωd(|∇r|δ ¯Ψ(0) 0 /ˆκ⊥)
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+i
+
+− X X 
+
+> p∈Z
+
+Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+T0i
+
+n0e
+
+X
+
+> p′∈Z
+
+ eipθ c−iℓϑ 0 /J ¯B0
+
+ ωde−ip ′θc δ ˆK(2) 
+
+> p−p′
+
+n¯ωd + pω b + Λ ˙¯θcsgn( ϑ1) − ω
+
+− X X 
+
+> p∈Z
+
+Z
+
+EdEdλ X
+
+> σ
+
+τb
+
+T0i
+
+n0e
+
+ eipθ c−iℓϑ 0
+
+J ¯B0
+
+  k2 
+
+> ϑ
+
+ˆκ2
+
+> ⊥
+
+v2
+
+> ⊥
+
+4Ω 2
+
+
+
+δ ˆK(1)  
+
+> p
+
+.
+
+The physical interpretation of the various terms in Eq. (43) closely follows that of Eq. (41) and, thus, it will be omitted for brevity. Noting these results, the gyrokinetic vorticity equation, Eq. (39), describing KAW propagation and absorption in the long wavelength limit becomes [38] 
+
+∂2 
+
+> ϑ1
+
+δ ¯Ψ(0) 0 + Λ 2δ ¯Ψ(0) 0 − s2ϑ21k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+Q2δ ¯Ψ(0) 0 = 0 , (44) with ¯ ρ2 
+
+> Li
+
+= T0i/(mi ¯Ω2 
+
+> i
+
+) and ¯Ωi = e ¯B0/(mic). Here, the expression of Q2 is obtained by inspection of Eqs. (34)-(35), and Eqs. (40)-(43), and generalizes to arbitrary tokamak geometry the former result obtained for circular magnetic flux surfaces and well-circulating particles. 
+
+B The case of circular magnetic flux surfaces and well-circulating particles. 
+
+This limit was considered in Ref. [38] and is reproduced here for the readers’ convenience. Assuming well-circulating particles, ωb = ( mv 2 
+
+> ∥
+
+/2T0)1/2ωT with ωT = (2 T0/m )1/2/(qR 0), n¯ωd = 0 and θc = σϑ 0. Meanwhile, for circular geometry, ωd = ˆ ωd sin ϑ0 and ˆωd = −kϑsϑ 1(v2 
+
+> ∥
+
++ v2
+
+> ⊥
+
+/2) /( ¯ΩR0). Equation (9) then yields δ ¯Φ(0)  
+
+> ∥0
+
+= 0 and, assuming massless electrons, 
+
+δ ˆK(1) = δ ˆK(1+) eiϑ 0 + δ ˆK(1 −)e−iϑ 0 , (45) 
+
+δ ˆK(1 ±) = emQ ¯F0
+
+ω
+
+1
+
+±σω b(1 ± Λ) − ω
+
+
+
+ω |∇r|
+
+ˆκ⊥
+
+δ ¯Φ(1 ±) 
+
+> ∥0
+
+± ˆωd
+
+2i
+
+|∇r|
+
+ˆκ⊥
+
+δ ¯Ψ(0) 0
+
+
+
+,
+
+where we have omitted the thermal ion species subscript “ i” for brevity, and 
+
+δ ¯Φ(1)  
+
+> ∥0
+
+= δ ¯Φ(1+)  
+
+> ∥0
+
+eiϑ 0 + δ ¯Φ(1 −) 
+
+> ∥0
+
+e−iϑ 0 , (46) 
+
+δ ¯Φ(1 ±) 
+
+> ∥0
+
+= ∓i cT 0i
+
+e ¯B0
+
+N (ω/ω (±) 
+
+> T i
+
+)
+
+D(ω/ω (±) 
+
+> T i
+
+)
+
+kϑ
+
+ωR 0
+
+sϑ 1δ ¯Ψ(0) 0 ;16 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+consistent with the solution of Eq. (9). Here, ω(±) 
+
+> T i
+
+= ωT i (1 ± Λ) and [18, 38] 
+
+N (x) =
+
+
+
+1 − ω∗ni 
+
+ω
+
+ x +  1/2 + x2 Z(x) − ω∗T i 
+
+ω
+
+x  1/2 + x2 +  1/4 + x4 Z(x) ,D(x) =
+
+ 1
+
+x
+
+  
+
+1 + 1
+
+τ
+
+
+
++
+
+
+
+1 − ω∗ni 
+
+ω
+
+
+
+Z(x) − ω∗T i 
+
+ω
+
+x +  x2 − 1/2 Z(x) , (47) with Z(x) = π−1/2 R ∞−∞ e−y2
+
+/(y − x)dy denoting the plasma dispersion function. Note that the present discussion keeps into account small but finite Λ effects in the resonance condition, which were neglected in Ref. [38] near the accumulation point of the continuous spectrum, but were kept into account in Refs. [3, 25], due to the important role it has in defining the sensitivity of mode excitation by EPs [4] as shown above in Fig. 2. When substituted back into the generalized inertia expression, Eq. (13), this yields [3, 25] 5
+
+Λ2 = ω2
+
+ω2
+
+> A
+
+
+
+1 − ω∗pi 
+
+ω
+
+
+
++ q2 ω2
+
+> T i
+
+2ω2
+
+> A
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+x(+) F (+) + x(−)F (−)
+
+− ω∗T i 
+
+ω
+
+
+
+x(+) G(+) + x(−)G(−)
+
+−
+
+
+
+x(+) N (+) N (+) 
+
+D(+) + x(−)N (−) N (−)
+
+D(−)
+
+ 
+
+, (48) with ωA = vA0/(qR 0), vA0 the on axis Alfv´ en speed, x(±) = ω/ω (±) 
+
+> T i
+
+, N (±) = N (x(±)) and likewise for the other functions, D(x), F (x) and G(x), and the functions F (x) and G(x) defined as 
+
+F (x) = x  x2 + 3 /2 +  x4 + x2 + 1 /2 Z(x) , (49) 
+
+G(x) = x  x4 + x2 + 2  +  x6 + x4/2 + x2 + 3 /4 Z(x) .
+
+Equation (48) can be solved for ω/ω T i as a function of Λ, used as real variable parameterizing 
+
+qR 0k∥. Results are shown in Fig. 3 for BAE/BAAE branches with q = 2, τ = 2, βi = 0 .01, 
+
+ω∗ni /ω T i = 0 .1 and ω∗T i /ω T i = 0 .2, illustrating the same qualitative behavior of Fig. 2. The top panel confirms the different sensitivity of the BAE and BAAE branches on Λ and, thereby, on the resonant excitation by EP in the present simplified gyrokinetic analysis of core plasma response. Meanwhile, the bottom panel shows the strong damping characterizing the BAAE branch, as opposed to BAE, which is weakly damped as shown in the inset. At the next order, from Eq. (40) we obtain 
+
+δ ˆK(2) = δ ˆK(2) 0 + δ ˆK(2+) e2iϑ 0 + δ ˆK(2 −)e−2iϑ 0 , (50) 
+
+δ ˆK(2) 0 = emQ ¯F0
+
+ω
+
+
+
+− |∇r|
+
+ˆκ⊥
+
+δ ¯Φ(2) 
+
+> ∥00
+
+
+
++ ˆωd
+
+2iω 
+
+
+
+δ ˆK(1 −) − δ ˆK(1+) 
+
+,δ ˆK(2 ±) = 1
+
+±σω b(2 ± Λ) − ω
+
+ em Q ¯F0
+
+|∇r|
+
+ˆκ⊥
+
+δ ¯Φ(2 ±) 
+
+> ∥0
+
+∓ ˆωd
+
+2i δ ˆK(1 ±)
+
+
+
+,
+
+where we have dropped the ω = ±Λωbi Landau resonance, consistent with the present frequency ordering and well-circulating particle assumption. Equation (41) then yields 
+
+δ ¯Φ(2)  
+
+> ∥0
+
+= δ ¯Φ(2)  
+
+> ∥00
+
++ δ ¯Φ(2+)  
+
+> ∥0
+
+e2iϑ 0 + δ ¯Φ(2 −) 
+
+> ∥0
+
+e−2iϑ 0 , (51) 
+
+δ ¯Φ(2)  
+
+> ∥00
+
+= −
+
+ 1
+
+τ + ω∗ni 
+
+ω
+
+−1 ω2
+
+> A
+
+ω2 Λ2s2ϑ21k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+δ ¯Ψ(0) 0 ,δ ¯Φ(2 ±) 
+
+> ∥0
+
+= s2ϑ21k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+q2(2 ± Λ) 2D(±)1/2
+
+ω2
+
+> T i
+
+ω2
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (±)1/2 − F (±)
+
+− ω∗T i 
+
+ω
+
+
+
+G(±)1/2 − G(±)
+
+− N (±)
+
+D(±)
+
+
+
+N (±)1/2 − N (±)
+
+δ ¯Ψ(0) 0 ,
+
+where D(±)1/2 = D(ω/ (2 ± Λ) ωT i ) and likewise for the other functions, N (x), F (x) and G(x), when a subscript 1 /2 is attached. At third order, from Eq. (42), we finally have 
+
+δ ˆK(3) = δ ˆK(3+) eiϑ 0 + δ ˆK(3 −)e−iϑ 0 + δ ˆK(33+) e3iϑ 0 + δ ˆK(33 −)e−3iϑ 0 , (52) 
+
+δ ˆK(3 ±) = 1
+
+±σω b(1 ± Λ) − ω
+
+ em Q ¯F0
+
+ |∇r|
+
+ˆκ⊥
+
+δ ¯Φ(3 ±) 
+
+> ∥0
+
+−
+
+ k2
+
+> ϑ
+
+s2ϑ21v2
+
+> ⊥
+
+4 ¯Ω2
+
+  |∇r|
+
+ˆκ⊥
+
+δ ¯Φ(1 ±)
+
+> ∥0
+
+± ˆωd
+
+2iω 
+
+|∇r|
+
+ˆκ⊥
+
+δ ¯Ψ(0) 0
+
+ 
+
+± ˆωd
+
+2i
+
+
+
+δ ˆK(2 ±) − δ ˆK(2) 0
+
+
+
+,
+
+> 5For an extension of Eq. (48) to low mode numbers, interested readers are referred to the original works.
+
+17 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+Figure 3. Continuous spectra for the kinetic BAE and BAAE branches as predicted from Eq. (48), showing the same qualitative features discussed in Fig. 2. Dimensionless parameters are q = 2, τ = 2, βi = 0 .01, ω∗ni /ω T i = 0 .1and ω∗T i /ω T i = 0 .2. The top panel shows the stronger dependence of the BAE branch on Λ, parameterizing qR 0k∥;thus, corresponding to a stronger excitation of BAE by EP with respect to BAAE [4]. The bottom panel illustrates the strong BAAE ion Landau damping, while BAE damping is (exponentially) smaller, also due to different mode polarization. 
+
+where the explicit expressions of δ ˆK(33 ±) are not given, since they are not needed for determining the wave dispersive properties at the order required here. Equation (43), thus, implies 
+
+δ ¯Φ(3)  
+
+> ∥0
+
+= δ ¯Φ(3+)  
+
+> ∥0
+
+eiϑ 0 + δ ¯Φ(3 −) 
+
+> ∥0
+
+e−iϑ 0 + δ ¯Φ(33+)  
+
+> ∥0
+
+e3iϑ 0 + δ ¯Φ(33 −) 
+
+> ∥0
+
+e−3iϑ 0 , (53) 
+
+δ ¯Φ(3 ±) 
+
+> ∥0
+
+= −√2kϑ ¯ρLi qsϑ 1
+
+ωT i 
+
+2iωD (±)
+
+h
+
+(1 ± Λ) 
+
+
+
+N (±)1/2 − N (±)  
+
+±δ ¯Φ(2 ±)
+
+− N (±) 
+
+±δ ¯Φ(2) 
+
+> ∥00
+
+i 
+
+−√2kϑ ¯ρLi qsϑ 1
+
+ωT i 
+
+2iωD (±)
+
+ k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+s2ϑ21
+
+ 
+
+±δ ¯Ψ(0) 0
+
+ 
+
+1 − ω∗ni 
+
+ω
+
+ 
+
+V (±) − N (±)
+
+D(±) Z(±)
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+W (±) − N (±)
+
+D(±) (V (±) − Z(±)/2) 
+
+ 
+
++ √2kϑ ¯ρLi qsϑ 1
+
+ωT i 
+
+2iωD (±)
+
+ k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+s2ϑ21
+
+
+
+× q2ω2
+
+> T i
+
+4ω2
+
+
+
+±δ ¯Ψ(0) 0
+
+ n 
+
+(2 ± Λ) 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+H(±)1/2 − H(±)
+
+− ω∗T i 
+
+ω
+
+
+
+I(±)1/2 − I(±)i 
+
+−(2 ± Λ) N (±)
+
+D(±)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (±)1/2 − F (±)
+
+− ω∗T i 
+
+ω
+
+
+
+G(±)1/2 − G(±)i 
+
++
+
+
+
+1 − ω∗ni 
+
+ω
+
+  H(+) + H(−)
+
+2
+
+
+
+− ω∗T i 
+
+ω
+
+ I(+) + I(−)
+
+2
+
+
+
+− N (∓)
+
+D(∓)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+×
+
+ F (+) + F (−)
+
+2
+
+
+
+− ω∗T i 
+
+ω
+
+ G(+) + G(−)
+
+2
+
+ 
+
+± Λ1 ± Λ
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(±)H′(±)
+
+− ω∗T i 
+
+ω
+
+i
+
+x(±)I′(±) ∓ Λ1 ± Λ
+
+N (±)
+
+D(±)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(±)F ′(±) − ω∗T i 
+
+ω x(±)G′(±)i
+
+,
+
+where 
+
+V (x) = x +  x2 + 1  Z(x) , (54) 
+
+W (x) = x3 + 2 x +  x4 + (3 /2) x2 + 3 /2 Z(x) ,H(x) = x5 + 2 x3 + 3 x +  x6 + (3 /2) x4 + (3 /2) x2 + 3 /4 Z(x) ,I(x) = x7 + (3 /2) x5 + (7 /2) x3 + (27 /4) x +  x8 + x6 + (9 /4) x4 + 3 x2 + 15 /8 Z(x) ; 18 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+the functions F ′(x), G′(x), H′(x) and I′(x) denote the first derivatives of the respective functions defined above, which can be computed noting Z′(x) = −2(1 + xZ (x)); and, again, the explicit expressions of δ ¯Φ(33 ±) 
+
+> ∥0
+
+are not needed and, thus, are omitted for brevity. With these results, noting Eq. (39), the vorticity equation describing KAW propagation and absorption in the long wavelength limit, Eq. (44), yields [38] 
+
+Q2(ω) = ω2
+
+ω2
+
+> A
+
+ 34
+
+
+
+1 − ω∗pi 
+
+ω − ω∗T i 
+
+ω
+
+
+
++ Λ4ω4
+
+> A
+
+/ω 4
+
+(1 /τ + ω∗ni /ω ) + q2 ωT i 
+
+ω S(ω)
+
+
+
+, (55) 
+
+S(ω)δ ¯Ψ(0) 0 = 1(k2 
+
+> ϑ
+
+¯ρ2
+
+> Li
+
+s2ϑ21)2
+
+*
+
+T0i
+
+n0e
+
+ˆωdi 
+
+ωT i 
+
+|sϑ 1|
+
+q2
+
+"
+
+δ ˆK(3 −) − δ ˆK(3+) 
+
+2i
+
+!
+
+− k2
+
+> ϑ
+
+s2ϑ21v2
+
+> ⊥
+
+4 ¯Ω2
+
+δ ˆK(1 −) − δ ˆK(1+) 
+
+2i
+
+!# 
+
+> i
+
++
+
+> v
+
+; (56) with ⟨... ⟩v denoting velocity space integration. Substituting the relevant expression for the particle response derived in this Appendix above, and carrying out velocity space integrations, one can 19 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+obtain 
+
+S(ω) = q2ω2
+
+T i 
+
+4ω2
+
+n
+
+(2 + Λ) 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+L(+) − L(+) 1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+M (+) − M (+) 1/2
+
+i 
+
++(2 − Λ) 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+L(−) − L(−)1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+M (−) − M (−)1/2
+
+i 
+
+−2(2 + Λ) N (+) 
+
+D(+) 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+H(+) − H(+) 1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+I(+) − I(+) 1/2
+
+i 
+
+−2(2 − Λ) N (−)
+
+D(−)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+H(−) − H(−)1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+I(−) − I(−)1/2
+
+i 
+
++(2 + Λ) N (+)2 
+
+D(+)2 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (+) − F (+) 1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+G(+) − G(+) 1/2
+
+i 
+
++(2 − Λ) N (−)2 
+
+D(−)2 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (−) − F (−)1/2
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+G(−) − G(−)1/2
+
+i 
+
+−
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+L(+) + L(−)
+
+− ω∗T i 
+
+ω
+
+
+
+M (+) + M (−)i 
+
++
+
+ N (+) 
+
+D(+) + N (−)
+
+D(−)
+
+ h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+H(+) + H(−)
+
+− ω∗T i 
+
+ω
+
+
+
+I(+) + I(−)i 
+
+− N (+) N (−)
+
+D(+) D(−)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (+) + F (−)
+
+− ω∗T i 
+
+ω
+
+
+
+G(+) + G(−)i 
+
+− Λ1 + Λ 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(+) L′(+) − ω∗T i 
+
+ω x(+) M ′(+) i
+
++ Λ1 − Λ
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(−)L′(−) − ω∗T i 
+
+ω x(−)M ′(−)i
+
++ 2Λ 1 + Λ 
+
+N (+) 
+
+D(+) 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(+) H′(+) − ω∗T i 
+
+ω x(+) I′(+) i
+
+− 2Λ 1 − Λ
+
+N (−)
+
+D(−)
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(−)H′(−) − ω∗T i 
+
+ω x(−)I′(−)i
+
+− Λ1 + Λ 
+
+N (+)2 
+
+D(+)2 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(+) F ′(+) − ω∗T i 
+
+ω x(+) G′(+) i
+
++ Λ1 − Λ
+
+N (−)2 
+
+D(−)2 
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+
+
+x(−)F ′(−) − ω∗T i 
+
+ω x(−)G′(−)i
+
++ q2ω2
+
+T i 
+
+4ω2
+
+
+
+(2 + Λ) 
+
+D(+) 1/2
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (+) 1/2 − F (+) 
+
+− ω∗T i 
+
+ω
+
+
+
+G(+) 1/2 − G(+) 
+
+− N (+) 
+
+D(+) 
+
+
+
+N (+) 1/2 − N (+) 2
+
++ (2 − Λ) 
+
+D(−)1/2
+
+h 
+
+1 − ω∗ni 
+
+ω
+
+  
+
+F (−)1/2 − F (−)
+
+− ω∗T i 
+
+ω
+
+
+
+G(−)1/2 − G(−)
+
+− N (−)
+
+D(−)
+
+
+
+N (−)1/2 − N (−)2)
+
++ ωT i 
+
+2ω
+
+
+
+1 − ω∗ni 
+
+ω
+
+ 
+
+x(+) T (+) + x(−)T (−) − 2 N (+) 
+
+D(+) x(+) V (+) − 2 N (−)
+
+D(−) x(−)V (−)
+
++ N (+)2 
+
+D(+)2 x(+) Z(+) + N (−)2 
+
+D(−)2 x(−)Z(−)
+
+
+
+− ω∗T i 
+
+ω
+
+
+
+x(+) U (+) + x(−)U (−)
+
+−2 N (+) 
+
+D(+) x(+) W (+) − 2 N (−)
+
+D(−) x(−)W (−) + N (+)2 
+
+D(+)2 x(+) (V (+) − Z(+) /2) + N (−)2 
+
+D(−)2 x(−)(V (−) − Z(−)/2) 
+
+ 
+
++ Λ2ω2
+
+A
+
+q2ωω T i 
+
+Λ2ω2
+
+A/ω 2 − (1 − ω∗pi /ω )
+
+(1 /τ + ω∗ni /ω ) ; (57) 20 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+where 
+
+T (x) = x3 + (5 /2) x +  x4 + 2 x2 + (3 /2)  Z(x) , (58) 
+
+U (x) = x5 + 3 x3 + (13 /2) x +  x6 + (5 /2) x4 + (9 /2) x2 + (15 /4)  Z(x) ,L(x) = x7 + (5 /2) x5 + (19 /4) x3 + (63 /8) x +  x8 + 2 x6 + 3 x4 + 3 x2 + 3 /2 Z(x) ,M (x) = x9 + 2 x7 + (11 /2) x5 + (25 /2) x3 + (201 /8) x +  x10 + (3 /2) x8 + 4 x6 + (15 /2) x4
+
++9 x2 + 21 /4 Z(x) .
+
+Funding 
+
+This work has been carried out within the framework of the EUROfusion Consortium, funded by the European Union via the Euratom Research and Training Programme (Grant Agreement No. 101052200- EUROfusion). Views and opinions expressed are, however, those of the author(s) only and do not necessarily reflect those of the European Union or the European Commission. Neither the European Union nor the European Commission can be held responsible for them. This work was also supported by the MMNLP project CSN4 of INFN, Italy, the National Key R&D Program of China under Grant No. 2024YFE03170000, the Strategic Priority Research Program of Chinese Academy of Sciences under Grant No. XDB0790201, the National Science Foundation of China under Grant No. 12275236, the CNNC Basic Research Program (No. CNNC-JCKY-202640), and the International Partnership Program of Chinese Academy of Sciences under Grant No. 145GJHZ2025017BS. 
+
+Author contributions 
+
+Fulvio Zonca: Methodology (lead); Validation (lead); Writing – original draft (lead); Writing – review & editing (lead). Liu Chen: Methodology (lead); Writing – review & editing (equal). Matteo V. Falessi: Writing – review & editing (equal). Ruirui Ma: Writing – review & editing (equal). Zhiyong Qiu: Writing – review & editing (equal). Guangyu Wei: Writing – review & editing (equal). 
+
+Data availability 
+
+The data cannot be made publicly available upon publication because no suitable repository exists for hosting data in this field of study. The data that support the findings of this study are available upon reasonable request from the authors. 
+
+References 
+
+[1] Chen L and Zonca F 2016 Rev. Mod. Phys. 88 015008 [2] Zonca F and Chen L 2014 Phys. Plasmas 21 072120 [3] Zonca F and Chen L 2014 Phys. Plasmas 21 072121 [4] Chen L and Zonca F 2017 Phys. Plasmas 24 072511 [5] Falessi M V, Carlevaro N, Fusco V, Vlad G and Zonca F 2019 Phys. Plasmas 26 082502 [6] Wei G, Falessi M V, Wang T, Zonca F and Qiu Z 2024 Phys. Plasmas 31 072505 ISSN 1070-664X ( Preprint https://pubs.aip.org/aip/pop/article-pdf/doi/10.1063/5. 0213242/20048577/072505_1_5.0213242.pdf ) URL https://doi.org/10.1063/5.0213242 
+
+[7] Wei G, Zonca F, Valerio Falessi M and Qiu Z 2025 Nucl. Fusion 65 106035 URL 
+
+https://doi.org/10.1088/1741-4326/ae0803 
+
+[8] Wei G, Zonca F, Falessi M V, Qiu Z and Fusco V 2026 Plasma Phys. Control. Fusion 68 
+
+045021 URL https://doi.org/10.1088/1361-6587/ae5ad7 
+
+[9] Belbas S 2013 Appl. Math. Comput. 223 327–345 [10] Chen L, Qiu Z and Zonca F 2024 Physics of Plasmas 31 040701 ISSN 1070-664X ( Preprint 
+
+https://pubs.aip.org/aip/pop/article-pdf/doi/10.1063/5.0203053/19870241/ 040701_1_5.0203053.pdf ) URL https://doi.org/10.1063/5.0203053 
+
+[11] Chen L, Liu P, Ma R, Lin Z, Qiu Z, Wang W and Zonca F 2024 Nuclear Fusion 65 016018 URL https://doi.org/10.1088/1741-4326/ad8b5c 
+
+21 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+[12] Zonca F, Wei G, Falessi M, Chen L, Lauber P, Bottino A, Hayward-Schneider T, Meng G, Briguglio S, Mishchenko A and Qiu Z 2025 Proceedings of the 30.th IAEA Fusion Energy Conference (IAEA FEC 2025) (Vienna, Austria, October 13 - 18: IAEA, Vienna) URL 
+
+https://conferences.iaea.org/event/392/papers/35776/files/13246-Zonca_ etal-TH-C_8pp.pdf 
+
+[13] Zonca F, Chen L, Briguglio S, Fogaccia G, Milovanov A V, Qiu Z, Vlad G and Wang X 2015 
+
+Plasma Phys. Control. Fusion 57 014024 [14] Citrin J and Mantica P 2023 Plasma Physics and Controlled Fusion 65 033001 URL 
+
+https://doi.org/10.1088/1361-6587/acab2b 
+
+[15] Garcia J, Kazakov Y and Coelho R et al 2025 Nat. Rev. Phys. 7 190 URL 
+
+https://doi.org/10.1038/s42254-025-00814-8 
+
+[16] Na Y, Hahm T and Diamond PH et al 2024 Nat Commun. 15 7846 URL 
+
+https://doi.org/10.1038/s41467-024-52182-z 
+
+[17] Mazzi S, Garcia J and Kazakov YO et al 2026 Rev. Mod. Plasma Phys. 10 1 URL 
+
+https://doi.org/10.1007/s41614-025-00211-9 
+
+[18] Zonca F, Chen L and Santoro R A 1996 Plasma Phys. Control. Fusion 38 2011 [19] Tsai S and Chen L 1993 Phys. Fluids B 5 3284 [20] Chen L 1994 Phys. Plasmas 1 1519 [21] Zonca F, Chen L, Briguglio S, Fogaccia G, Vlad G and Wang X 2015 New J. Phys. 17 013052 [22] Chavdarovski I and Zonca F 2009 Plasma Phys. Control. Fusion 51 115001 [23] Crisanti F, Ambrosino R, Falessi M, Gabellieri L, Giruzzi G, Granucci G, Innocente P, Mantica P, Ramogida G, Vlad G, Albanese R, Alessi E, Angioni C, Agostinetti P, Aucone L, Auriemma F, Baiocchi B, Balbinot L, Balestri A, Barberis T, Baruzzo M, Bolzonella T, Bonanomi N, Bonfiglio D, Brezinsek S, Calabr` o G, Cani F, Casiraghi I, Castaldo A, Castaldo C, Cavedon M, Ceccuzzi S, Cichocki F, Ciotti M, Day C, De Piccoli C, Dose G, Emanueli E, Frassinetti L, Figini L, Fusco V, Giovannozzi E, Gobbin M, Koechi F, Kryzhanovskyy A, Li Y, Lombroni R, Luda T, Mariani A, Martin P, Meineri C, Murari A, Muscente P, Napoli F, Nardon E, Neu R, Nocente M, Notazio M, Nowak S, Pigatto L, Piron C, Porcelli F, Roccella S, Rubino G, Scarpari M, Sozzi C, Spizzo G, Subba F, Taccogna F, Tantos C, Terranova D, Tsitrone E, Uccello A, Van Eester D, Vianello N, Vincenzi P, Wischmeier M and Zonca F 2024 
+
+Nuclear Fusion 64 106040 URL https://doi.org/10.1088/1741-4326/ad6e06 
+
+[24] Giruzzi G, Martin P, Angioni C, Brezinsek S, Crisanti F, Day C, Dose G, Falessi M, Innocente P, Mantica P, Nardon E, Sozzi C, Terranova D, Tsitrone E, Van Eester D, Vincenzi P, Vlad G, Wischmeier M, Agostinetti P, Albanese R, Alberti G, Alessi E, Ambrosino R, Artaserse G, Artaud J, Aucone L, Auriemma F, Bagnato F, Baiocchi B, Balbinot L, Bolzonella T, Bonanomi N, Boncagni L, Bonfiglio D, Bonifetto R, Brochard G, Bufferand H, Cardinali A, Carlevaro N, Carusotti S, Casiraghi I, Castaldo A, Castaldo C, Cavedon M, Ceccuzzi S, Centioli C, Ciotti M, Ciraolo G, Coenen J, Corre Y, Dalla Palma M, Dal Molin A, De Piccoli C, Dumont R, Falchetto G, Fassina A, Figini L, Fiorucci D, Firdaouss M, Frassinetti L, Fusco V, Gabellieri L, Gallo A, Garcia J, Gaspar J, Ghezzi F, Giegerich T, Gobbin M, Hillairet J, Hopf C, Hu Q, Iafrati M, Jacquet P, Joffrin E, King D, Kominis Y, Lauber P, Litaudon X, Lombardo J, Maget P, Mariani A, Marocco D, Missirlian M, Morales J, Murari A, Nallo G, Neu R, Nocente M, Notazio M, Nowak S, Peruzzo S, Pigatto L, Piron C, Piron L, Porcelli F, Ramogida G, Ricci D, Richou M, Rubino G, Sabot R, Salewski M, Spizzo G, Subba F, Theiler C, Testa D, Tsironis C, Vassallo E, Varoutis S, Veronese F, Vianello N, Wirtz M, Wiesen S, Zonca F and Zuin M 2026 Nuclear Fusion 66 116017 URL 
+
+https://doi.org/10.1088/1741-4326/ae7a8d 
+
+[25] Zonca F, Biancalani A, Chavdarovski I, Chen L, Di Troia C and Wang X 2010 J. Phys.: Conf. Ser. 260 012022 [26] Chavdarovski I and Zonca F 2014 Phys. Plasmas 21 052506 22 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+[27] Heidbrink W, Du X, Chen L, Austin M, Bao J, Brochard G, Ma R, McKee G, Van Zeeland M and Yan Z 2025 Nuclear Fusion 65 112002 URL 
+
+https://doi.org/10.1088/1741-4326/ae06b2 
+
+[28] Ma R, Chen L, Zonca F, Li Y and Qiu Z 2022 Plasma Physics and Controlled Fusion 64 
+
+035019 URL https://dx.doi.org/10.1088/1361-6587/ac434a 
+
+[29] Xu M, Ma R, Xu L, Li Y, Zhao H, Chen W, Wang S, Li G, Zhong G, Wang F, Jin Y, Huang J, Zang Q, Liu H, Hu L, Gong X, Xu G, Hu J, Wan B and the EAST Team 2022 Nuclear Fusion 62 126041 URL https://doi.org/10.1088/1741-4326/ac9292 
+
+[30] Ma R, Heidbrink W W, Chen L, Zonca F and Qiu Z 2023 Physics of Plasmas 30 042105 ISSN 1070-664X ( Preprint https://pubs.aip.org/aip/pop/article-pdf/doi/10.1063/5. 0141186/16831530/042105_1_5.0141186.pdf ) URL https://doi.org/10.1063/5.0141186 
+
+[31] Li Y, Falessi M V, Lauber P, Li Y, Qiu Z, Wei G and Zonca F 2023 Plasma Physics and Controlled Fusion 65 084001 URL https://doi.org/10.1088/1361-6587/acda5e 
+
+[32] Chen L, Lin Z, White R B and Zonca F 2001 Nucl. Fusion 41 747 [33] Connor J W, Tang W M and Taylor J B 1983 Phys. Fluids 26 158 [34] Hasegawa A and Chen L 1975 Phys. Rev. Lett. 35 370 [35] Hasegawa A and Chen L 1976 Phys. Fluids 19 1924 [36] Chen L and Hasegawa A 1991 J. Geophys. Res. 96 1503 [37] Chen L, Zonca F and Lin Y 2021 Rev. Mod. Plasma Phys. 5 1 URL 
+
+https://doi.org/10.1007/s41614-020-00049-3 
+
+[38] Zonca F, Chen L, Santoro R A and Dong J Q 1998 Plasma Phys. Control. Fusion 40 2009 [39] Gelfand I M and Fomin S V 1963 Calculus of Variations (Englewood Cliffs, New Jersey: Prentice-Hall, Inc.) [40] Zonca F and Chen L 1996 Phys. Plasmas 3 323 [41] Du X, Chen L, Heidbrink W W, Van Zeeland M A, Austin M E, Chen J, Liu Y, McKee G and Yan Z 2024 Phys. Rev. Lett. 132 (21) 215101 URL 
+
+https://link.aps.org/doi/10.1103/PhysRevLett.132.215101 
+
+23

@@ -1,0 +1,105 @@
+{
+  "date": "20261124-20261203",
+  "date_label": "2026-11-24 ~ 2026-12-03",
+  "generated_at": "2026-12-03 11:55:47 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.36156v1",
+      "route": "20261124-20261203/2611.36156v1-uniplasmaturb-a-unified-multi-field-reconstruction-and-forecasting-framework-for-tokamak-edge-plasma-turbulence",
+      "title": "UniPlasmaTurb: A Unified Multi-Field Reconstruction and Forecasting Framework for Tokamak Edge Plasma Turbulence",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "托卡马克边界等离子体湍流重建与预测",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    },
+    {
+      "paper_id": "2611.41271v1",
+      "route": "20261124-20261203/2611.41271v1-resonant-theory-with-asymptotic-transit-effects-of-toroidal-ion-temperature-gradient-instability-in-general-geometry",
+      "title": "Resonant theory with asymptotic-transit effects of toroidal ion-temperature-gradient instability in general geometry",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "ITG不稳定性色散关系在托卡马克与仿星器几何下经回旋动理学模拟验证",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    },
+    {
+      "paper_id": "2611.40181v1",
+      "route": "20261124-20261203/2611.40181v1-scalable-solvers-for-implicit-eulerian-models-of-magnetized-plasmas",
+      "title": "Scalable Solvers for Implicit Eulerian Models of Magnetized Plasmas",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "托卡马克回旋动理学离子与漂移动理学电子求解器",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    },
+    {
+      "paper_id": "2611.40557v1",
+      "route": "20261124-20261203/2611.40557v1-on-the-kinetic-continuous-spectrum-in-toroidal-plasmas",
+      "title": "On the kinetic continuous spectrum in toroidal plasmas",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "环形等离子体回旋动理学连续谱理论，支撑回旋动理学建模",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    },
+    {
+      "paper_id": "2612.01444v1",
+      "route": "20261124-20261203/2612.01444v1-gyrosplat-direct-and-differentiable-linear-representations-of-plasma-turbulence",
+      "title": "GyroSplat: Direct and Differentiable Linear Representations of Plasma Turbulence",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "可微线性表示压缩回旋动理学等离子体湍流与热输运数据",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    },
+    {
+      "paper_id": "2612.01751v1",
+      "route": "20261124-20261203/2612.01751v1-a-density-free-path-to-ignition-from-integrated-transport-and-plasma-wall-interaction",
+      "title": "A density-free path to ignition from integrated transport and plasma-wall interaction",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "燃烧托卡马克等离子体密度与点火的集成输运建模",
+      "first_seen_at": "2026-12-03 11:55:47 UTC",
+      "updated_at": "2026-12-03 11:55:47 UTC"
+    }
+  ]
+}

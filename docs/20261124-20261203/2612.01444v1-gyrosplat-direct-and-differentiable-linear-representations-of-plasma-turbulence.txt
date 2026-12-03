@@ -1,0 +1,956 @@
+Title: GyroSplat: Direct and Differentiable Linear Representations of Plasma Turbulence
+
+URL Source: https://arxiv.org/pdf/2612.01444v1
+
+Published Time: Wed, 02 Dec 2026 03:25:00 GMT
+
+Number of Pages: 33
+
+Markdown Content:
+# GYRO SPLAT : D IRECT AND DIFFERENTIABLE 
+
+# LINEAR REPRESENTATIONS OF PLASMA TURBULENCE 
+
+Gerald Gutenbrunner 1 Andreas Radler 1 Gianluca Galletti 1 William Hornsby 2
+
+Lorenzo Zanisi 2 Naomi Carey 2 Edoardo Critelli 2 Stanislas Pamela 2
+
+Johannes Brandstetter 1,3 Fabian Paischer 1,31 Institute for Machine Learning, JKU Linz  
+
+> 2
+
+United Kingdom Atomic Energy Authority, Culham  
+
+> 3
+
+Mistral AI 
+
+blogpost § code dataset 
+
+## ABSTRACT 
+
+Gyrokinetic simulations model the plasma turbulence governing heat transport in magnetically confined fusion devices. Due to their 5D nature, these simulations are computationally expensive and produce massive data volumes, with a single run producing tens of terabytes of data. This makes directly storing intermediate timesteps impractical and motivates the use of (lossy) compression. Recent neural compression approaches achieve favorable rate–distortion trade-offs by augment-ing reconstruction objectives with physics-informed losses that preserve derived quantities such as the electrostatic potential and heat flux. However, neural net-work based representations can be difficult to optimize and refine when additional constraints are imposed. We introduce GyroSplat, a compression method for gy-rokinetic fields inspired by Gaussian splatting. GyroSplat represents each plasma field as a weighted sum of independent Gaussian–Gabor splats, yielding a rep-resentation that is linear in its coefficients. This linearity enables a staged opti-mization strategy in which splats are first fitted to minimize reconstruction error, then refined against the potential, and subsequently new splats are added to cor-rect the transport. Moreover, derived quantities admit closed-form expressions in terms of the splat coefficients, enabling efficient refinement via a Gauss–Newton procedure. Experiments on gyrokinetic simulations show that GyroSplat achieves improved trade-offs at matched storage over established compression baselines on the potential and fitted heat-flux spectrum while remaining competitive on field reconstruction. Our experiments use one family of electrostatic turbulence with kinetic ions and adiabatic electrons. These results highlight Gaussian splatting as an effective and flexible approach to compression of scientific simulation data. 
+
+## 1 INTRODUCTION 
+
+Magnetic confinement fusion aims to produce energy by fusing hydrogen isotopes in a plasma that is confined by strong magnetic fields. Turbulent transport in the plasma is a central challenge for fusion energy and a major obstacle to reactor designs. Gyrokinetic simulations are the standard tool for studying such turbulence, and a single reactor design cycle may require thousands of them, run across different plasma profiles. The gyrokinetic equations evolve a 5D distribution function in time. After an initial linear growth phase, the turbulence saturates nonlinearly and settles into a statistically steady state. The main quantity of interest for practitioners is the turbulent heat flux, which transports energy out of the plasma and degrades confinement. A major practical bottleneck of gyrokinetic simulations is their storage demand. Practitioners are mainly interested in derived quantities such as electrostatic potentials and heat flux, particle, and momentum fluxes, and are usually forced to discard the underlying 5D snapshots due to their sheer size. As a result, post-hoc analysis, such as revisiting existing diagnostics or deriving new ones, is infeasible. This is particularly limiting for complex cases involving electromagnetic effects, where 1arXiv:2612.01444v1 [physics.plasm-ph] 1 Dec 2026 ky, i                      
+
+> ky
+> Snapshot Fit in three stages Store Reconstruct
+> 5D distribution f
+> ψione splat
+> ×
+> velocity position base splats + Gabor splats refine flux
+> fit fand ϕinclude flux in the fit adjust Gabor weights only
+> θa
+> ∫
+> ψiΦAkŷ
+> f= Ψ( θ)â
+> ϕ= Φ â
+> Q(ky) = a A kya
+> 123
+
+Figure 1: GyroSplat compression in three stages. Stage 1 fits base Gaussian splats to the distri-bution and potential. Stage 2 adds Gabor splats and jointly fits reconstruction and transport. Stage 3 adjusts only the Gabor amplitudes at fixed geometry. The stored geometry θ, amplitudes a and normalization information define the reconstructed snapshot. Potential and heat flux can also be evaluated from the coefficients using matrices computed from the splats and simulation geometry. practitioners may need to revisit diagnostics to refine the design space. Lossy compression offers a way to reduce storage requirements while retaining the information needed for such analyses (Choi et al., 2021; Galletti et al., 2026a). However, existing approaches typically struggle to compress field data effectively while preserving derived quantities of interest. Here we fix the storage budget, aim-ing to retain a trajectory in the space of one raw snapshot, and measure the resulting reconstruction and diagnostic errors. To tackle this problem, we introduce GyroSplat, a compression method for gyrokinetic fields in-spired by Gaussian splatting. GyroSplat represents a snapshot as a weighted sum of individually parameterized Gaussian–Gabor splats (Wurster et al., 2024). Each splat describes a localized part of the distribution via its position, shape and amplitude. GyroSplat is fit in three stages. First, we fit the distribution with Gaussian splats, then refine the fit for the derived potential field, and finally add frequency-modulated Gabor splats (Wurster et al., 2024) to improve heat flux reconstruction. Moti-vated by the governing equations we express the potential field and heat flux as linear and quadratic functions of the splat coefficients, respectively. This yields closed-form derivatives, which enable an efficient Gauss–Newton refinement targeting the quantities of interest. We evaluate GyroSplat on electrostatic turbulence with adiabatic electrons. On this dataset we show that at fixed storage budgets, GyroSplat is competitive at the reconstruction of the 5D distribution function, while fitting the heat-flux spectrum to numerical precision. Finally, GyroSplat retains the most accurate potential in the evaluated comparisons with physics refinement; diagnostics outside the objective are evaluated separately (Appendix G). Our contributions are: • 5D splats for plasma data. We extend Gaussian–Gabor splats to the spatial and velocity co-ordinates of a gyrokinetic distribution. Each snapshot is stored as a fitted set of splat positions, shapes and amplitudes. • Fitting for reconstruction and physical accuracy. We fit the distribution and potential before adding splats to improve transport. With the splat geometry fixed, we refine the amplitudes using linear and quadratic expressions for the diagnostics. This coefficient refinement also applies to Fourier and wavelet representations. • Compression of electrostatic turbulence. Across distinct turbulence states, GyroSplat im-proves the accuracy of the targeted derived quantities while retaining competitive reconstruc-tion error. We compare accuracy and storage with physics-informed neural fields and Fourier and wavelet representations fitted to preserve physical quantities. 
+
+## 2 BACKGROUND AND RELATED WORK 
+
+Plasma turbulence and gyrokinetics. A plasma is an ionized gas whose charged particles interact through electric and magnetic fields. In magnetic fusion devices, turbulence transports heat across 2the confining field, making it harder to sustain fusion temperatures. Predicting this transport requires resolving coupled particle motion and field fluctuations across spatial and temporal scales. Particles at the same position can have different velocities and contribute differently to heat transport. Akinetic description therefore retains their distribution in velocity as well as in position. Gyrokinetics averages over rapid gyromotion to reduce the kinetic description to three position and two velocity coordinates (Brizard & Hahm, 2007), making snapshots expensive to store (Galletti et al., 2026a). In the electrostatic setting considered here, fluctuations are described by the electric potential, with ions treated kinetically and electrons approximated by an adiabatic response. This model is implemented in gyrokinetic simulation codes such as GKW (Peeters et al., 2009). Compression must retain the velocity integrals and correlations that determine fields and fluxes, including the balance between partly cancelling outward and inward transport. Compact representations also support prediction and generation. GyroSwin learns latent features to predict gyrokinetic dynamics (Paischer et al., 2025), and GyroFlow generates turbulent snapshots in latent space (Galletti et al., 2026b). Dynamical low-rank methods instead evolve factorized distributions during simulation (Einkemmer et al., 2025). 
+
+Compression in vision and graphics. Historically, image compression has relied on fixed, hand-designed transforms, such as the discrete cosine transform used in JPEG (Wallace, 1992), wavelet bases (Daubechies, 1992), or PCA (Pearson, 1901). With the rise of deep learning in the 2010s, learned codecs became increasingly popular. Most prominently, variational autoencoders (VAEs) (Kingma & Welling, 2014) learn a continuous latent representation optimized under a rate-distortion objective, while vector-quantized autoencoders (VQ-VAEs) instead map inputs to discrete codes drawn from a learned codebook (van den Oord et al., 2017). More recently, advances at the intersection of vision and graphics introduced Neural Fields (NFs), which parameterize signals as coordinate-based neural networks (Sitzmann et al., 2020). Neural radiance fields (NeRFs) (Milden-hall et al., 2020) build on this representation for 3D scene reconstruction and novel-view synthe-sis. However, because neural fields typically rely on a single MLP, they can be slow to train and reconstruct. To address this, several methods instead combine a small MLP with localized, grid-based feature parameters (Müller et al., 2022). This trend led to the rediscovery of Gaussian splat-ting (Westover, 1991; Zwicker et al., 2002), which represents a scene with a set of explicit, localized primitives. This enables fast training and real-time rendering for tasks such as 3D scene reconstruc-tion (Kerbl et al., 2023) and image compression (Zhang et al., 2024). In contrast to neural fields, individual parameters (i.e. splats) can be added, removed, or updated without affecting the rest of the reconstruction. Neural fields lack this property as changing a parameter generally alters the output everywhere. Subsequent work has further extended Gaussian splats with Gabor functions (Gabor, 1946; Mallat & Zhang, 1993). These introduce localized oscillations within each primitive to further improve the reconstruction quality of fine details (Wurster et al., 2024; Watanabe et al., 2025). 
+
+Compression of physics simulation data. Compression for scientific data shall preserve certain quantities of interest (Seguí & Armour, 2026). While classical approaches often control errors in specified quantities of interest (Ainsworth et al., 2019; Jiao et al., 2022), physics-informed neu-ral compressors directly optimize for them in the training stage. Examples include vector-quantized autoencoders for turbulent flow (Momenifar et al., 2022), VAPOR (Choi et al., 2021) and PINC (Gal-letti et al., 2026a) for plasma data, and neural fields for general relativity (Cranganore et al., 2026a). Another variant is choosing which snapshots to compress via physics-informed adaptive timestep selection (Cranganore et al., 2026b). Optimizing for reconstruction accuracy and physical consis-tency can cause training instabilities (Krishnapriyan et al., 2021; Wang et al., 2021), which motivates multi-loss balancing methods, such as conflict-free gradients (Liu et al., 2025). Physics-informed compression has also been combined with Gaussian splatting, for example to fit PDE solutions (Kang et al., 2025; Rensen, 2024), while Gaussian primitives more broadly have been used to compress scalar volumes (Dyken et al., 2026) and particle simulations (Jiang et al., 2026). GyroSplat differs from these works by using Gaussian–Gabor splats to fit complex 5D distributions through a multi-stage, physics-informed procedure. 
+
+## 3 COMPRESSION WITH 5D SPLATS 
+
+GyroSplat fits each snapshot as a weighted sum of splats in three stages. After fitting Gaussian splats to the distribution and potential, we add Gabor splats. Their oscillations enhance the representation 3in the frequency band used to evaluate heat transport. We then refine the amplitudes of these added splats to reduce the remaining heat flux error. 3.1 FROM GAUSSIAN SPLATS TO A 5D DISTRIBUTION 
+
+A Gaussian splat is a smooth contribution concentrated around a chosen location. Following the 3D Gaussians used by Kerbl et al. (2023), we define the unscaled splat’s envelope g as 
+
+g(p; m, L ) = exp − 12 ∥L−1(p − m)∥22
+
+ , (1) where p is a position, m is the center, and LL ⊤ is the covariance controlling width and orientation. Each splat i has a complex amplitude ai which controls the magnitude and phase of its contribution to the reconstructed field. The final reconstruction is a weighted sum over all splats. Note that in contrast to scene rendering, there is no opacity value. The gyrokinetic distribution function of interest depends on position and velocity coordinates. In field-aligned coordinates, we describe the position by up = ( s, x, y ), where s is the coordinate along the magnetic field line, x is the radial coordinate crossing the nested magnetic flux surfaces of the confinement geometry, and y is the binormal coordinate, running within a flux surface perpendicular to the field line. The velocity space is spanned by uv = ( v∥, μ ), the velocity parallel to the field line and the magnetic moment, respectively. We factorize the two coordinate groups into u = ( uv , u p)
+
+and form a 5D envelope as 
+
+gi(u) = g(uv ; mvi , L vi )
+
+| {z }
+
+> velocity envelope
+
+g(up; mpi , L pi )
+
+| {z }
+
+> spatial envelope
+
+. (2) The first factor selects a region of velocity space and the second selects a region of physical space. The factors Lvi , L pi are lower triangular with positive diagonals, ensuring valid covariance matri-ces. Each splat is separable between velocity and position. Their sum can describe correlations because splats at different positions can have different velocity centers and widths, giving a velocity distribution that changes with spatial position. To represent oscillations at frequencies which are relevant to heat transport, we multiply the Gaus-sian envelope by a plane wave, following Gabor representations (Gabor, 1946; Wurster et al., 2024). The resulting Gaussian–Gabor splat and the decoded distribution are 
+
+ψi(u) = gi(u)eik⊤  
+
+> i(up−mpi)
+
+, ˆf (u) = 
+
+> N
+
+X
+
+> i=1
+
+aiψi(u). (3) Here N is the number of splats, ai ∈ C is a complex amplitude, and ki is the spatial frequency of the oscillatory factor. We call the Gaussian with ki = 0 a base splat and the modulated Gaussian with ki̸ = 0 a Gabor splat . The real part of a Gabor splat alternates between positive and negative values within its envelope, as illustrated in Fig. 6. Modulation shifts the spectrum toward the chosen frequency, allowing one localized splat to describe several oscillations. We modulate along the binormal direction, ki = (0 , 0, k y,i ), because it determines large parts of the turbulent transport. An independently stored splat has five center coordinates, nine Cholesky entries, one modulation frequency and two amplitude values, giving 17 real parameters. We deploy the Gabor splats as groups, where the 14 envelope parameters are shared and stored once per group, while their individ-ual amplitudes and frequencies remain separate. This merging of Gabor splats into groups enhances the storage capabilities by more than three times, compared to base splats. A Gabor group occupies the same location, but with the learnable amplitudes can adjust their influence on the reconstruction. We also store four normalization values per snapshot. Section 3.3 describes the parameter allocation, and Appendix A gives the storage convention. 3.2 PHYSICAL QUANTITIES FROM THE COEFFICIENTS 
+
+Linear and quadratic diagnostics. To fit a compressed distribution on certain derived diagnos-tics, we first need to know how these quantities depend on the stored coefficients. In reduced-order models (Berkooz et al., 1993; Rozza et al., 2008), we can write the reconstruction as ˆf = Ψ c, where 
+
+c contains the coefficients and the columns of Ψ are fixed basis functions, such as Fourier modes, 4wavelets, or splats. Substituting this reconstruction into a linear diagnostic d(f ) = Lf or a quadratic diagnostic qj (f ) = f HBj f , with Bj Hermitian, gives 
+
+ˆd = ( LΨ) c, ˆqj = cH(Ψ HBj Ψ) c. (4) Here H denotes conjugate transpose. With a fixed basis, the matrices LΨ and ΨHBj Ψ can be computed once and reused to evaluate the diagnostics and their derivatives. Weighted integrals are linear examples. In fluid simulations, kinetic energy at fixed density is quadratic in velocity, and enstrophy is quadratic in vorticity (Kraichnan, 1967). These quantities keep their quadratic form even when the flow evolves nonlinearly, so the same coefficient calculation applies. For Fourier and wavelet representations, the basis functions are fixed throughout fitting. Splats also have learned geometry θ = {mvi , m pi , L vi , L pi , k i}Ni=1 , which determines Ψ( θ). We hold this geometry fixed during coefficient updates. Section 4.4 compares how fitting physical quantities changes the distribution reconstructed by splats, Fourier modes and wavelets. 
+
+Gyrokinetic potential and heat flux. For electrostatic plasma data, the potential is obtained from the distribution through the linear quasineutrality map (Brizard & Hahm, 2007). Heat flux combines the drift generated by this potential with an energy-weighted velocity moment of the distribution. Both factors are linear in the distribution, making their product quadratic. Applying Eq. 4 to the potential and heat flux spectrum gives 
+
+ˆϕ = Φ a, ˆQ(ky ) = aHAky a. (5) Here Q(ky ) is the heat flux at binormal Fourier mode ky . Column i of Φ is the potential of basis function i at unit amplitude. The Hermitian matrix Aky combines the pairwise contributions of basis functions to flux at mode ky . Appendix B derives these expressions from the discrete velocity integrals and field solve. The matrices Φ and Aky depend on the splats and simulation geometry and can be recomputed when needed. Their products and derivatives can also be evaluated without forming dense matrices. A constant coefficient accounts for normalization offsets. 3.3 A THREE -STAGE FITTING PIPELINE 
+
+Fitting follows the three stages depicted in Figure 1. We allocate approximately 75% of the parame-ter budget to base splats and 25% to groups of Gabor splats, which are added in stage 2. Appendix C gives initialization settings and parameter counts. 
+
+Stage 1. Fit base splats to the distribution and potential. We begin with base Gaussian splats (ki = 0 ). First, the zonal component ( ky = 0 ) of the snapshot is normalized separately so that its larger power does not dominate the reconstruction loss. The centers of the splats are then sampled from the grid with probability proportional to the squared magnitude of the normalized distribution. Initial standard deviations are two grid cells, and amplitudes are initialized by the regularized least-squares solve in Eq. (6). For the normalized target f⋆ and the initial splat geometry, we first solve only for the amplitudes (Golub & Pereyra, 1973), 
+
+a⋆ = arg min  
+
+> a
+
+∥Ψa − f⋆∥22 + λa∥Da ∥22, (6) where D is a diagonal regularization matrix and λa sets its strength. Starting from these fitted amplitudes, we optimized the center, shape and amplitudes of the splats with AdamW (Loshchilov & Hutter, 2019) on a Huber loss (Huber, 1964). After the distribution fit, we continue updating the same parameters with AdamW and distribution MSE combined with L1 loss on the standardized potential, following PINC (Galletti et al., 2026a). We deviate from the PINC recipe by omitting the flux loss in this stage. At the end of stage 1, the base splats approximate both the distribution and potential. Appendix C gives the update schedule. 
+
+Stage 2. Add Gabor splats and fit both groups jointly. We use the reserved budget to add groups of seven Gabor splats. The splats in a group share one Gaussian envelope throughout fitting and have separate amplitudes and modulation frequencies. Group centers are spread across the 5D grid. The initial binormal modes are m ∈ { 1, 6, 11 , 16 , 21 , 26 , 31 }, corresponding to ky = 2 πm on normalized y. These seeds span the range of nonzero modes used by the flux objective. Figure 6 5−80 080 160                
+
+> band flux
+> ground truth 1.000
+> field PSNR
+> GyroSplat 0.976
+> 38.58 dB
+> field only 0.988
+> 42.65 dB
+> NF+physics 0.933
+> 38.83 dB
+> Haar+refine 3.966
+> 24.42 dB
+> outward Q+inward Q−net = Q+−Q−
+> +39.55 +39.55 +31.97 +39.56 +39.55
+
+Figure 2: Outward, inward and net heat flux for one snapshot at the 142 × byte budget. Haar + refinement matches the net while carrying excessive opposing transport. The numbers below each method give this snapshot’s κ/κ truth and field PSNR. This example shows what cancellation reveals beyond flux error; Appendix A describes the construction of the Haar totals. illustrates how modulation shifts a splat’s spectrum. We initialize the added amplitudes by fitting the residual of the base splats, then solve again with the potential residual included. During the joint fit, distribution and potential losses update the base splats, while the flux loss updates the Gabor groups. Both groups contribute to all reconstructed quantities, so changes to either can affect every metric. 
+
+Stage 3. Refine the flux at fixed geometry. The final stage adjusts the Gabor splat ampli-tudes while keeping the splat geometry fixed. We use damped Gauss–Newton steps on the flux residuals (Nocedal & Wright, 2006). Let aG contain the Gabor amplitudes from Eq. 3 and set 
+
+z = (Re aG, Im aG). The vector q(z) has the heat flux values in the fitted band, and q⋆ their refer-ence values. With J(z) their Jacobian, a step solves 
+
+δ = arg min  
+
+> d
+
+∥J(z)d − [q⋆ − q(z)] ∥22 + λ∥d∥22, z ← z + δ. (7) The minimization considers possible changes d to the Gabor amplitudes and selects δ. The parameter 
+
+λ controls how strong large changes are penalized. We obtain the Jacobian by differentiating the quadratic flux readout with respect to the real and imaginary Gabor amplitudes. The squared flux residual is quartic, so we solve the problem iteratively, with damping to limit each update. We evaluate the final reconstruction on the distribution and potential as well as the fitted flux. 
+
+## 4 EXPERIMENTS 
+
+In this section we elaborate on the experimental design around simulation data and storage budgets (Section 4.1), followed by the baselines we compare GyroSplat to (Section 4.2) and the metrics used for evaluation (Section 4.3). Finally, we present our results in Section 4.4. 4.1 SIMULATION DATA AND COMPRESSION RATIOS 
+
+Data collection. We reuse a subset of the dataset introduced in Paischer et al. (2025). The dataset is generated by sampling configurations around the cyclone-base-case (Dimits et al., 2000) gener-ated with GKW (Peeters et al., 2009) and parameterised by four dimensionless parameters. These comprise the ion-temperature gradient R/L t, density gradient R/L n, magnetic shear ˆs, and the safety factor q. We filter this dataset to assemble a diverse set of snapshots that exhibit different characteristics through the compression lens. Specifically, we select 39 saturated-phase snapshots from 27 trajectories, with 12 streamer, 12 mixed and 15 strong-zonal states. Streamer states con-tain radially elongated fluctuations, strong-zonal states are dominated by the binormally averaged (ky = 0 ) component, and mixed states have neither dominant pattern. Each snapshot contains one complex ion distribution function on a 32 × 8 × 16 × 85 × 32 grid, ordered as (v∥, μ, s, x, y ), with adiabatic electrons. For more details on data generation we refer to Appendix A. 
+
+Evaluation at fixed compression ratios. We define the compression ratio (CR) as raw bytes divided by compressed payload bytes, including sparse support. Shared decoder storage and file overhead are reported separately (Appendix E). To keep the comparison across methods fair while remaining computationally tractable, we evaluate methods at two fixed CRs, 302 and 142, and com-pare compression quality using the metrics from Section 4.3. These values are the smallest CRs 6reached by Galletti et al. (2026a)’s largest autoencoder and neural field models that fit on a single H100 GPU (80 GB) under full-batch gradient descent. 4.2 BASELINES 
+
+We identify three different categories of methods that are commonly used in practice, (i) classical codecs, (ii) neural compressors and splats, and (iii) the aforementioned with physics refinement. We select representatives for each category as outlined below for a thorough comparison of compression methods. 
+
+Classical codecs. We compare to classic compression methods such as wavelet and Fourier top-K
+
+codes (Daubechies, 1992; DeVore, 1998), principal component analysis (PCA) (Eckart & Young, 1936), ZFP (Lindstrom, 2014) and SZ3 (Liang et al., 2023). These baselines compress the distribu-tion without an additional physical objective. 
+
+Neural compressors and plain splats. For a comparison to neural compressors we include a set of Autoencoders (Galletti et al., 2026a, AE), also comprising Variational Autoencoders (Kingma & Welling, 2014, VAE), and Vector-quantized Autoencoders (van den Oord et al., 2017, VQ-VAE). They are trained on the reconstruction-only objective from PINC (Galletti et al., 2026a) on a training split that does not encapsulate the evaluation samples. In addition we include the neural fields from Galletti et al. (2026a), and Gaussian splats fitted only to the 5D distribution function. 
+
+Baselines with physical refinement. To compare physical refinement across representations, we include physics losses and Fourier and Haar codes refined against 3D potential field and heat flux. PINC reports unstable end-to-end autoencoder training with physical losses (Galletti et al., 2026a); we additionally refine the latent codes through frozen AE, VAE and VQ-VAE decoders (Appendix H). Appendix A gives the baseline settings and parameter-selection procedures. 4.3 METRICS 
+
+We elaborate on the metrics we use for evaluating our results as follows. Unless mentioned oth-erwise, we report the median across the 39 snapshots, averaged over fitting seeds for stochastic methods. 
+
+Field reconstruction. Peak signal-to-noise ratio (PSNR) measures pointwise mean squared re-construction error (MSE) relative to the squared reference peak, in decibels, according to 
+
+PSNR = 10 log 10 
+
+Pref 
+
+MSE , MSE = 1
+
+M
+
+> M
+
+X
+
+> j=1
+
+|ˆvj − vj |2. (8) Here v is the reference array which is instantiated either by the 5D distribution function f or by the 3D potential field ϕ, ˆv is its reconstruction, M the number of evaluated entries, and Pref the squared reference peak. Higher PSNR means a smaller error. An increase of about 3 dB halves the mean squared error for the same reference. We report PSNR for the distribution f and potential ϕ, using the array layouts and peak conventions specified in Appendix A. 
+
+Heat transport. Practitioners usually investigate the heat flux spectrum Q(ky ) along the ky di-rection, as it provides useful insights into turbulent transport. The spectrum is derived from the 5D distribution function as a quadratic interaction between the 5D field and the 3D potential field as 
+
+Q(ky ) = 
+
+Z
+
+C
+
+Z
+
+v2ϕf dv∥dμ dxds, (9) where C ∈ Rx×s×y comprises geometric and operating parameters, v ∈ Rv∥×μ denotes particle energy, and ϕ ∈ Rx×s×y is the 3D electrostatic potential field. To compare reconstructed and ground-truth heat-flux spectra, we compute the relative L1 error across binormal modes, excluding the zonal mode ( ky = 0 ), 
+
+relL1( Q) = 
+
+P31   
+
+> ky=1
+
+| ˆQ(ky ) − Q(ky )|
+
+P31   
+
+> ky=1
+
+|Q(ky )| . (10) 7Table 1: Compression of electrostatic turbulence at matched byte budgets over 39 snapshots. Stochastic methods average the snapshot median over fitting seeds. Bold marks the best column entry. GyroSplat improves potential and fitted flux accuracy while retaining competitive field recon-struction.                                                                                                                 
+
+> method PSNR f↑PSNR ϕ↑flux relL1 ↓κ/κ truth
+> CR ≈302 ×(294,928 bytes)
+> Wavelet top-K(bior4.4) (Cohen et al., 1992) 34 .40 −12 .87 1.1428 12 .487
+> Wavelet top-K(Haar) (Daubechies, 1992) 34 .40 −8.32 1.0094 5.627
+> PCA, per snapshot (Eckart & Young, 1936) 35 .08 −2.54 0.4551 1.102
+> ZFP (Lindstrom, 2014) 32 .72 −5.61 0.9794 18 .972
+> SZ3 (Liang et al., 2023) 33 .45 −15 .87 1.2873 19 .873
+> Fourier top-K(DeVore, 1998) 35 .25 21 .36 0.2894 4.290
+> Autoencoder (Galletti et al., 2026a) 35 .49 15 .42 0.1308 0.864
+> VAE (Galletti et al., 2026a) 34 .35 9.33 0.1925 0.819
+> VQ-VAE (van den Oord et al., 2017; Galletti et al., 2026a) 34 .16 12 .91 0.2176 0.793
+> Neural field (field objective) (Galletti et al., 2026a) 37 .37 14 .36 0.1720 0.905
+> Neural field ( +physics stage) (Galletti et al., 2026a) 37 .29 26 .63 0.1418 0.884
+> GyroSplat (field objective only) 39 .32 7.38 0.2713 0.957
+> GyroSplat (ours) 37 .63 27 .69 5.2×10 −70.984
+> CR ≈142 ×(626,692 bytes)
+> Wavelet top-K(bior4.4) 36 .57 −12 .25 1.2301 7.251
+> Wavelet top-K(Haar) 36 .26 −7.83 1.0154 5.649
+> PCA, per snapshot 37 .88 1.69 0.3513 1.065
+> ZFP 35 .29 −3.39 0.7987 3.769
+> SZ3 38 .42 −12 .23 0.5367 4.349
+> Fourier top-K36 .57 24 .89 0.1486 3.181
+> Neural field (field objective) 38 .26 15 .17 0.1470 0.917
+> Neural field ( +physics stage) 38 .16 27 .56 0.1048 0.892
+> GyroSplat (field objective only) 41 .44 9.31 0.1662 0.963
+> GyroSplat (ours) 38 .21 29 .24 3.7×10 −80.973
+
+Balance of outward and inward transport. In addition to relative error on the flux spectrum, we define a new metric targeting the balance between outward and inward transport. The reason is that the flux is a sum over pointwise inward and outward transport contributions. The final flux error is measured as an aggregated difference over those, however two methods may obtain similar flux errors while exhibiting larger errors on the underlying pointwise inward and outward transport. To that end, we first define inward and outward contributions, and then assemble them into a metric that measures their difference to ground truth snapshots. Let q denote the heat flux integrand over the simulation domain Ω, and define the outward and inward contributions as Q+ = R 
+
+> Ω
+
+max( q, 0) dΩ 
+
+and Q− = R 
+
+> Ω
+
+max( −q, 0) dΩ , both non-negative, such that the net flux is Q = Q+ − Q−. We then define κ = ( Q+ + Q−)/|Q| which measures the combined magnitude of the positive and negative contributions relative to their net. To measure the distance to ground-truth snapshots, we report 
+
+κ/κ truth , dividing each reconstruction’s ratio by its own snapshot’s reference ratio before taking the median. We verify in Figure 2 that a divergence in in/outward transport is accurately captured by 
+
+κ/κ truth and provide further supporting examples in Figure 5 in the appendix. 4.4 RESULTS 
+
+Improved reconstruction–physics trade-off. We report our main results in Table 1. At matched byte budgets, GyroSplat attains the highest PSNR ϕ and lowest heat-flux error among the baselines in Table 1. As noted in prior work there usually exists a reconstruction–physics trade-off (Seguí & Armour, 2026; Galletti et al., 2026a). Field-only splats have higher distribution PSNR, while physics refinement improves the potential and heat-flux spectrum. Figure 2 shows Haar + refine-ment matching net flux with excessive opposing contributions, whereas GyroSplat retains the total inward/outward balance more accurately. 
+
+Rate–distortion. Figure 3 compares eight byte budgets from 1000 × to 100 ×. GyroSplat has the highest potential PSNR from 600 × to 100 ×; NF + physics is slightly higher at 800 × and 1000 ×,where GyroSplat has lower flux error. Our recipe was tuned around 142 × and 302 ×.
+
+The fitting stages preserve different quantities. The ablations in Table 2 show why we fit the diagnostics in these stages. The potential objective improves the derived field without a large loss of distribution accuracy. Adding flux optimization to this stage helps the transport, but reduces accuracy of the other metrics. Introducing Gabor groups and fitting both groups jointly gives a better balance before the final amplitude polish. In the last stage, the polish reduces the flux error 8Table 2: Ablations on the multi-stage optimization pipeline illustrating a transition from Gaussian splats to our GyroSplat. We report median over 39 snapshots for a compression ratio of 302 ×. Grey settings illustrate harmful choices that result in worse PSNR ϕ and should be avoided. 
+
+configuration within each stage PSNR f ↑ PSNR ϕ ↑ flux relL1 ↓ κ/κ truth 
+
+1 Fit base splats to the distribution and potential 
+
+Gaussian splats 39 .06 8.95 0.4022 0.986 
+
+Potential objective 38 .10 25 .94 0.3178 0.944 
+
+Potential fit with flux loss 37 .99 24 .71 0.1730 0.895 
+
+2 Add Gabor splats and fit both groups jointly 
+
+Joint fit of distribution, potential and flux 37 .59 27 .73 1.4×10 −4 0.984 
+
+3 Refine Gabor amplitudes at fixed geometry 
+
+Gauss–Newton on all splats 37 .77 −3.25 1.1×10 −4 1.037 
+
+No joint fit 37 .67 16 .45 1.9×10 −4 1.015 
+
+GyroSplat 37 .59 27 .71 5×10 −7 0.985 1000 302 142 100 30 35 40                    
+
+> field PSNR f(dB) ↑
+> 1000 302 142 100 510 15 20 25 30
+> potential PSNR ϕ(dB) ↑
+> 1000 302 142 100 10 −8
+> 10 −6
+> 10 −4
+> 10 −2
+> 10 0
+> flux relL1 ↓
+> 1000 302 142 100 0.8 1248
+> κ/κtruth (truth = 1)
+> compression ratio by bytes, ×(more storage →)
+> GyroSplat (ours) GyroSplat (field objective only) Neural field (+ physics stage) Neural field (field objective) Fourier (+ our objective) Fourier top-K
+
+Figure 3: Rate–distortion at matched byte budgets over 39 snapshots. Fitted curves average the snapshot median over three seeds. The black line marks κ/κ truth = 1 . Appendix F gives the full comparison and numerical results. to near zero, while the field and potential metrics change little. It does not replace joint fitting, as the control without that step reduces the PSNR of the potential significantly. Moreover, using stage 3 to change the amplitudes of all splats, damages the potential reconstruction even further. More comparisons and their stopping points are given in Appendix C. 
+
+Physical refinement across representations. Our proposed physics refinement shows strong per-formance when applied to GyroSplat. However, the objective itself is independent of the basis it is being applied to. We apply it to Fourier and Haar codes and to latent codes of frozen pretrained de-coders, with results in Table 3. Fourier refinement reduces flux error while preserving field accuracy and improving the potential. Haar reaches very small flux error at a large field and potential cost; latent refinement improves all three reported reconstruction metrics. The refined transform codes still introduce excessive cancellation, as indicated by κ/κ truth (Figure 4); Appendix H gives the full latent-refinement results. 
+
+## 5 LIMITATIONS 
+
+Our evaluation is restricted to one family of electrostatic turbulence with adiabatic electrons, and our empirical claims apply to this setting. Electromagnetic effects and kinetic electrons introduce additional fields and finer-scale structure, and whether GyroSplat’s accuracy on derived quantities 9Table 3: Reconstruction and diagnostics after physics refinement at matched byte budgets. Scores are medians over 39 snapshots; GyroSplat averages five fitting seeds. The AE, VAE and continuous VQ-VAE codes are refined through frozen decoders (400 Adam steps, at 302 × only). Cancellation is normalized per snapshot, with reference one.                                                
+
+> representation PSNR f↑PSNR ϕ↑flux relL1 ↓κ/κ truth
+> CR ≈302 ×
+> Haar + refinement 12.90 -15.08 1.8×10 −715.814 Fourier + refinement 35.23 23.19 0.024 3.194 AE + refinement 35.88 26.57 0.032 0.857 VAE + refinement 34.75 24.18 0.063 0.816 VQ-VAE + refinement 34.50 22.97 0.087 0.793 GyroSplat 37.63 27.69 5.2×10 −70.984
+> CR ≈142 ×
+> Haar + refinement 22.82 -11.42 8.5×10 −84.419 Fourier + refinement 36.57 25.98 0.008 2.719 GyroSplat 38.21 29.24 3.7×10 −80.973
+
+carries over to these regimes remains to be shown. All comparisons use byte budgets, with shared decoder storage and file overhead reported separately (Appendix E). Our fitting objective targets the 3D potential field and heat-flux spectrum. Additional heat-flux views show mixed results, with larger velocity-space errors than NF + physics and the AE; early solver restarts are also evaluated (Appendix G). 
+
+## 6 CONCLUSION 
+
+Fusion reactor design requires thousands of gyrokinetic simulations for different plasma scenarios to quantify the loss of energy due to plasma turbulence. These simulations cause prohibitive storage demands forcing practitioners to discard useful data. We introduce GyroSplat as an attempt to alleviate this bottleneck. GyroSplat compresses gyrokinetic snapshots with 5D Gaussian–Gabor splats, fitting the 5D distribution function and 3D potential field before refining the splat amplitudes against the reference heat flux spectrum. On electrostatic turbulence with adiabatic electrons, it improves accuracy of the potential and fitted heat-flux spectrum while retaining competitive 5D reconstruction at the evaluated byte budgets. Overall our results demonstrate that GyroSplat is a promising alternative to current compression methods, specifically due to its accuracy on the derived quantities it targets. In the future we aim to apply GyroSplat to gyrokinetic data beyond adiabatic electrons to kinetic electron and electromagnetic setups. Furthermore, we aim to investigate its performance beyond gyrokinetics to domains such as computational fluid dynamics, where derived quantities such as energy and enstrophy need to be preserved during compression. 
+
+## AI-USE STATEMENT 
+
+We used generative AI in two ways. For writing assistance, it helped revise wording and improve clarity. For research ideation and execution, it helped discuss method, baselines and experiment choices, develop and debug code, analyze results, and prepare scientific figures. The authors are responsible for the final manuscript and its results. ACKNOWLEDGMENTS 
+
+This work has been funded by the Fusion Futures Programme. As announced by the UK Gov-ernment in October 2023, Fusion Futures aims to provide holistic support for the development of the fusion sector. The authors acknowledge the use of resources provided by the Isambard-AI Na-tional AI Research Resource (AIRR) (McIntosh-Smith et al., 2024). Isambard-AI is operated by the University of Bristol and is funded by the UK Government’s Department for Business, Innova-tion, Science and Trade (DBIST) via UK Research and Innovation; and the Science and Technology Facilities Council [ST/AIRR/I-A-I/1023]. The ELLIS Unit Linz, the LIT AI Lab, the Institute for Machine Learning, are supported by the Federal State Upper Austria. We thank the projects FWF AIRI FG 9-N (10.55776/FG9), AI4GreenHeatingGrids (FFG- 899943), Stars4Waters (HORIZON-CL6-2021-CLIMATE-01-01), FWF Bilateral Artificial Intelligence (10.55776/COE12). We thank 10 NXAI GmbH, Audi AG, Merck Healthcare KGaA, GLS (Univ. Waterloo), TÜV Holding GmbH, Software Competence Center Hagenberg GmbH, dSPACE GmbH, TRUMPF SE + Co. KG. 
+
+## REFERENCES 
+
+Mark Ainsworth, Ozan Tugluk, Ben Whitney, and Scott Klasky. Multilevel techniques for compres-sion and reduction of scientific data-quantitative control of accuracy in derived quantities. SIAM Journal on Scientific Computing , 41(4):A2146–A2171, 2019. doi: 10.1137/18M1208885. G Berkooz, P Holmes, and J L Lumley. The proper orthogonal decomposition in the analysis of turbulent flows. Annual Review of Fluid Mechanics , 25:539–575, 1993. doi: 10.1146/annurev.fl. 25.010193.002543. A. J. Brizard and T. S. Hahm. Foundations of nonlinear gyrokinetic theory. Rev. Mod. Phys. , 79: 421–468, Apr 2007. doi: 10.1103/RevModPhys.79.421. Jong Choi, Michael Churchill, Qian Gong, Seung-Hoe Ku, Jaemoon Lee, Anand Rangarajan, Sanjay Ranka, Dave Pugmire, CS Chang, and Scott Klasky. Neural data compression for physics plasma simulation. In Neural Compression Workshop @ ICLR , 2021. Albert Cohen, Ingrid Daubechies, and Jean-Christophe Feauveau. Biorthogonal bases of compactly supported wavelets. Communications on Pure and Applied Mathematics , 45(5):485–560, 1992. doi: 10.1002/cpa.3160450502. Sandeep Cranganore, Andrei Bodnar, Arturs Berzins, and Johannes Brandstetter. Einstein fields: A neural perspective to computational general relativity. In International Conference on Learning Representations , volume 2026, pp. 46338–46401, 2026a. Sandeep S. Cranganore, Andrei Bodnar, Gianluca Galletti, Fabian Paischer, and Johannes Brand-stetter. ANTiC: Adaptive neural temporal in situ compressor. In International Conference on Machine Learning (ICML) , volume 306 of Proceedings of Machine Learning Research , 2026b. Ingrid Daubechies. Ten Lectures on Wavelets , volume 61 of CBMS-NSF Regional Conference Series in Applied Mathematics . SIAM, 1992. Ronald A. DeVore. Nonlinear approximation. Acta Numerica , 7:51–150, 1998. doi: 10.1017/ S0962492900002816. A. M. Dimits, G. Bateman, M. A. Beer, B. I. Cohen, W. Dorland, G. W. Hammett, C. Kim, J. E. Kinsey, M. Kotschenreuther, A. H. Kritz, L. L. Lao, J. Mandrekas, W. M. Nevins, S. E. Parker, A. J. Redd, D. E. Shumaker, R. Sydora, and J. Weiland. Comparisons and physics basis of tokamak transport models and turbulence simulations. Physics of Plasmas , 7(3):969–983, 03 2000. ISSN 1070-664X. doi: 10.1063/1.873896. Landon Dyken, Sharmistha Chakrabarti, Nathan Debardeleben, Steve Petruzza, Qi Wu, Will Usher, and Sidharth Kumar. Efficient compression of structured and unstructured volumes via learned 3d gaussian representation, 2026. Carl Eckart and Gale Young. The approximation of one matrix by another of lower rank. Psychome-trika , 1(3):211–218, 1936. doi: 10.1007/BF02288367. Lukas Einkemmer, Katharina Kormann, Jonas Kusch, Ryan G. McClarren, and Jing-Mei Qiu. Areview of low-rank methods for time-dependent kinetic simulations. Journal of Computational Physics , 538:114191, 2025. ISSN 0021-9991. doi: 10.1016/j.jcp.2025.114191. Dennis Gabor. Theory of communication. part 1: The analysis of information. Journal of the Institution of Electrical Engineers - Part III: Radio and Communication Engineering , 93:429– 441, 1946. doi: 10.1049/ji-3-2.1946.0074. Gianluca Galletti, Gerald Gutenbrunner, Sandeep S. Cranganore, William Hornsby, Lorenzo Zanisi, Naomi Carey, Stanislas Pamela, Johannes Brandstetter, and Fabian Paischer. Physics-informed neural compression of high-dimensional plasma data, 2026a. arXiv:2602.04758. 11 Gianluca Galletti, Gerald Gutenbrunner, William Hornsby, Lorenzo Zanisi, Naomi Carey, Stanis-las Pamela, Johannes Brandstetter, and Fabian Paischer. A shortcut to statistically steady-state turbulence with flow matching, 2026b. arXiv:2607.13022. G. H. Golub and V. Pereyra. The differentiation of pseudo-inverses and nonlinear least squares problems whose variables separate. SIAM Journal on Numerical Analysis , 10(2):413–432, 1973. doi: 10.1137/0710036. Peter J. Huber. Robust estimation of a location parameter. The Annals of Mathematical Statistics ,35(1):73–101, 1964. doi: 10.1214/aoms/1177703732. Bo Jiang, Youyuan Liu, Taolue Yang, Sheng Di, and Sian Jin. 3d gaussian splatting for scientific particle data compression and rendering, 2026. Pu Jiao, Sheng Di, Hanqi Guo, Kai Zhao, Jiannan Tian, Dingwen Tao, Xin Liang, and Franck Cappello. Toward quantity-of-interest preserving lossy compression for scientific data. Proc. VLDB Endow. , 16(4):697–710, December 2022. doi: 10.14778/3574245.3574255. Namgyu Kang, Jaemin Oh, Youngjoon Hong, and Eunbyung Park. Pig: Physics-informed gaussians as adaptive parametric mesh representations. In Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu (eds.), International Conference on Learning Representations , volume 2025, pp. 73022–73046, 2025. Bernhard Kerbl, Georgios Kopanas, Thomas Leimkuehler, and George Drettakis. 3d gaussian splat-ting for real-time radiance field rendering. ACM Transactions on Graphics , 42(4), July 2023. ISSN 0730-0301. doi: 10.1145/3592433. Diederik P. Kingma and Max Welling. Auto-encoding variational bayes. In Yoshua Bengio and Yann LeCun (eds.), 2nd International Conference on Learning Representations, ICLR , 2014. Robert H. Kraichnan. Inertial ranges in two-dimensional turbulence. The Physics of Fluids , 10(7): 1417–1423, 07 1967. doi: 10.1063/1.1762301. Aditi Krishnapriyan, Amir Gholami, Shandian Zhe, Robert Kirby, and Michael Mahoney. Charac-terizing possible failure modes in physics-informed neural networks. In M. Ranzato, A. Beygelz-imer, Y. Dauphin, P.S. Liang, and J. Wortman Vaughan (eds.), Advances in Neural Information Processing Systems , volume 34, pp. 26548–26560. Curran Associates, Inc., 2021. Xin Liang, Kai Zhao, Sheng Di, Sihuan Li, Robert Underwood, Ali M. Gok, Jiannan Tian, Junjing Deng, Jon C. Calhoun, Dingwen Tao, Zizhong Chen, and Franck Cappello. Sz3: A modular framework for composing prediction-based error-bounded lossy compressors. IEEE Transactions on Big Data , 9(2):485–498, 2023. doi: 10.1109/TBDATA.2022.3201176. Peter Lindstrom. Fixed-rate compressed floating-point arrays. IEEE Transactions on Visualization and Computer Graphics , 20(12):2674–2683, 2014. doi: 10.1109/TVCG.2014.2346458. Qiang Liu, Mengyu Chu, and Nils Thuerey. Config: Towards conflict-free training of physics in-formed neural networks. In International Conference on Learning Representations , volume 2025, pp. 59531–59566, 2025. Ilya Loshchilov and Frank Hutter. Decoupled Weight Decay Regularization. In International Con-ference on Learning Representations , 2019. S.G. Mallat and Zhifeng Zhang. Matching pursuits with time-frequency dictionaries. IEEE Trans-actions on Signal Processing , 41(12):3397–3415, 1993. doi: 10.1109/78.258082. Simon McIntosh-Smith, Sadaf R. Alam, and Christopher Woods. Isambard-AI: a leadership class supercomputer optimised specifically for Artificial Intelligence, 2024. arXiv:2410.11199. Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. NeRF: Representing scenes as neural radiance fields for view synthesis. In European Conference on Computer Vision (ECCV) , pp. 405–421. Springer, 2020. 12 Mohammadreza Momenifar, Enmao Diao, Vahid Tarokh, and Andrew D. Bragg. A physics-informed vector quantized autoencoder for data compression of turbulent flow. In 2022 Data Compression Conference (DCC) , pp. 01–10, 2022. doi: 10.1109/DCC52660.2022.00039. Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller. Instant neural graphics prim-itives with a multiresolution hash encoding. ACM Transactions on Graphics , 41(4), July 2022. doi: 10.1145/3528223.3530127. Jorge Nocedal and Stephen J. Wright. Numerical Optimization . Springer Series in Operations Research and Financial Engineering. Springer, 2nd edition, 2006. Fabian Paischer, Gianluca Galletti, William Hornsby, Paul Setinek, Lorenzo Zanisi, Naomi Carey, Stanislas Pamela, and Johannes Brandstetter. Gyroswin: 5d surrogates for gyrokinetic plasma turbulence simulations. In D. Belgrave, C. Zhang, H. Lin, R. Pascanu, P. Koniusz, M. Ghas-semi, and N. Chen (eds.), Advances in Neural Information Processing Systems , volume 38, Main Conference, pp. 49227–49254. Curran Associates, Inc., 2025. doi: 10.52202/085713-1647. Karl Pearson. On lines and planes of closest fit to systems of points in space. The London, Edin-burgh, and Dublin Philosophical Magazine and Journal of Science , 2(11):559–572, 1901. doi: 10.1080/14786440109462720. A. G. Peeters, Y. Camenen, F. J. Casson, W. A. Hornsby, A. P. Snodin, D. Strintzi, and G. Szepesi. The nonlinear gyro-kinetic flux tube code GKW. Computer Physics Communications , 180(12): 2650–2672, 2009. doi: 10.1016/j.cpc.2009.07.001. M. L. Rensen. Physics-informed Gaussian splatting: Solving partial differential equations with Gaussians. Master’s thesis, Delft University of Technology, 2024. MSc thesis, Computer Graphics and Visualisation group; supervisors M. Weinmann, B. Buschmann, E. Eisemann. G. Rozza, D. B. Phuong Huynh, and A. T. Patera. Reduced basis approximation and a posteriori error estimation for affinely parametrized elliptic coercive partial differential equations. Archives of Computational Methods in Engineering , 15(3):229–275, 2008. doi: 10.1007/s11831-008-9019-9. Aleix Seguí and Wesley Armour. A geometric lens on physics-aligned data compression. In Pro-ceedings of the 43rd International Conference on Machine Learning , Proceedings of Machine Learning Research. PMLR, 2026. Vincent Sitzmann, Julien Martel, Alexander Bergman, David Lindell, and Gordon Wetzstein. Im-plicit neural representations with periodic activation functions. In H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin (eds.), Advances in Neural Information Processing Systems ,volume 33, pp. 7462–7473, 2020. Aaron van den Oord, Oriol Vinyals, and koray kavukcuoglu. Neural discrete representation learning. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett (eds.), Advances in Neural Information Processing Systems , volume 30, 2017. G.K. Wallace. The jpeg still picture compression standard. IEEE Transactions on Consumer Elec-tronics , 38(1):xviii–xxxiv, 1992. doi: 10.1109/30.125072. Sifan Wang, Yujun Teng, and Paris Perdikaris. Understanding and mitigating gradient flow patholo-gies in physics-informed neural networks. SIAM Journal on Scientific Computing , 43(5):A3055– A3081, 2021. doi: 10.1137/20M1318043. Haato Watanabe, Kenji Tojo, and Nobuyuki Umetani. 3D Gabor splatting: Reconstruction of high-frequency surface texture using Gabor noise. In Eurographics 2025 – Short Papers . The Euro-graphics Association, 2025. doi: 10.2312/egs.20251040. Lee Alan Westover. Splatting: a parallel, feed-forward volume rendering algorithm . The University of North Carolina at Chapel Hill, 1991. Skylar Wurster, Ran Zhang, and Changxi Zheng. Gabor splatting for high-quality gigapixel im-age representations. In ACM SIGGRAPH 2024 Posters . Association for Computing Machinery, 2024. doi: 10.1145/3641234.3671081. URL https://doi.org/10.1145/3641234. 3671081 .13 Xinjie Zhang, Xingtong Ge, Tongda Xu, Dailan He, Yan Wang, Hongwei Qin, Guo Lu, Jing Geng, and Jun Zhang. GaussianImage: 1000 FPS image representation and compression by 2D Gaussian splatting. In European Conference on Computer Vision (ECCV) , volume 15067 of Lecture Notes in Computer Science , pp. 327–345. Springer Nature Switzerland, 2024. doi: 10.1007/978-3-031-72673-6_18. Matthias Zwicker, Hanspeter Pfister, Jeroen Van Baar, and Markus Gross. Ewa splatting. Institute of Electrical and Electronics Engineers, 2002. 14 A ELECTROSTATIC DATASET : EVALUATION PROTOCOL GyroSplat (ours) GyroSplat (field only) Neural field (field obj.) Neural field (+physics) Autoencoder VAE VQ-VAE Wavelet bior4.4 Wavelet Haar Wavelet db4 PCA (per snapshot) ZFP SZ3 Fourier top-K                    
+
+> Fourier (+our objective) Haar (+ refinement)
+> 20 40
+> field PSNR (dB) better →
+> 10 −4
+> 10 −3
+> 10 −2
+> 10 −1
+> 10 0
+> flux error (relL1) better  ←
+> 1520
+> κ/κtruth
+> reference
+> 1
+> 20 30 40
+> field PSNR (dB) better →
+> 1520
+> κ/κtruth
+> reference
+> 1
+> CR ≈302 × (∼288 KiB) CR ≈142 × (∼612 KiB)
+
+Figure 4: Reconstruction and transport at matched byte budgets over 39 snapshots. Light points show individual snapshots (averaged over seeds for stochastic fits); solid markers reproduce Ta-bles 1, 3 and 4. Flux relL1 is clipped at 10 −4 for display. Haar + refinement reaches this floor at a large field-reconstruction cost. Narrow panels show κ/κ truth , with reference one. This appendix gives the electrostatic snapshot selection, storage accounting, baseline configurations and diagnostic checks. 
+
+Evaluation-set construction. The electrostatic dataset consists of 39 held-out snapshots (single saturated-phase time slices, not full trajectories) drawn from 27 distinct nonlinear gyrokinetic flux-tube trajectories generated with the solver GKW (Peeters et al., 2009); each snapshot is the complex distribution function of the kinetic ion species, with the electrons treated adiabatically, stored as interleaved real and imaginary parts in GKW’s normalization over real coordinates (the diagnos-tics Fourier-transform the periodic binormal axis, whose modes are the ky of the banded metrics; §3). The classes: 12 streamer (7 trajectories), 12 mixed (11), 15 strong-zonal (11); two trajecto-ries contribute snapshots to two classes (streamer and mixed) at different times, and at most three timesteps/snapshots come from any one trajectory. 
+
+Set construction and classification. The set was built by classifying a 309-candidate pool (the dataset’s test split, earlier in/out-of-distribution probes, and 48 further held-out trajectories at sev-eral saturated timesteps) with a regime classifier fixed in advance, then balancing per class. The classifier reads each snapshot’s own stored diagnostics. Normalizing the per-ky power spectrum to unit mass, the zonal fraction is its ky =0 share and the flux peak is the mode of the unit-normalized flux spectrum; a snapshot is strong-zonal at zonal fraction ≥ 0.60 , otherwise streamer if its flux peak sits at mode ≥ 5, otherwise mixed. 
+
+Held-out dataset. None of the snapshots appears in the training set of the learned autoencoder, VAE or VQ-VAE baselines. They were also held out when developing GyroSplat’s fitting stages. Every other family fits per snapshot and has no training set. Ramp-phase (pre-saturation) slices were excluded by convention: apparent “streamers” at early times are transients, and saturated streamer states exist only in a minority of the held-out trajectories, which is why the streamer class draws on fewer of them. 
+
+Aggregation across snapshots. We compute each metric on each snapshot and take the median of the 39 values. For stochastic comparison rows, we then average that median over fitting seeds. The cancellation ratio is normalized by the same snapshot’s reference before aggregation. Appendix D separates snapshot dispersion from fitting-seed variation. 15 Evaluation metrics. All methods are evaluated on the same snapshots with the same diagnostic routines. For a reference array v and reconstruction ˆv, we use 
+
+PSNR( v) = 10 log 10 
+
+max u |v(u)|2
+
+⟨| ˆv − v|2⟩u
+
+.
+
+For the distribution, v contains the stored real and imaginary channels; for the potential, it is the real-space potential array. Let Qm denote the heat flux at stored binormal mode m. We evaluate the complete nonzero spectrum, 
+
+relL1( Q) = 
+
+P31  
+
+> m=1
+
+| ˆQm − Qm|
+
+P31  
+
+> m=1
+
+|Qm| , κ = Q+ + Q−
+
+|Q+ − Q−| .
+
+Here Q+ and Q− are the positive and negative contributions of the transport integrand, summed over the same nonzero modes and all remaining diagnostic coordinates. The tables report κ/κ truth ,with the reference computed on that same domain. 
+
+Budgets. Compression ratios divide the raw snapshot’s 89 ,128 ,960 bytes by encoded payload bytes. The two targets are 294 ,928 and 626 ,692 bytes. Normalization is included in the code; sparse transforms also include support storage. Each stored real value uses fp32. File-container overhead and shared decoders are reported separately in Appendix E. The reduced-storage precision controls in Table 6 state their own byte ratios. 
+
+Storage accounting for top-K codes. A sparse transform code stores both coefficient values and the support needed to decode them, within the same byte budget. Neural latents are stored per snapshot while decoder weights are shared. For VQ-VAE we use a continuous code of the same byte size as AE/VAE, also matching its refined code; index-only storage would be smaller. Appendix E reports these costs separately. 
+
+Learned-latent budget. The AE, VAE and continuous VQ-VAE codes have a native payload of 
+
+294 ,912 bytes, near 302 ×, so no latent row is imported into the 142 × block. We refine their codes through frozen decoders at this native budget (Appendix H). 
+
+Baselines. The AE, VAE and VQ-VAE rows use the reconstruction-only configurations from PINC (Galletti et al., 2026a). We additionally refine their stored codes with physics losses through frozen decoders. The neural fields use the PINC procedure with and without a physics stage. Clas-sical baselines comprise Fourier and wavelet top-K codes, per-snapshot PCA, and the byte streams from ZFP and SZ3. Five fitting seeds are used for GyroSplat and NF + physics, and three for field-only NF and splats. Classical codes and fixed-decoder reconstructions are evaluated without a fitting-seed sweep. 
+
+Baseline settings and parameter selection. We reuse the AE, VAE and VQ-VAE configurations for reconstruction-only training and retrained these model following the PINC (Galletti et al., 2026a) recipe. Their architecture and training choices follow that work, rather than a new hyperparameter search for this comparison. We evaluate the models on the 39 held-out snapshots at their native 
+
+294 ,912 -byte latent budget. These rows do not retrain decoder weights; Appendix H evaluates physics refinement of the stored codes. The VAE uses one reproducible latent sample per snapshot. The neural fields follow the PINC training procedure, with network size adjusted to the two storage tiers. They use discrete coordinate embeddings, SiLU activations and residual connections. Width and depth are 131 and 5 at 302 ×, and 158 and 7 at 142 ×, giving 73 ,799 and 156 ,902 parameters. The real and imaginary channels are standardized separately at each magnetic-moment coordinate. Reconstruction training uses 20 epochs of AdamW, learning rate 7 × 10 −3, weight decay 10 −8 and batches of 4096 points. The learning rate follows cosine decay to 10 −12 , while the sampled fraction of the grid increases linearly from 0.2 to 1. The physics-informed variant adds the PINC distribution, integral, spectral and monotonicity losses for 100 further epochs. This stage uses learning rate 
+
+5×10 −4, weight decay 10 −12 , 20 warmup epochs and cosine decay to 10 −8. It selects the checkpoint by potential PSNR, evaluated every two epochs. Each neural field is fitted to its own snapshot. These settings are inherited from PINC’s implementation and are fixed across the evaluation set. 16 For the classical codecs, parameter selection targets storage rather than a validation loss. Fourier keeps the largest coefficients of the full 5D transform. The wavelet comparison evaluates Haar, db4 and bior4.4 with one decomposition level and periodic boundaries, retaining coefficients according to magnitude. PCA uses the velocity/field-line versus radial/binormal unfolding. Coefficient thresh-olds, PCA ranks and ZFP/SZ3 error tolerances are adjusted per snapshot to approach the requested compression ratio. The wavelet bases are reported as separate variants, rather than choosing a dif-ferent basis for each snapshot. The budgets and support-index conventions are given above. The physically refined Fourier and Haar variants use the fixed objective and update schedule specified below. 
+
+Fitting seed. We fitted five seeds on all 39 snapshots at both byte budgets for GyroSplat and NF + physics, and three for the field-only controls. Table 7 reports snapshot dispersion and seed variation separately, with paired potential comparisons over the 27 trajectories in the accompanying text. 
+
+The flux integrand, Q±, and κ. The reference diagnostics evaluate signed heat flux contributions over velocity, field-line position and Fourier indices (v∥, μ, s, k x, k y ). Summing them gives the net heat flux. We sum positive contributions into Q+ and the magnitudes of negative contributions into 
+
+Q−, giving Q = Q+ − Q− and κ = ( Q+ + Q−)/|Q|. The signs refer to contributions in these diagnostic coordinates. The heat flux spectrum has already summed over most of them, so it does not reveal how much cancellation occurred within each mode. 
+
+Interpreting cancellation. We divide each reconstructed κ by the reference value of the same snapshot. Values above one indicate stronger cancellation relative to net transport; values below one indicate weaker cancellation. The two physical metrics answer different questions. A reconstruction can fit the net flux closely while retaining an inaccurate balance of positive and negative contribu-tions, as the refined transform codes illustrate. Conversely, fitting the distribution alone can give a cancellation ratio close to the reference without recovering the potential or the flux accurately. We therefore read κ/κ truth together with the other reconstruction metrics. 
+
+VAE sampling. We evaluate a fixed, reproducible draw for each VAE reconstruction and store its latent code. This keeps the representation used for scoring available for later checks. The table contains one draw per snapshot; it does not report an average over latent samples. 
+
+Numerical precision and saved representations. The archived reconstruction checks reload the saved codes before evaluation; byte-budget reruns score their final decoded representations at the prescribed precision. This separates the accuracy of the stored result from progress reported during fitting. Flux errors are computed from the stored nonzero-mode spectra (without zonal flow) at their recorded precision, including small nonzero residuals. Reproducing a diagnostic to numerical precision does not establish that every further reduction matters in a simulation, so we also examine distribution, potential and cancellation errors. 
+
+Repeated diagnostic evaluation. At fixed geometry, the linear and quadratic forms permit re-peated evaluation of the diagnostics and their derivatives. The evaluated implementation differenti-ates through the reconstruction and simulation readout without storing dense flux matrices. The flux has a constant Hessian at fixed geometry, although its squared residual generally does not. 
+
+Sign reversals. Relative flux error does not directly indicate whether net transport retains its sign. We check this on all archived final GyroSplat fits at both byte budgets; no net-flux sign is reversed (Appendix J). 
+
+Wavelet variants. The additional wavelet rows test a representation choice without changing the fitting objective. All bases use one decomposition level, periodic boundaries and magnitude-based coefficient selection. Their distribution errors can be similar while their potential, flux and cancel-lation errors differ. Table 4 makes this dependence on the basis visible alongside the two wavelet rows in Table 1. 
+
+Fitting the distribution alone. The field-objective splat baseline asks what the representation can preserve without any loss on physical quantities. It uses global normalization, random centers and 17 −250 0250                
+
+> band flux
+> truth
+> 1.000
+> GyroSplat
+> 1.000
+> Field-only splats
+> 1.011
+> NF
+> 0.950
+> NF+p
+> 0.921
+> AE
+> 0.896
+> VAE
+> 0.865
+> VQ
+> 0.840
+> PCA
+> 1.426
+> ZFP
+> 36.860
+> SZ3
+> 28.386
+> Haar+ refine
+> 11.170
+> CR ≈302 ×
+> outward Q+inward Q−net = Q+−Q−
+> −100 0100
+> band flux
+> truth
+> 1.000
+> GyroSplat
+> 0.976
+> Field-only splats
+> 0.988
+> NF
+> 0.959
+> NF+p
+> 0.933
+> PCA
+> 1.158
+> ZFP
+> 2.630
+> SZ3
+> 3.600
+> Haar+ refine
+> 3.966
+> CR ≈142 ×
+
+Figure 5: Positive, negative and net heat-flux contributions for one snapshot at both byte budgets. Dashed lines show reference values; annotations give this snapshot’s κ/κ truth . Haar + refinement fits the net with much larger opposing contributions, especially at 302 ×. Aggregate results appear in Figure 4 and Tables 1 and 3. Table 4: Additional db4 wavelet results at the two byte budgets (39 snapshots; medians). Sparse support is included. Haar and bior4.4 are already reported in Table 1; κ/κ truth = 1 is the reference. 
+
+Basis CR PSNR f PSNR ϕ Flux relL1 κ/κ truth 
+
+db4 302 × 34 .67 −13 .45 1.0781 18 .050 
+
+db4 142 × 36 .60 −12 .08 1.1530 11 .160 
+
+1,000 Adam updates on distribution MSE, with no amplitude solve, potential fit or Gabor stage. The full budget is assigned to plain Gaussians, which need 16 real parameters because their modulation frequency is fixed at zero. This fit attains high distribution PSNR, but its potential and heat flux remain inaccurate. Its relatively close cancellation ratio does not remove those errors. The result motivates including the diagnostics in fitting rather than relying on distribution accuracy alone. 
+
+The Fourier pair. The refined Fourier row starts from the same top-K code as its reconstruction-only counterpart at each byte budget. Support is held fixed while coefficients are optimized against the physical objective. This isolates refinement within the retained subspace without changing stor-age. 
+
+Coefficient refinement. Fourier and Haar coefficients are first optimized with Adam on the dis-tribution, potential and flux losses, with weights 1, 0.5 and 0.5. Each loss is divided by its value before refinement. We use 400 steps, an initial learning rate of 3 × 10 −3 and cosine decay. Up to eight damped Gauss–Newton steps then reduce the flux residual over modes 1–31. 
+
+What Fourier refinement changes. The Fourier pair shows that direct supervision of a diagnostic is useful beyond the splat representation. Changing the retained coefficients improves potential and flux accuracy while largely preserving the distribution fit. The improvement has limits: cancellation remains excessive and the full-spectrum flux residual does not reach the level of GyroSplat. We 18 repeat the Fourier comparison at both storage tiers to avoid basing the conclusion on one code size. Refinement helps at both, but more retained coefficients permit a closer flux fit. 
+
+Refinement of a Haar code. We apply the coefficient updates to Haar to test how the reconstruc-tion changes when a localized transform code is fitted to the same diagnostics. The flux can be matched closely, but doing so substantially reduces distribution PSNR and does not recover an ac-curate potential. Cancellation also remains too strong. The control supports evaluating the whole reconstructed state after physical fitting, rather than ranking the methods by flux residual alone. For the Haar signed-flux examples, the stored relative L1 residual bounds net-flux error by 
+
+ϵ P 
+
+> ky
+
+|Qref (ky )|. Together with the stored cancellation ratio, this determines Q± = ( κ|Q| ± Q)/2
+
+at the displayed precision. For the plotted snapshot, the gross totals are determined within 9.3×10 −5
+
+at 302 × and 1.1 × 10 −5 at 142 ×; rounding to two decimals is unambiguous. 
+
+Rendering the distribution. Rendering reconstructs a snapshot on the simulation grid from the stored splat parameters. We evaluate the sum in Eq. 3 by using the separation between velocity and position in each splat. Grid coordinates are represented by their indices divided by the number of grid points along each axis, as during fitting. For each splat, we evaluate its Gaussian envelope on the two-dimensional velocity grid and its spatial envelope on the three-dimensional position grid. The spatial factor also includes the oscillatory term of a Gabor splat. We collect these values in matrices V ∈ RNv ×N and S ∈ CNp×N , where Nv and 
+
+Np are the numbers of velocity and spatial grid points, and each column corresponds to one of the 
+
+N splats. The normalized reconstruction is then 
+
+eF = V diag( a) S⊤.
+
+Here a contains the complex splat amplitudes, and S⊤ denotes the transpose. Each entry of eF gives the reconstructed value at one combination of velocity and position. We compute this expression with two real matrix multiplications, one for the real part and one for the imaginary part. The velocity factors are evaluated once per reconstruction and reused across spatial positions. To limit temporary memory, we evaluate the spatial factors and their matrix products in blocks. Every block includes all splats. This avoids constructing a full five-dimensional array for each individual splat. Finally, we reshape the result into the original grid layout, with separate real and imaginary chan-nels. We restore the stored normalization by rescaling the binormally averaged component and the remaining fluctuations separately and adding back their means. The potential and heat flux are eval-uated after this step. The fitting stages differentiate through the same reconstruction to update the splat parameters. 
+
+## B DIAGNOSTICS OF A LINEAR RECONSTRUCTION 
+
+We derive the potential and heat flux of a field written as a sum of fixed basis functions. Table 5 gives the dimensions for the electrostatic dataset. 
+
+From a distribution to potential and flux. Let f ∈ CM denote the sampled distribution and 
+
+Q : CM → CP the discrete quasineutrality map. It integrates over velocity with the simulation weights and solves for the potential on the spatial grid. Thus ϕ = Qf . At each binormal mode, the heat flux diagnostic takes the real part of a sesquilinear pairing Bky (f, ϕ ). This pairing combines an energy-weighted velocity moment of f with the radial drift generated by ϕ, using the same quadrature as the simulation diagnostics. 19 v∥      
+
+> μxys
+> xy
+> xy
+> 0918
+> binormal mode m
+> 01
+> power
+> 0918
+> binormal mode m
+> 01
+> 2D velocity
+
+# ×
+
+> 3D position
+
+# =       
+
+> Base splat Gabor splat
+> modulate
+> m0= 9
+> ψ(u) = gv(uv)gp(up)e2πim0(y−my)
+> Same envelope; shifted spectrum
+> Real-part slices above, complex-splat power below
+
+Figure 6: Gaussian and Gabor splats in position and frequency. The product of 2D velocity and 3D spatial envelopes forms a 5D Gaussian. The right panels show real (x, y ) slices at fixed v∥, μ
+
+and s, with blue for positive and orange for negative values. Below, the power spectra of the full complex splats show the shift from mode zero to the Gabor modulation mode m0 = 9 . The finite envelope gives a band of frequencies around the peak. 
+
+Substituting the splat representation. At fixed geometry, column i of Ψ contains splat ψi evalu-ated on the grid. Substituting ˆf = Ψ a into the diagnostic maps gives 
+
+ˆϕ = Q(Ψ a) = X
+
+> i
+
+aiQ(ψi) = Φ a, 
+
+ˆQ(ky ) = Re X
+
+> i,j
+
+¯aiaj Bky (ψi, Q(ψj )) = aHAky a. 
+
+The potential matrix is Φ = [ Q(ψ1) · · · Q (ψN )] . Defining Cij = Bky (ψi, Q(ψj )) , the flux matrix is its Hermitian part Aky = ( C + CH)/2. The off-diagonal entries account for interactions between different splats. In the measured electrostatic splat banks, an isolated splat carries zero net heat flux, so transport comes from these pairwise terms. These expressions give the diagnostics of the reconstruction; their agreement with the reference depends on the fitted parameters. 
+
+Constructing the operators. Each unit-amplitude splat is evaluated on the grid and passed through the discrete velocity integrals and quasineutrality map. Its potential response becomes one column of Φ. Inner products of its velocity-moment and drift responses provide the entries of Aky ,without rendering every pair of splats. On the electrostatic dataset’s grid, those flux-side responses have 16 · 85 = 1 ,360 entries per mode, giving rank( Aky ) ≤ 2,720 . The operator can therefore be applied through its factors rather than stored as a dense matrix. It must be updated if the geometry changes. 
+
+Offsets and stored information. Fixed normalization offsets give an affine decoder ˆf = b + Ψ a.Augmenting a with a fixed coefficient of one and Ψ with the column b restores the same linear and quadratic notation. The splat parameters and normalization information are stored. Diagnostic ma-trices are derived from these parameters and shared simulation geometry, so storing those matrices is optional and would incur a separate caching cost. 
+
+## C THE FITTING PIPELINE 
+
+Figure 1 and Section 3.3 give the encoding sequence, and Table 2 reports the main stage comparison. This appendix specifies the fitting settings and extends the comparison to the full set of ablations. The fit has the three stages defined in Section 3.3. Table 6 records intermediate operations within those stages, including normalization and initialization, and tests selected changes to the procedure. Its extra rows do not define additional fitting stages. 20 Table 5: Shapes of the diagnostic operators for the electrostatic dataset. Grid sizes are specific to this dataset. The two byte budgets use 6,936 and 14,745 fitted basis functions, respectively, with shared Gabor envelopes. Diagnostic matrices are derived from the stored code and simulation geometry. 
+
+object shape count meaning snapshot x (32 , 8, 16 , 85 , 32) , C M = 11 ,141 ,120 distribution on the 5D grid splat render ψi same as x one per splat unit-amplitude splat field 
+
+Ψ( θ) M × N – decode matrix, ˆx = Ψ aa N , C recipe-dependent stored amplitudes potential ϕ (16 , 85 , 32) , C P = 43 ,520 spatial grid only 
+
+Φ P × N – column i = potential of splat iAky N × N , Hermitian 31 (modes 1.. 31 ) [A]ij = pair (i, j ) flux splat parameters 17 reals per splat §3 
+
+Table 6: Ablation of the fitting procedure on all 39 electrostatic snapshots. Colored groups identify the three fitting stages; normalization and initialization are operations within stage 1. The base-only and mixed representations use the same byte budget, with different allocations of that budget. Alternative rows test the purpose of individual steps or compare changes to the fitting sequence; not every row changes only one setting. Actual byte ratios are shown, including the two reduced-storage controls; all rows use one fitting seed. The flux metric covers modes 1–31.                                                                                                                                                
+
+> stage / ablation CR PSNR f↑PSNR ϕ↑flux relL1 ↓κ/κ truth
+> 1Fit base splats
+> floor (global norm, random placement) 302 .239 .17 7.92 0.2809 0.952 +zonal-split normalization 302 .238 .23 13 .26 0.3434 0.981 +importance placement, exact amplitude init 302 .239 .06 8.95 0.4022 0.986 +geometry warmup (field only) 302 .237 .94 9.00 0.3448 0.966 +physics fine-tune ( ϕon, flux off) 302 .238 .10 25 .94 0.3178 0.944
+> 2Add Gabor splats and fit jointly
+> +Gabor splats 302 .237 .84 17 .40 0.2808 0.992 +ϕ-aware observable co-fit 302 .237 .59 27 .73 1.38 ×10 −40.984
+> 3Refine Gabor amplitudes
+> +flux Gauss–Newton GyroSplat (deployed) 302 .237 .59 27 .71 5.14 ×10 −70.985
+> Alternative configurations
+> co-fit →field-optimal solve ( field_solve )302 .237 .86 10 .85 0.2905 1.005
+> polish without co-fit ( gn_nocofit )302 .237 .67 16 .45 1.88 ×10 −41.015
+> no modulation, equal bytes, to fine-tune ( noky )302 .238 .15 26 .20 0.3120 0.939
+> random placement, after field fitting ( random_init )302 .239 .02 15 .86 0.2834 0.960
+> random placement, end-to-end ( random_full )302 .236 .28 26 .67 5.57 ×10 −61.246
+> field fit without amplitude warm start ( no_warmstart )302 .235 .90 −1.85 0.7104 1.392
+> flux term on at the fine-tune ( flux_on )302 .237 .99 24 .71 0.1730 0.895
+> all Gabor splats, after field and potential fitting ( all_gabor )302 .336 .85 23 .32 0.1759 1.280
+> all Gabor splats, end-to-end ( all_gabor_full )302 .336 .86 10 .22 7.53 ×10 −81.347 40% Gabor allocation, after amplitude initialization ( frac40 )302 .237 .62 16 .18 0.2701 1.023 60% Gabor allocation, after amplitude initialization ( frac60 )302 .337 .03 13 .01 0.2667 1.042
+> quantize to fp16 (0.5×bytes) ( s7_pack )604 .437 .59 27 .39 0.0016 0.985
+> fp32 at matched byte storage ( Neq =2168 ) ( fp32match )604 .736 .77 25 .37 1.42 ×10 −41.043
+> base splats only, un-masked flux chain ( noky_full )302 .235 .43 −26 .81 0.0357 1.739
+> deployed splats, un-masked flux chain ( base_gnall )302 .237 .77 −3.25 1.13 ×10 −41.037
+
+Budget allocation. We reserve one quarter of the parameter budget for Gabor groups. This frac-tion refers to storage, since sharing makes a Gabor group cheaper than storing its members inde-pendently. Each base splat uses 17 reals. Within a Gabor group, the five center coordinates and nine Cholesky entries are shared throughout fitting and stored once; each of the seven carriers has its own complex amplitude and modulation frequency. A group therefore uses 14 + 3 · 7 = 35 reals. The two presets contain 3,254 or 6,912 base splats and 526 or 1,119 Gabor groups. Including four normalization values, their totals are 73 ,732 and 156 ,673 reals. The expanded bases contain 6,936 and 14,745 functions. Base centers are sampled with probability proportional to |f⋆|2, with initial Gaussian standard de-viations of two grid cells. We solve for the amplitudes before fitting the geometry. Gabor group centers are sampled from equal segments of the flattened grid so that the added groups are spread 21 across the domain. Their initial standard deviations are two cells along v∥, μ, s and x, and 1.5 cells along y. The seven initial binormal mode indices are 1, 6, 11 , 16 , 21 , 26 , 31 . These seeds cover the full range used by the flux objective. We first fit the Gabor amplitudes to the residual left by the base splats, then include the potential in the amplitude solve before joint fitting. 
+
+Fitting schedule. The field fit uses 1,000 AdamW steps with a cosine learning-rate schedule and Huber loss, followed by two updates at reduced learning rates (Loshchilov & Hutter, 2019). Ampli-tude solves use a ridge weight of 10 −3. We then run 40 epochs with distribution and potential losses and no flux term. The joint fit uses 60 epochs, extended to 120 when the ratio of potential-loss to field-loss geometry-gradient norms exceeds 50. Stage 3 applies eight damped Gauss–Newton steps to the Gabor amplitudes. In the evaluated implementation, the Jacobian is obtained by differentiat-ing the flux readout through the reconstruction. The all-Gabor controls use blocks of 4,096 spatial points during fitting, compared with 16,384 in the other recipes. 
+
+What the stages are intended to preserve. The initial fits test how far accurate reconstruction of the distribution carries over to its diagnostics. Adding the potential objective improves the potential substantially without requiring a large change in distribution accuracy. Gabor splats and joint fitting then give the optimizer a separate group of parameters for reducing flux error. The table compares these configured fits at similar storage budgets, so differences between the base-only and mixed rows also include the change in budget allocation. 
+
+The role of the final refinement. The median flux error after the joint fit is small, but a few snapshots retain much larger residuals. For the snapshot with the largest pre-refinement flux error, the final stage reduces relative L1 from 0.186 to 7.4 × 10 −6. This is the main reason to keep the polish: it addresses fits that the median alone makes easy to overlook. It can still change the potential and cancellation, which are evaluated again afterwards. 
+
+Placement and amplitude initialization. The random_init and random_full controls replace im-portance placement with uniform random centers. We evaluate the change after the distribution fit and after the full recipe because a favorable early score may not lead to a better final reconstruc-tion. Random placement is competitive at the early checkpoint but gives a poorer final balance of distribution and physical accuracy. The no_warmstart control omits the initial amplitude solve. Its poorer field and potential reconstruction shows the value of starting geometry fitting from amplitudes already adapted to the snapshot. 
+
+Replacing joint fitting with a field-only solve. The field_solve control starts from the initialized Gabor bank and fits all amplitudes to the distribution at fixed geometry. It replaces the potential-aware solve and joint optimization. This asks whether a simpler amplitude update can retain the physical accuracy of stage 2. It improves distribution PSNR relative to the joint fit, but its potential and flux remain much less accurate. 
+
+Skipping the joint fit before polishing. The gn_nocofit control keeps the Gabor splats but pro-ceeds directly from their residual amplitude initialization to flux polishing. It omits the potential-aware amplitude solve and joint fitting. The flux error falls, but the potential is less accurate than in the deployed recipe. This shows why a small flux residual alone is not a sufficient reason to omit the preceding joint fit. 
+
+Introducing flux supervision in stage 1. The flux_on control adds the flux term while fitting the base Gaussians to the distribution and potential. It is evaluated at the end of stage 1. The added term reduces flux error, but distribution and potential PSNR decrease and cancellation moves farther from the reference. The control therefore exposes a trade-off within the base fit, which motivates giving flux its own parameter group in the later stage. 
+
+Allocating storage to the two splat groups. The frac40 and frac60 controls increase the Gabor share of the parameter budget from 0.25 to 0.40 and 0.60 . At fixed storage, this leaves fewer param-eters for base splats. We evaluate these rows after Gabor amplitude initialization, before the joint fit. More Gabor capacity slightly reduces flux error at that point, but distribution and potential accuracy 22 decrease. These rows illustrate the allocation trade-off; they do not establish the best fraction after a complete fit. 
+
+Using only Gabor splats. The all_gabor control allocates the whole budget to shared Gabor groups before fitting the distribution and potential. It tests whether a separate unmodulated base group is needed in this recipe. The all_gabor_full continuation adds a potential-aware amplitude solve and Gauss–Newton updates to all amplitudes. It reaches a very small flux residual, but loses potential accuracy and retains too much cancellation. These results support keeping separate roles for the two groups when the aim is to preserve all the reported quantities. 
+
+Allowing the polish to change every amplitude. The base_gnall control lets the flux update change both base and Gabor amplitudes. It also omits the joint fit, although it retains the potential-aware amplitude solve. The poor potential reconstruction shows the risk of using this shortened fitting sequence. Because both the starting fit and the update mask differ from the deployed model, this row does not isolate the effect of the mask alone. 
+
+Representation size and parameter precision. The s7_pack control rounds the fitted parameters to fp16 without refitting them. It tests how much of the final accuracy depends on storing those parameters at higher precision. The fp32match control instead fits a smaller representation in fp32 
+
+at approximately the same byte cost. Keeping more splats at lower precision gives better distribution and potential PSNR, whereas the smaller fp32 representation gives a lower flux error. The preferred choice therefore depends on which reconstruction quantities must remain accurate. 
+
+A Gaussian-only route to the physical fit. The noky control omits the known-zero modulation parameter from plain Gaussians and spends the saved storage on additional base splats. It is eval-uated after fitting the distribution and potential, where it performs similarly to the corresponding base-only recipe. This tests a storage choice before Gabor splats are introduced; it is not by itself a test of their role in the complete pipeline. The noky_full continuation applies an unmasked flux pol-ish to the Gaussian amplitudes. Its remaining flux error and poor potential reconstruction show that this particular Gaussian-only fitting sequence does not recover the balance achieved by the mixed representation. 
+
+## D DISPERSION AND FITTING SEEDS 
+
+We distinguish variation across snapshots from variation across fitting seeds. Table 7 reports both using the same byte budgets and runs as Table 1. For stochastic methods we compute the snapshot quartiles separately for each seed, then average each quartile over seeds. Thus the central values match Table 1; the intervals describe snapshot variation, and the ± entries describe seed variation. After averaging the fitting seeds for each snapshot and treating the 27 trajectories as independent units, the median potential-PSNR gain over NF + physics is 1.16 dB at 302 × (95% cluster-bootstrap interval 0.75 –1.53 dB) and 2.13 dB at 142 × (1.63 –2.85 dB). The gain is positive on 35/39 and 38/39 snapshots, respectively. 23 Table 7: Snapshot dispersion and seed variation at matched byte budgets. Upper blocks give the mean snapshot median [mean 25th, mean 75th percentile] over seeds; deterministic methods have one run. The lower block reports variation of the snapshot median across fitting seeds. PSNR is in dB. 
+
+Method PSNR f PSNR ϕ Flux relL1 
+
+Snapshot dispersion, CR ≈ 302 ×
+
+Wavelet bior4.4 34.40 [33.84, 35.08] -12.87 [-20.67, -3.89] 1.143 [1.109, 1.164] 
+
+Wavelet Haar 34.40 [33.87, 34.83] -8.32 [-15.99, 1.39] 1.009 [1.008, 1.012] 
+
+PCA 35.08 [34.50, 36.06] -2.54 [-8.68, 4.97] 0.455 [0.347, 0.646] 
+
+ZFP 32.72 [32.16, 33.13] -5.61 [-12.59, 3.08] 0.979 [0.930, 0.991] 
+
+SZ3 33.45 [32.54, 34.32] -15.87 [-24.21, -9.32] 1.287 [1.059, 1.442] 
+
+Fourier top-K 35.25 [34.69, 35.99] 21.36 [18.16, 25.11] 0.289 [0.231, 0.325] 
+
+AE 35.49 [34.86, 36.26] 15.42 [11.77, 18.39] 0.131 [0.099, 0.180] 
+
+VAE 34.35 [33.58, 35.38] 9.33 [6.81, 13.15] 0.193 [0.146, 0.269] 
+
+VQ-VAE 34.16 [33.42, 34.82] 12.91 [9.50, 14.52] 0.218 [0.182, 0.243] 
+
+NF, field only 37.37 [36.75, 37.96] 14.36 [11.24, 18.66] 0.172 [0.132, 0.197] 
+
+Splats, field only 39.32 [38.63, 40.10] 7.38 [1.24, 12.85] 0.271 [0.216, 0.325] 
+
+NF + physics 37.29 [36.66, 37.86] 26.63 [25.13, 29.59] 0.142 [0.120, 0.162] 
+
+GyroSplat 37.63 [37.07, 38.34] 27.69 [26.81, 30.29] 5.2×10 −7 [5.8×10 −8, 3.8×10 −6]
+
+Fourier + refinement 35.23 [34.69, 35.99] 23.19 [21.61, 26.39] 0.024 [0.019, 0.033] 
+
+Haar + refinement 12.90 [10.86, 13.65] -15.08 [-20.83, -6.35] 1.8×10 −7 [1.5×10 −7, 2.8×10 −7]
+
+Snapshot dispersion, CR ≈ 142 ×
+
+Wavelet bior4.4 36.57 [35.99, 37.19] -12.25 [-19.35, -3.70] 1.230 [1.159, 1.257] 
+
+Wavelet Haar 36.26 [35.69, 36.75] -7.83 [-15.10, 0.82] 1.015 [1.010, 1.018] 
+
+PCA 37.88 [37.33, 38.75] 1.69 [-1.05, 7.87] 0.351 [0.288, 0.428] 
+
+ZFP 35.29 [34.80, 36.17] -3.39 [-6.40, 4.69] 0.799 [0.753, 0.892] 
+
+SZ3 38.42 [37.72, 39.38] -12.23 [-21.36, -6.61] 0.537 [0.439, 0.586] 
+
+Fourier top-K 36.57 [35.92, 37.10] 24.89 [22.84, 28.35] 0.149 [0.132, 0.180] 
+
+NF, field only 38.26 [37.54, 38.92] 15.17 [12.49, 20.24] 0.147 [0.112, 0.172] 
+
+Splats, field only 41.44 [40.53, 42.04] 9.31 [5.55, 13.66] 0.166 [0.145, 0.191] 
+
+NF + physics 38.16 [37.49, 38.80] 27.56 [26.05, 30.05] 0.105 [0.088, 0.123] 
+
+GyroSplat 38.21 [37.61, 38.90] 29.24 [28.52, 31.59] 3.7×10 −8 [1.7×10 −8, 1.2×10 −7]
+
+Fourier + refinement 36.57 [35.90, 37.07] 25.98 [24.71, 29.06] 0.008 [0.004, 0.009] 
+
+Haar + refinement 22.82 [20.49, 24.66] -11.42 [-17.72, -4.10] 8.5×10 −8 [5.9×10 −8, 1.2×10 −7]
+
+Fitting-seed variation: mean ± standard deviation of snapshot medians 
+
+GyroSplat, 302 × (5 seeds) 37.63 ± 0.02 27.69 ± 0.04 5.2×10 −7 ± 2.0×10 −7
+
+NF + physics, 302 × (5 seeds) 37.29 ± 0.10 26.63 ± 0.20 0.142 ± 0.002 NF, field only, 302 × (3 seeds) 37.37 ± 0.07 14.36 ± 0.28 0.172 ± 0.004 Splats, field only, 302 × (3 seeds) 39.32 ± 0.01 7.38 ± 0.60 0.271 ± 0.004 GyroSplat, 142 × (5 seeds) 38.21 ± 0.03 29.24 ± 0.06 3.7×10 −8 ± 5.1×10 −9
+
+NF + physics, 142 × (5 seeds) 38.16 ± 0.14 27.56 ± 0.25 0.105 ± 0.003 NF, field only, 142 × (3 seeds) 38.26 ± 0.21 15.17 ± 0.45 0.147 ± 0.007 Splats, field only, 142 × (3 seeds) 41.44 ± 0.01 9.31 ± 0.94 0.166 ± 0.004 
+
+Table 8: Results by turbulence regime at the 302 × byte budget: 12 streamer, 12 mixed and 15 strong-zonal snapshots. Each regime reports distribution PSNR, potential PSNR (dB) and flux relL1. Stochastic methods average the regime median over the same fitting seeds as Table 1. 
+
+Method Streamer Mixed Strong zonal PSNR f PSNR ϕ Flux PSNR f PSNR ϕ Flux PSNR f PSNR ϕ Flux Wavelet bior4.4 34.98 -3.89 1.150 34.67 -14.25 1.122 34.01 -17.17 1.145 Wavelet Haar 34.67 1.39 1.013 34.61 -9.69 1.009 33.99 -12.02 1.009 PCA 34.71 6.16 0.535 35.45 -5.83 0.585 35.08 -4.39 0.349 ZFP 32.40 2.99 0.951 32.81 -6.01 0.982 32.80 -11.06 0.976 SZ3 34.27 -11.76 1.055 33.77 -16.57 1.333 32.61 -16.33 1.323 Fourier top-K 34.84 19.82 0.328 35.66 20.39 0.280 35.56 25.52 0.234 AE 34.15 17.09 0.192 35.91 12.37 0.129 36.06 16.01 0.100 VAE 32.45 12.61 0.285 34.71 8.56 0.197 34.97 8.70 0.148 VQ-VAE 33.30 13.51 0.248 34.41 12.08 0.222 34.48 12.69 0.179 NF, field only 37.28 17.15 0.194 37.70 13.64 0.171 37.19 13.53 0.141 Splats, field only 39.60 10.30 0.336 39.74 7.19 0.269 38.83 5.55 0.225 NF + physics 37.07 24.75 0.122 37.62 26.33 0.147 37.14 30.14 0.145 GyroSplat 37.21 26.99 1.2×10 −6 38.10 27.04 2.8×10 −7 37.63 30.93 6.3×10 −7
+
+Fourier + refinement 34.83 21.54 0.020 35.66 22.56 0.023 35.55 27.27 0.028 Haar + refinement 10.90 -5.10 1.9×10 −7 13.47 -16.16 1.8×10 −7 12.90 -19.49 2.1×10 −7
+
+24 E STORAGE IN BYTES 
+
+Compression ratio is the raw snapshot size ( 89 ,128 ,960 bytes) divided by the encoded payload size. The two comparison budgets are 294 ,928 and 626 ,692 bytes. Values use fp32, and sparse codes include their support storage. Container overhead and shared decoders are reported separately. The AE, VAE and continuous VQ-VAE codes occupy 294 ,912 bytes each; index-only VQ-VAE storage would be smaller and is not the continuous code refined here. Sparse Fourier codes store two fp32 components and one int32 support index per complex coeffi-cient. Wavelet codes store one fp32 value and one int32 support index per retained coefficient. Table 9: Encoded payload bytes and resulting compression ratios for the comparison rows. Support storage is included for sparse codes. ZFP and SZ3 use their stream sizes; rates are approximate. Shared decoder weights and file-container overhead are excluded from these payload budgets.                                                                 
+
+> Method Bytes ( 302 ×)CR Bytes ( 142 ×)CR Wavelet bior4.4 294,928 302.2 626,688 142.2 Wavelet Haar 294,928 302.2 626,688 142.2 PCA 294,440 302.7 621,656 143.4 ZFP 292,400 304.8 615,200 144.9 SZ3 296,336 300.8 624,196 142.8 Fourier top-K294,924 302.2 626,688 142.2 AE 294,912 302.2 ——VAE 294,912 302.2 ——VQ-VAE 294,912 302.2 ——NF, field only 295,324 301.8 627,736 142.0 Splats, field only 294,928 302.2 626,640 142.2 NF + physics 295,324 301.8 627,736 142.0 GyroSplat 294,928 302.2 626,692 142.2 Fourier + refinement 294,924 302.2 626,688 142.2 Haar + refinement 294,928 302.2 626,688 142.2
+
+The archived GyroSplat files occupy a median 300 ,172 bytes at the smaller budget and 631 ,948 
+
+bytes at the larger one, giving actual file-size ratios of 296 .9× and 141 .0×. The shared AE, VAE and VQ-VAE models have 217.6, 217.9 and 230.0 million parameters, respectively (870.4, 871.6 and 920.0 MB in fp32). These shared costs are distinct from each snapshot’s encoded payload. 
+
+## F RATE –DISTORTION SWEEP 
+
+We evaluate eight byte budgets on all 39 snapshots. The fitted methods use three seeds; entries average the snapshot median over seeds. Fourier codes use the same byte budgets, including support storage. The neural fields are widened within the sweep’s network family; their values can differ slightly from the main comparison. Our recipe was developed at 142 × and 302 ×; the sweep uses it without retuning each budget. GyroSplat has the highest potential PSNR from 600 × to 100 ×, while NF + physics is slightly higher at 800 × and 1000 ×. We make no claim about the effect of further tuning. 25 1000 302 142 100 10 15 20 25 30 35 40 
+
+field PSNR f (dB) ↑
+
+1000 302 142 100 −20 −10 010 20 30 
+
+potential PSNR ϕ (dB) ↑
+
+1000 302 142 100 10 −8 
+
+10 −6 
+
+10 −4 
+
+10 −2 
+
+10 0
+
+flux relL1 ↓
+
+1000 302 142 100 1310 30 100 κ/κtruth (reference 1)   
+
+> GyroSplat (ours) GyroSplat (field objective only) Neural field (+ physics stage) Neural field (field objective) Fourier (+ our objective) Fourier top-K
+> Wavelet top-K(Haar) Wavelet top-K(bior4.4) PCA, per snapshot ZFP SZ3 AE VAE VQ-VAE Haar + refinement Wavelet db4
+
+Figure 7: Full rate–distortion comparison using byte ratios, including sparse support. Curves show methods evaluated across multiple rates; the AE, VAE and VQ-VAE have a single native byte bud-get, while refined Haar and db4 have two evaluated budgets, shown as points. Each curve uses its own byte budgets; wavelets need not lie on the common core/Fourier grid, and ZFP/SZ3 rates are approximate. Markers aggregate 39 snapshots, with fitted sweep curves averaged over three seeds. The solid black line marks κrel = 1 .26 Table 10: Rate–distortion: potential PSNR (dB; higher is better) for the principal physics-aware comparisons and Fourier top-K at matched byte budgets over 39 snapshots. Fitted rows show mean ± standard deviation of the snapshot median over three seeds; Fourier codes are determin-istic. Sparse support is included. Figure 7 also shows the remaining baselines. 
+
+Method First budget Second budget 
+
+Budgets 1000 × / 800 ×
+
+GyroSplat 22.24 ± 0.30 23.75 ± 0.20 NF + physics 23.01 ± 0.13 23.86 ± 0.10 Fourier + refinement 15.57 16.41 Fourier top-K 12.11 13.42 
+
+Budgets 600 × / 450 ×
+
+GyroSplat 25.14 ± 0.08 26.36 ± 0.08 NF + physics 24.73 ± 0.03 25.38 ± 0.13 Fourier + refinement 19.35 21.25 Fourier top-K 15.71 18.75 
+
+Budgets 302 × / 200 ×
+
+GyroSplat 27.70 ± 0.06 28.80 ± 0.09 NF + physics 26.57 ± 0.12 27.37 ± 0.18 Fourier + refinement 23.19 24.67 Fourier top-K 21.36 23.63 
+
+Budgets 142 × / 100 ×
+
+GyroSplat 29.25 ± 0.08 29.53 ± 0.05 NF + physics 28.01 ± 0.12 28.19 ± 0.28 Fourier + refinement 25.98 27.49 Fourier top-K 24.89 26.73 
+
+Table 11: Rate–distortion: heat-flux spectrum relative L1 error (lower is better) for the principal physics-aware comparisons and Fourier top-K at matched byte budgets over 39 snapshots. Fitted rows show mean ± standard deviation of the snapshot median over three seeds; Fourier codes are deterministic. Sparse support is included. Figure 7 also shows the remaining baselines. 
+
+Method First budget Second budget 
+
+Budgets 1000 × / 800 ×
+
+GyroSplat 0.003 ± 0.001 9.0×10 −4 ± 2.2×10 −4
+
+NF + physics 0.235 ± 3.9×10 −4 0.216 ± 0.007 Fourier + refinement 0.089 0.073 Fourier top-K 0.552 0.492 
+
+Budgets 600 × / 450 ×
+
+GyroSplat 2.7×10 −4 ± 9.9×10 −5 1.5×10 −5 ± 2.8×10 −6
+
+NF + physics 0.188 ± 0.004 0.169 ± 0.003 Fourier + refinement 0.054 0.039 Fourier top-K 0.443 0.375 
+
+Budgets 302 × / 200 ×
+
+GyroSplat 5.7×10 −7 ± 2.6×10 −7 7.0×10 −8 ± 2.5×10 −8
+
+NF + physics 0.144 ± 0.002 0.118 ± 0.002 Fourier + refinement 0.024 0.013 Fourier top-K 0.289 0.212 
+
+Budgets 142 × / 100 ×
+
+GyroSplat 3.8×10 −8 ± 2.3×10 −9 2.6×10 −8 ± 1.2×10 −9
+
+NF + physics 0.105 ± 0.002 0.097 ± 7.7×10 −4
+
+Fourier + refinement 0.008 0.002 Fourier top-K 0.149 0.105 
+
+27 Table 12: Rate–distortion: distribution PSNR (dB; higher is better) for the principal physics-aware comparisons and Fourier top-K at matched byte budgets over 39 snapshots. Fitted rows show mean ± standard deviation of the snapshot median over three seeds; Fourier codes are determin-istic. Sparse support is included. Figure 7 also shows the remaining baselines. 
+
+Method First budget Second budget 
+
+Budgets 1000 × / 800 ×
+
+GyroSplat 35.77 ± 0.01 36.22 ± 0.03 NF + physics 35.44 ± 0.05 35.89 ± 0.04 Fourier + refinement 33.61 33.91 Fourier top-K 33.61 33.91 
+
+Budgets 600 × / 450 ×
+
+GyroSplat 36.80 ± 0.02 37.26 ± 0.02 NF + physics 36.38 ± 0.07 36.75 ± 0.04 Fourier + refinement 34.28 34.66 Fourier top-K 34.28 34.66 
+
+Budgets 302 × / 200 ×
+
+GyroSplat 37.62 ± 0.03 37.99 ± 0.01 NF + physics 37.28 ± 0.10 37.80 ± 0.02 Fourier + refinement 35.23 35.89 Fourier top-K 35.25 35.92 
+
+Budgets 142 × / 100 ×
+
+GyroSplat 38.20 ± 0.00 38.30 ± 0.01 NF + physics 38.24 ± 0.16 38.63 ± 0.13 Fourier + refinement 36.57 37.28 Fourier top-K 36.57 37.32 
+
+Table 13: Rate–distortion: cancellation ratio κrel (reference one) for the principal physics-aware comparisons and Fourier top-K at matched byte budgets over 39 snapshots. Fitted rows show mean ± standard deviation of the snapshot median over three seeds; Fourier codes are determin-istic. Sparse support is included. Figure 7 also shows the remaining baselines. 
+
+Method First budget Second budget 
+
+Budgets 1000 × / 800 ×
+
+GyroSplat 1.165 ± 0.024 1.091 ± 0.013 NF + physics 0.854 ± 0.005 0.860 ± 0.005 Fourier + refinement 4.003 3.832 Fourier top-K 7.846 7.060 
+
+Budgets 600 × / 450 ×
+
+GyroSplat 1.045 ± 0.011 1.006 ± 0.010 NF + physics 0.863 ± 0.003 0.874 ± 7.5×10 −4
+
+Fourier + refinement 3.679 3.414 Fourier top-K 6.065 5.150 
+
+Budgets 302 × / 200 ×
+
+GyroSplat 0.986 ± 0.004 0.970 ± 0.004 NF + physics 0.884 ± 0.001 0.892 ± 8.4×10 −4
+
+Fourier + refinement 3.194 2.932 Fourier top-K 4.290 3.663 
+
+Budgets 142 × / 100 ×
+
+GyroSplat 0.973 ± 0.003 0.990 ± 0.003 NF + physics 0.898 ± 0.004 0.902 ± 0.002 Fourier + refinement 2.719 2.590 Fourier top-K 3.181 2.837 
+
+28 Table 14: Byte budgets of the rate–distortion sweep. The compression ratio is 89 ,128 ,960 raw bytes divided by the payload bytes. Both Fourier variants include their sparse support within these budgets; shared decoder storage is reported separately in Appendix E.                   
+
+> Nominal CR Payload bytes CR from bytes
+> 1000 ×89,188 999.3
+> 800 ×111,380 800.2
+> 600 ×148,568 599.9
+> 450 ×198,084 450.0
+> 302 ×294,928 302.2
+> 200 ×445,672 200.0
+> 142 ×626,692 142.2
+> 100 ×891,332 100.0
+
+## G DIAGNOSTICS OUTSIDE THE FITTING OBJECTIVE 
+
+GyroSplat compresses each snapshot separately, with access to that snapshot and its target diag-nostics. The fitted flux error measures the success of this encoding step. We evaluate additional heat-flux views separately in Table 15. These results are mixed: spatial views remain relatively ac-curate, while velocity-resolved and pointwise heat flux are less accurate than for NF + physics and the AE. Table 15: Heat-flux diagnostics outside the objective at the two byte budgets. Entries are median relative L1 errors over 39 archived reconstructions (one fitting seed). Q(kx), Q(s) and Q(v∥, μ )
+
+resolve heat flux radially, along the field line and in velocity space; the last column compares the pointwise integrand. Fourier and Haar use the byte-matched reconstructions. Lower is better.                                                                                                                     
+
+> Method Q(kx)Q(s)Q(v∥, μ )Pointwise
+> CR ≈302 ×
+> GyroSplat 0.142 0.072 0.433 0.934 NF + physics 0.159 0.044 0.192 0.513 Fourier + refinement 0.146 0.120 0.758 2.874 Haar + refinement 0.979 1.059 3.003 16.675 Splats, field only 0.267 0.267 0.302 0.598 NF, field only 0.173 0.173 0.177 0.470 AE 0.106 0.069 0.108 0.498 VAE 0.157 0.096 0.134 0.595 VQ-VAE 0.212 0.198 0.205 0.588 Fourier top-K0.289 0.302 0.568 2.755 PCA 0.538 0.455 0.777 1.036 ZFP 0.979 0.979 0.944 1.163 SZ3 1.246 1.244 1.360 4.476 Wavelet Haar 1.009 1.009 0.994 1.002 Wavelet bior4.4 1.138 1.137 1.407 2.334
+> CR ≈142 ×
+> GyroSplat 0.120 0.064 0.341 0.799 NF + physics 0.129 0.050 0.176 0.476 Fourier + refinement 0.090 0.083 0.475 2.350 Haar + refinement 0.399 0.480 1.914 5.178 Splats, field only 0.161 0.162 0.184 0.479 NF, field only 0.145 0.145 0.149 0.438 Fourier top-K0.151 0.152 0.355 2.317 PCA 0.371 0.312 0.579 0.947 ZFP 0.799 0.798 0.795 1.100 SZ3 0.536 0.518 0.796 2.508 Wavelet Haar 1.015 1.015 0.989 1.002 Wavelet bior4.4 1.227 1.227 1.403 2.274
+
+We also restart the gyaradax solver from eight original snapshots and their 302 × reconstructions. The reference is the restart from the corresponding original snapshot, using the same trajectory 29 Table 16: Flux fitted on even or odd ky modes at the 302 × byte budget (nine pilot snapshots, one seed; medians). Field and potential losses still see the complete snapshot. Held-out errors use only the omitted modes; potential-PSNR changes are relative to fitting every mode. Accuracy on fitted modes does not transfer to omitted modes.           
+
+> Fitted modes Fitted flux relL1 Held-out flux relL1 ∆PSNR ϕ(dB) Even 2.5×10 −80.212 -0.06 Odd 1.4×10 −70.334 -0.09
+
+parameters. Table 17 reports the first five simulation time units and the first 10% heat-flux departure. These tests assess short-term agreement. Table 17: Early solver restarts from the 302 × byte-budget reconstructions (eight snapshots; medi-ans). Early error is the relative heat-flux error during 0 < t ≤ 5 simulation time units. Departure time is the first recorded heat-flux difference above 10% from the original-state restart. All eight runs contribute to the early comparison.             
+
+> Initial state Early flux error (%) 10% departure time Original + 10 −6perturbation 0.0 72 GyroSplat 2.4 22 NF + physics 12.2 7AE 3.6 15
+
+## H REFINEMENT THROUGH FROZEN DECODERS 
+
+We optimize each stored latent through its frozen pretrained decoder. The objective combines field, potential and flux errors for 400 Adam steps; optional Gauss–Newton (GN) and Levenberg– Marquardt (LM) refinements start from that same result. Table 18 shows that physics refinement improves all three models, while forcing very small flux errors can damage the field and potential. This is an observed trade-off of these fits. AE/VAE storage remains unchanged; the refined VQ-VAE uses a continuous fp32 code of 294 ,912 bytes. Table 18: Latent refinement at the 302 × byte budget, with fixed decoders (39 snapshots; medians). GN and LM are separate refinements of the 400-step Adam result. The GyroSplat reconstruction scores average five fitting seeds; its independent velocity-space diagnostic uses the archived fit. 
+
+Q(v∥, μ ) is relative L1 error and κrel has reference one.                                                                                     
+
+> Model Fit PSNR fPSNR ϕFlux relL1 κrel Q(v∥, μ )
+> AE Initial 35.49 15.42 0.131 0.864 0.108 AE 400 Adam steps 35.88 26.57 0.032 0.857 0.111 AE + GN 34.69 10.20 1.7×10 −70.889 0.111 AE + LM 34.91 10.33 1.5×10 −70.888 0.109 VAE Initial 34.35 9.33 0.193 0.819 0.134 VAE 400 Adam steps 34.75 24.18 0.063 0.816 0.140 VAE + GN 27.66 -9.76 4.7×10 −41.355 0.307 VAE + LM 33.68 5.96 0.036 0.852 0.138 VQ-VAE Initial 34.16 12.91 0.218 0.793 0.205 VQ-VAE 400 Adam steps 34.50 22.97 0.087 0.793 0.112 VQ-VAE + GN 27.19 -2.82 2.8×10 −70.936 0.164 VQ-VAE + LM 33.08 11.62 0.033 0.832 0.100 GyroSplat 5-seed mean 37.63 27.69 5.2×10 −70.984 0.433
+
+On one B300, the 400-step latent refinement takes about 22 s per snapshot; the additional GN/LM stage takes 8–9 s. These times exclude shared model pretraining. Decoder weights are listed sepa-rately in Appendix E. 30 Table 19: Longer latent refinement at the 302 × byte budget: 400 → 2,000 Adam steps on the same nine pilot snapshots (medians). Longer fitting improves all three models, so the 400-step result is a fixed-compute comparison. These pilot medians need not match the 39-snapshot medians in Table 18.                                 
+
+> Model PSNR ϕ(dB) Flux relL1 PSNR f(dB) AE 25.88 →26.78 0.032 →0.011 35.83 →36.16 VAE 22.89 →24.83 0.067 →0.035 34.65 →35.44 VQ-VAE 22.13 →23.34 0.083 →0.051 34.41 →34.95
+
+## I FITTING SETTINGS 
+
+One step is a full-snapshot optimizer update. The two recipes differ only in their byte budget. The 
+
+302 × recipe uses 3,254 base splats and 526 shared-envelope Gabor groups; the 142 × recipe uses 6,912 and 1,119. Each group has seven carriers. Zonal and fluctuating components are standardized separately. Base centers are sampled in proportion to the squared normalized field, with initial widths of two grid cells. The amplitude ridge is 10 −3 times the mean Gram diagonal. The field Table 20: Optimizer settings for GyroSplat at both byte budgets. All stages use AdamW; the last col-umn gives the endpoint of cosine learning-rate decay, except the constant-rate polish. The learning-rate columns refer to centers, Cholesky factors and amplitudes. Joint fitting also updates carrier frequencies at 3 × 10 −3. The 120-step branch is used when the potential-to-field geometry-gradient norm ratio exceeds 50.                               
+
+> Stage Steps Centers Cholesky Amplitudes Decay Final LR Field fit 1,000 10 −35×10 −310 −210 −810 −6
+> Field polish 22×10 −410 −35×10 −310 −8constant Potential fit 40 5×10 −53×10 −410 −310 −12 10 −7
+> Joint fit 60 / 120 5×10 −53×10 −43×10 −310 −12 10 −7
+
+stage uses Huber loss with δ = 1 on the normalized field, rendered in blocks of 16,384 spatial rows. The potential stage uses distribution MSE and L1 error on the reference-standardized potential, both at weight one, with flux disabled. Carrier frequencies start at modes 1, 6, 11, 16, 21, 26 and 31; group widths are two cells except 1.5 along y. Initialization first solves carrier amplitudes against the base residual, then all amplitudes with a peak-scaled potential-spectrum term of weight one. Carrier groups remain inactive when P31   
+
+> ky=1
+
+|Qref (ky )| < 5; this gate is never triggered here. During joint fitting, field and potential gradients update base atoms, while the flux gradient updates Gabor groups; the flux relative L1 term has weight one. Final refinement takes eight full GN steps on carrier amplitudes, with no line search. The 31 residuals are divided by max ky |Qref (ky )|, the damping is 10 −4, and the Jacobian is evaluated by automatic differentiation. Geometry is held fixed. Seeds are 0–4 for GyroSplat and NF + physics, and 0–2 for the two field-only controls. The field-only splat control uses global standardization, uniform placement and 1,000 Adam steps at 5 × 10 −3 on MSE, without amplitude solves. The field-only NF uses 20 epochs, batch size 4,096, learning rate 7 × 10 −3 and weight decay 10 −8; the sampled grid fraction increases from 0.2 to 1.0. The reference PINC physics stage is retained for NF + physics. Table 21: Refinement settings for the comparison codes at their byte budgets. Each relative loss is divided by its value at the initial code. GN and LM start from the same Adam result; they are alternative subsequent fits, not additional stages applied to each other.          
+
+> Codes Adam fit Objective weights Subsequent refinement Fourier / Haar 400 steps 1/0.5/0.58 GN steps AE / VAE / VQ-VAE 400 steps 1/0.5/0.5GN or adaptive LM
+
+All comparison-code refinements use Adam at 3 × 10 −3 with cosine decay; weights above are for field, potential and flux. For frozen decoders, latents are optimized in units of their initial standard 31 deviation. The fixed GN damping is 10 −8 max diag( JJ ⊤). LM starts at 10 −4 and accepts a step only when its flux residual decreases. 
+
+## J STABILITY AND CONVERGENCE 
+
+We check all 39 archived fits per byte budget. Table 22 combines the flux distribution and the worst-case checks. All final fits have flux relL1 below 10 −4 and preserve the net-flux sign. The hardest snapshot loses about 1 dB of potential PSNR whenever the tested refinement fits its flux; changing damping does not remove that trade-off. Table 22: Final-fit checks at each byte budget (39 snapshots, archived seed 0). Columns give median and worst flux relL1, the count meeting 10 −4, net-flux sign reversals, the count with 0.9 ≤ κrel ≤
+
+1.1, and the lowest potential PSNR (dB). These checks describe encoding, not solver restarts. 
+
+CR Median flux Worst flux < 10 −4 Sign flips κ within 10% Min PSNR ϕ
+
+302 × 5.1×10 −7 3.6×10 −5 39/39 0/39 36/39 21.45 
+
+142 × 4.5×10 −8 1.6×10 −6 39/39 0/39 38/39 23.71 
+
+Table 23: Damping and step-count sensitivity at the 302 × byte budget. Every row starts from the same saved joint-fit states on 12 snapshots, including the hardest cases. Flux columns give the median and maximum after refinement; potential-PSNR changes are relative to the saved initial states. The default is damping 10 −4 and eight steps. 
+
+Damping Steps Median flux Worst flux Median ∆PSNR ϕ Worst ∆PSNR ϕ
+
+1.0×10 −8 8 2.0×10 −8 5.6×10 −8 -0.005 -1.057 
+
+1.0×10 −6 8 2.6×10 −8 5.8×10 −8 -0.005 -1.054 
+
+1.0×10 −5 8 2.8×10 −8 5.6×10 −8 -0.005 -1.033 
+
+1.0×10 −4 1 4.3×10 −4 0.022 -0.004 -0.848 
+
+1.0×10 −4 2 1.6×10 −4 0.005 -0.005 -0.919 
+
+1.0×10 −4 4 2.7×10 −5 7.5×10 −4 -0.005 -0.954 
+
+1.0×10 −4 8 5.7×10 −7 3.6×10 −5 -0.005 -0.957 
+
+1.0×10 −4 16 6.0×10 −8 2.0×10 −7 -0.005 -0.957 0.0010 8 3.0×10 −4 0.010 -0.004 -0.807 0.0100 8 0.001 0.069 -0.001 -0.394 0.1000 8 0.001 0.141 -0.000 -0.056 
+
+## K ENCODING , DECODING AND MEMORY 
+
+We measure one job per dedicated B300 GPU, with six CPU threads, methods taking turns, and warm-up runs discarded. The sample is nine pilot snapshots and two seeds. Table 24 reports per-snapshot costs; decoder pretraining and shared weights are separate costs (Appendix E). Preparing the simulation geometry and reference readouts takes a median 2.51 s with 0.9 GB peak GPU memory. During encoding, reference arrays occupy about 223 MB, and simulation geometry occupies 3.61 MB shared across a trajectory. The GN Jacobian occupies 1.83 MB at 302 × and 3.89 MB at 142 ×. Reference arrays and the Jacobian are discarded after fitting; they are not part of the compressed payload. Reconstructing the field needs only the stored code and normalization; evaluating diagnostics also uses the trajectory geometry. 32 Table 24: Time and peak GPU memory at the two byte budgets. Encoding includes the complete fit; decoding renders the full 5D distribution. Times are seconds and report median [IQR]. Each row has 18 fits except the two 142 × NF rows, which have 17 after shared-GPU exclusions. A dash means no separate decode measurement.                                              
+
+> Method CR Fits Encode (s) Decode (s) Peak GB GyroSplat 302 ×18 169 [167–172] 0.042 [0.0419–0.042] 19.0 NF + physics 302 ×18 85.1 [82.6–88.6] 0.166 [0.155–0.201] 55.0 NF, field only 302 ×18 49.4 [47.7–51.4] 0.364 [0.322–0.513] 1.2 Splats, field only 302 ×18 114 [113–115] —5.1 GyroSplat 142 ×18 399 [399–401] 0.0884 [0.0883–0.0884] 39.1 NF + physics 142 ×17 116 [111–119] 0.245 [0.24–0.29] 94.2 NF, field only 142 ×17 63.6 [59.4–65.3] 0.372 [0.335–0.506] 1.2 Splats, field only 142 ×18 237 [236–238] —10.3
+
+Table 25: Median time per GyroSplat fitting stage on the same dedicated-GPU sample as Table 24. Stage medians need not sum to the median total. The final amplitude refinement is a small part of the full encoding time.               
+
+> Stage 302 ×(s) 142 ×(s) Distribution fit 87 184 Potential fit 610 Gabor + joint fit 64 182 Final GN refinement 11 24 Total encoding 169 399
+
+## L RELATIVE RECONSTRUCTION ERRORS 
+
+PSNR is normalized by the peak reference value. To show the error relative to the signal norm, Table 26 reports ∥ˆu − u∥2/∥u∥2. These values use the same byte-budget reconstructions and seed aggregation as Table 1. Table 26: Relative L2 reconstruction errors (percent of the reference norm; lower is better) at the two byte budgets over 39 snapshots. The first pair of columns is for 302 × and the second for 142 ×.Stochastic methods average the snapshot median over fitting seeds. Values above 100% mean the error norm exceeds the reference norm; dashes indicate unavailable budgets.                                                                       
+
+> Method f,302 ×ϕ,302 ×f,142 ×ϕ,142 ×
+> GyroSplat 36% 18% 34% 15% NF + physics 38% 21% 34% 19% NF 38% 77% 34% 70% Splats, field only 30% 182% 24% 139% Fourier + refinement 51% 31% 43% 22% Haar + refinement 661% 2223% 201% 1371% Fourier top-K 51% 39% 43% 25% Wavelet top-K (bior4.4) 54% 1844% 41% 1753% Wavelet top-K (Haar) 54% 1012% 43% 995% Autoencoder 47% 67% ——VAE 54% 125% ——VQ-VAE 58% 96% ——PCA 50% 565% 37% 306% ZFP 67% 769% 47% 566% SZ3 61% 2240% 34% 1438%
+
+33

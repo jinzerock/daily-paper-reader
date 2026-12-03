@@ -1,0 +1,121 @@
+Title: A density-free path to ignition from integrated transport and plasma-wall interaction
+
+URL Source: https://arxiv.org/pdf/2612.01751v1
+
+Published Time: Wed, 02 Dec 2026 03:57:03 GMT
+
+Number of Pages: 13
+
+Markdown Content:
+## A density-free path to ignition from integrated transport and plasma-wall interaction 
+
+Jiaxing Liu 
+
+State Key Laboratory of Advanced Electromagnetic Technology, International Joint Research Laboratory of Magnetic Confinement Fusion and Plasma Physics, School of Electrical and Electronic Engineering, Huazhong University of Science and Technology, Wuhan, Hubei 430074, China Fusim Technology (Wuhan) Co., Ltd., Wuhan, Hubei 430206, China 
+
+Ping Zhu ∗
+
+State Key Laboratory of Advanced Electromagnetic Technology, International Joint Research Laboratory of Magnetic Confinement Fusion and Plasma Physics, School of Electrical and Electronic Engineering, Huazhong University of Science and Technology, Wuhan, Hubei 430074, China Department of Nuclear Engineering and Engineering Physics, University of Wisconsin–Madison, Madison, Wisconsin 53706, USA Fusim Technology (Wuhan) Co., Ltd., Wuhan, Hubei 430206, China 
+
+Dominique Franck Escande 
+
+Aix-Marseille Universit´ e, CNRS, PIIM, UMR 7345, Marseille, France 
+
+1arXiv:2612.01751v1 [physics.plasm-ph] 1 Dec 2026 Abstract  
+
+> The attainable density of a burning plasma set by the coupled evolution of heat transport, impurity radiation, and plasma-wall interaction has been found well above the Greenwald limit in a tokamak regime. Increased fuel density substantially enhances the thermal D–T fusion gain despite slight reductions in ion temperature and fusion reactivity. These integrated transport and plasma–wall interaction results identify a potential path toward ignition with high density at start-up as in stellarators.
+
+Introduction. Achieving fusion ignition is a central goal of magnetic confinement fusion research. The Lawson criterion for ignition requires a sufficiently large product of electron density n and energy confinement time τE at a given temperature T [1], with ignition con-ditions now commonly characterized by the fusion triple product nT τ E [2]. Recent studies have further shown that ignition accessibility depends critically on radiation, transport, and impurity losses [3]. Conventional tokamak ignition scenarios face challenges in improving each of these parameters: plasma density is often constrained by the empirical density limit [4, 5], achieving high temperatures requires substantial heating, and improving energy con-finement requires suppressing transport losses. These challenges motivate exploring whether higher-density operation can provide an alternative path toward ignition by easing the re-quirements on temperature and energy confinement. Stellarator experiments have achieved densities exceeding conventional tokamak Green-wald estimates for comparable magnetic field and major radius [6]. Inspired by stellarator start-up, experiments on J-TEXT and EAST have demonstrated increased density access by raising the pre-filled gas pressure and/or the electron cyclotron resonance heating (ECRH) power during Ohmic start-up [7–9]. EAST reached line-averaged densities of (1 .3 − 1.65) nG,with progressive improvement over successive discharges [9]. These experiments were moti-vated by plasma-wall self-organization (PWSO) theory [10], and their results are consistent with its predictions [7, 9]. PWSO extends the radiative power-balance model of Zanca et al., which describes density limits in tokamaks, reversed-field pinches, and stellarators [11]. Through delayed feedback among the heat flux to plasma-facing components, impurity sputtering, and impurity radiation, PWSO predicts a “density-free” regime at sufficiently low target-region plasma temperatures, where suppressed sputtering substantially relaxes the associated radiative density constraint [10]. This density-free regime has recently been 2accessed experimentally on EAST [9]. Reduced burning-plasma models have incorporated radiation and α-particle heating [12]. In burning plasmas, however, density and temperature profiles, impurity radiation, and fusion self-heating evolve together. Although higher fuel density enhances fusion production, increased radiative losses and reduced ion temperature may offset this advantage. The key question is therefore whether the density-free regime persists under these coupled effects and can support radiatively stable, high-gain burning plasmas, thus potentially opening an alternative high-density path toward ignition. In this Letter, we couple the PWSO model to a 1.5D integrated transport code to investi-gate density access and fusion performance in burning plasmas, including radial particle and energy transport, impurity transport, fuel bremsstrahlung, and α-particle heating. We find that the density-free branch persists at low target-region plasma temperatures despite the coupled effects of transport, radiation, and self-heating. This branch supports radiatively stable states far above the Greenwald limit, reaching approximately 5 .7nG with a thermal D–T fusion gain of QDT ≈ 110. Despite a decrease in ion temperature, increased fuel den-sity substantially enhances fusion gain, offering a potential high-density path toward ignition through the integrated transport and plasma–wall interactions. 
+
+Integrated transport-PWSO model. We couple the PWSO model with the 1.5D inte-grated transport code BALDUR, which evolves radial particle and thermal profiles together with the axisymmetric equilibrium [13, 14]. Thermal transport uses the mixed Bohm/gyro-Bohm transport model, which has been tested against experimental temperature and density profiles in integrated simulations, including JET and DIII-D comparisons [15, 16]. Its local coefficients are recomputed from the evolving profiles and magnetic equilibrium. All sim-ulations adopt CFETR-relevant parameters where the major radius R = 7 .2 m, the minor radius a = 2 .2 m, the toroidal magnetic field Bt = 6 .5 T and the plasma current Ip = 13 MA, with equal D and T fuel fractions and 80 MW of auxiliary heating [17, 18]. The plasma–wall feedback is closed by coupling the power crossing the last closed flux surface (LCFS) to the sputtered-impurity source: core transport sets the incident power, the wall supplies impurities, and their radiation feeds back on the plasma profiles and the 3power reaching the wall ˙NZ, src (t) = K(Tt) max[ PLCFS (t − τd), 0] ,K(Tt) = f I (Tt)
+
+eT t
+
+,
+
+(1) where ˙NZ, src is the rate of sputtered impurity particles entering the confined plasma, PLCFS 
+
+is the sum of the electron and ion heat flows across the LCFS, f is the impurity penetration factor, e is the elementary charge, and I(Tt) is the sputtering-yield integral [19]. The effective delay τd = 2 s represents the combined response time for heat transport from the LCFS to the wall and the subsequent transport and ionization of sputtered impurities. Here Tt denotes the target-region plasma temperature, which controls the energy-averaged sputtering yield and the impurity source per unit wall power. It is scanned independently of the fixed 1 keV electron and ion thermal boundary conditions. The impurity radiation is calculated from the evolving impurity density as 
+
+PZ (t) = 
+
+Z
+
+ne(r, t )nZ (r, t )LZ [Te(r, t )] d V. (2) Here nZ is the impurity density and LZ is the impurity cooling coefficient. Through coupled impurity and energy transport, radiative losses modify PLCFS and hence the subsequent impurity source, completing the plasma–wall feedback loop. For a direct comparison with the 0D PWSO reference, we retain the same sputtering model and common physical parameters in the baseline integrated model. To isolate the ef-fects of individual physical processes on plasma–wall feedback, we compare seven integrated model series. Model C0-Eoff is a reduced PWSO-like reference model with constant impu-rity diffusion and cooling coefficients, and with several selected neutral-related energy terms excluded; model C0 restores these energy terms. Neutral-particle transport, ionization, and fueling remain active in model C0-Eoff. Models T and R introduce profile-dependent impu-rity transport and temperature-dependent impurity cooling, respectively, while model TR combines both. Model TRB adds D/T bremsstrahlung, and model TRBA further includes 
+
+α-particle heating in the electron and ion energy equations. Profile-dependent impurity transport combines anomalous diffusion with multispecies neoclassical contributions [20]. At each fixed Tt, candidate stable states are evaluated over a 230 s observation inter-val after relaxation. An operational density-limit interval is identified when a qualified stable state is bracketed by the minimum higher-density state exhibiting growing impurity-radiation oscillations. The thermal D–T fusion gain is defined as QDT = ⟨PDT ⟩/P aux , where 4PDT is calculated from the radial D–T fusion reaction rate using 17.6 MeV per reaction, and 
+
+Paux = 80 MW is the auxiliary heating power. The radiation-growth criterion is specified in the End Matter. 
+
+Persistence of the density-free regime. At fixed target-region temperature, the sputtering coefficient K(Tt) determines the impurity production per unit power reaching the LCFS. Lowering Tt suppresses sputtering and weakens the wall impurity source, thereby opening access to higher plasma densities due to less radiation from sputtered impurities. In the integrated model, however, the resulting density access also depends on the evolving radial profiles, impurity transport and radiative feedback. Figure 1 summarizes the density access obtained from the integrated simulations. The seven integrated model series are shown together with the PWSO 0D prediction. The Green-wald density is plotted as an empirical reference. Model C0-Eoff retains the strong target-temperature dependence, while radial profile evolution changes the quantitative density values. The PWSO 0D curve shows the same target-temperature trend. More importantly, the full comparison shows that the low-target-temperature density-free branch persists as the radial particle and energy transport, the profile-dependent impurity transport, the ra-diative losses, and the α-heating physics are additionally included. In the TRBA model, a qualified stable state at Tt = 30 eV reaches a density of approximately 5 .7nG. Although the quantitative density limits depend on the additional physics and associated model parame-ters, the persistence of the density-free branch across all seven model series suggests that its underlying mechanism is not specific to any individual physics extension considered here. 
+
+Fusion gain and the path toward ignition. Figure 2 compares relaxed states with α-particle deposition switched off and on at the same target-region temperature and density. 
+
+α-particle deposition increases the core ion temperature and fusion production, but also raises the LCFS heat flux, impurity source, and absolute impurity radiation. However, impurity radiation increases less than the LCFS heat flux, reducing the radiative fraction of the wall-driving power. α-particle self-heating therefore modifies the plasma–wall feedback rather than acting solely as an additional core energy source. The TRB–TRBA comparison further indicates that the net effect of α-particle heating on density access depends on Tt,reflecting competition between enhanced core thermal support and increased wall-driven impurity production. 5510 20 50 100 200 500 1000 30 50 90 130 170 210 250 0D PWSO reference C0-Eo ff 
+
+> C0 TRTR TRB TRBA Stable lower only Greenwald DL Density (10 19 m-3 ; log scale) Target temperature Tt (eV; linear scale) Density access in the integrated physics hierarchy
+
+FIG. 1. Density limits as functions of the divertor target-region temperature for the seven inte-grated model together with the 0D PWSO reference (dashed blue). Filled markers and interval bars denote stable-to-growing brackets, while open triangles indicate stable lower bounds when a growing endpoint is unresolved. The dotted line indicates the Greenwald reference. The full TRBA series includes a qualified stable state near 5 .7nG at Tt = 30 eV. The intervals reflect the finite resolution of the density scans rather than unique asymptotic thresholds. 
+
+6010 20 30 40 50 60 70 80 0 400 800 1200 Alpha o ff        
+
+> Alpha on PZ (MW) Time from PWSO onset (s) (a) Impurity radiation 050 100 150 200 250 300 350 400 450 0400 800 1200 Dotted: alpha power Power (MW) Time from PWSO onset (s) (b) Wall-deposition power 0510 15 20 25 30 00.5 1Ti (keV) Normalized radius rho (c) Relaxed ion temperature 012345678910 00.5 1DT power (MW m -3 )Normalized radius rho (d) Relaxed fusion production
+
+FIG. 2. Coupled α-particle heating and wall response at fixed Tt = 40 eV and ¯ ne = 1 .6 × 10 20 m−3,with α-particle deposition off (blue) and on (red). (a) Impurity radiation and (b) outward LCFS heat flux from PWSO activation as functions of time; the dotted curve is deposited α-particle power. Shading marks the 230 s – time window before the end of each simulation. (c) Ion temperature and (d) total thermal DT fusion power density as functions of normalized minor radius near the centers of the corresponding 230s – time window. 
+
+Figure 3(a) shows the thermal D–T fusion gain as a function of mean line-averaged density in the α-heated TRBA model. At each fixed target-region temperature, increasing density substantially enhances the gain along the radiatively stable branch. This trend is particularly pronounced at Tt = 30 eV, where a qualified stable state reaches QDT ≃ 112 at ¯ne ≃ 4.9 × 10 20 m−3, or approximately 5 .7nG.The origin of this enhancement can be separated into the reacting-fuel overlap and its 7fuel-density-weighted reactivity, 
+
+QDT = EDT 
+
+Paux 
+
+O R (O)DT , (3) where 
+
+O =
+
+Z 
+
+nDnT dV
+
+
+
+> t
+
+, R(O)DT =
+
+R nDnT ⟨σv ⟩(Ti) d V tR nDnT dV t
+
+. (4) Here EDT = 17 .6 MeV and Paux = 80 MW. Along the Tt = 30 eV scan, increasing the mean density from 2 .8 × 10 20 to 4 .9 × 10 20 m−3 increases O by a factor of approximately 3 .1, while the weighted reactivity decreases by about 15%. The increase in fuel density therefore more than compensates for the reduced ion-temperature reactivity, producing an approximately 2.62-fold increase in fusion gain. The relatively weak temperature response is consistent with the mixed Bohm/gyro-Bohm transport closure, in which the heat inventory and diffusive heat flux both contain explicit density factors, whereas the local diffusivities depend on the evolving temperature gradi-ents and magnetic equilibrium rather than scaling directly with density. Density-dependent changes in the current and safety-factor profiles further modify the core transport. Together with the increased core α-particle heating and the suppressed impurity source at low target temperature, these effects limit the temperature reduction to the plasma core rather than producing a global thermal collapse. Figure 3(b) shows the gain at the highest qualified stable density for each target-region temperature. The low-target-temperature branch supports substantially higher gain than the intermediate- and high-temperature branches because it permits access to stable high-density states, despite the accompanying reduction in ion temperature. These results suggest the plasma–wall self-organization as a potentially robust high-density path toward ignition through increased fuel density. 
+
+Summary and discussion. By integrating plasma–wall self-organization with core plasma transport, we identify the persistence of a high-density operating regime well above Greenwald limit in the presence of impurity transport, radiation, neutral-energy exchange and α-particle heating. In the full TRBA model, a radiatively stable state reaches approx-imately 5 .7nG and a thermal D–T fusion gain of QDT ≈ 112. The gain enhancement is primarily driven by the increased reacting-fuel density, which more than compensates for the moderate reduction in ion temperature and fusion reactivity. At the highest-density state, deposited α-particle power reaches approximately 1 .79 GW, indicating strong plasma 8020 40 60 80 100 120 0 10 20 30 40 50 Tt = 30 eV Tt = 70 eV Tt = 150 eV Thermal D-T gain QDT Mean line-averaged density (10 19 m-3 )(a) 020 40 60 80 100 120 30 50 90 130 170 210 250 TRBA quali fi ed stable states Target-region temperature Tt (eV) (a) (b) FIG. 3. Thermal D–T fusion gain in the α-heated TRBA model. (a) QDT versus mean line-averaged density at fixed target-region temperatures of 30, 70, and 150 eV. (b) QDT at the highest qualified stable density for each target-region temperature. All gains are normalized to the nominal 80 MW auxiliary heating. Each point represents a time-weighted average over the 230 s of observation time window. In (b), states are selected by their qualified stable density rather than by the maximum sampled gain. 
+
+self-heating. These results establish a potential high-density path at start-up like in stellara-tors toward ignition through the integrated transport and plasma–wall interaction, in which increased fuel density provides access to high fusion gain without requiring a comparable increase in core temperature. The present model prescribes the target-region temperature independently of the core thermal boundary conditions and does not evolve a self-consistent core–scrape-off-layer– divertor system. Quantitative predictions would further benefit from more first-principle based models of thermal transport and boundary conditions. This work is supported by the National MCF Energy R&D Program of China un-der Grant No. 2019YFE03050004, the U.S. Department of Energy under Grant No. DE-FG02-86ER53218, and ENN’s Hydrogen-Boron Fusion Research Fund (Grant Number: 2026ENNHB01-024). ChatGPT (OpenAI, GPT-5.6, GPT-6, GPT-6.1, and GPT-6.2) was used to assist in developing and debugging Python scripts for post-processing the BALDUR 9simulation outputs. The authors directed the development of these scripts and verified their outputs. The AI tool was not used to independently interpret the results or formulate the scientific conclusions. The authors take full responsibility for the content of the manuscript. Computations were performed on the Public Service Platform of High Performance Com-puting at the Network and Computing Center of HUST.  
+
+> ∗
+
+zhup@hust.edu.cn [1] J. D. Lawson, Proceedings of the Physical Society. Section B 70 , 6 (1957). [2] S. E. Wurzel and S. C. Hsu, Physics of Plasmas 29 , 062103 (2022). [3] L. F. Delgado-Aparicio, M. Ono, and J. E. Menard, Phys. Rev. Lett. 137 , 115102 (2026). [4] M. Greenwald, J. Terry, S. Wolfe, S. Ejima, M. Bell, S. Kaye, and G. Neilson, Nuclear Fusion 
+
+28 , 2199 (1988). [5] M. Greenwald, Plasma Physics and Controlled Fusion 44 , R27 (2002). [6] T. S. Pedersen, R. K¨ onig, M. Krychowiak, M. Jakubowski, J. Baldzuhn, S. Bozhenkov, G. Fuchert, A. Langenberg, H. Niemann, D. Zhang, K. Rahbarnia, H.-S. Bosch, Y. Kaza-kov, S. Brezinsek, Y. Gao, N. Pablant, and the W7-X Team, Plasma Physics and Controlled Fusion 61 , 014035 (2018). [7] J. Liu, P. Zhu, D. Escande, J. Zhang, D. Xia, Y. Wang, J. Wang, Q. Yang, J. Fang, X. Zhang, L. Gao, Z. Cheng, Z. Chen, Z. Yang, Z. Chen, Y. Ding, Y. Pan, and the J-TEXT Team, Nuclear Fusion 63 , 096009 (2023). [8] Y. Ding, N. Wang, Z. Chen, et al. , Nuclear Fusion 64 , 112005 (2024). [9] J. Liu, P. Zhu, D. F. Escande, W. Liu, S. Xue, X. Lin, P. Tang, L. Wang, N. Yan, J. Yang, Y. Duan, K. Jia, Z. Wu, Y. Cheng, L. Zhang, J. Qian, R. Ding, R. Zhou, and the EAST team, Science Advances 12 , eadz3040 (2026). [10] D. Escande, F. Sattin, and P. Zanca, Nuclear Fusion 62 , 026001 (2022). [11] P. Zanca, F. Sattin, D. F. Escande, G. Pucella, and O. Tudisco, Nuclear Fusion 57 , 056010 (2017). [12] J. Liu, P. Zhu, and D. F. Escande, Plasma Physics and Controlled Fusion 67 , 085022 (2025). [13] C. Singer, D. Post, D. Mikkelsen, M. Redi, A. McKenney, A. Silverman, F. Seidl, P. Ruther-ford, R. Hawryluk, W. Langer, L. Foote, D. Heifetz, W. Houlberg, M. Hughes, R. Jensen, 
+
+10 G. Lister, and J. Ogden, Computer Physics Communications 49 , 275 (1988). [14] L. Lao, R. Wieland, W. Houlberg, and S. Hirshman, Computer Physics Communications 27 ,129 (1982). [15] M. Erba, A. Cherubini, V. V. Parail, E. Springmann, and A. Taroni, Plasma Physics and Controlled Fusion 39 , 261 (1997). [16] D. Hannum, G. Bateman, J. Kinsey, A. H. Kritz, T. Onjun, and A. Pankin, Physics of Plasmas 
+
+8, 964 (2001). [17] G. Zhuang, G. Li, J. Li, Y. Wan, Y. Liu, X. Wang, Y. Song, V. Chan, Q. Yang, B. Wan, X. Duan, P. Fu, B. Xiao, and the CFETR Design Team, Nuclear Fusion 59 , 112010 (2019). [18] J. Chen, V. S. Chan, X. Jian, X. Zhang, Q. Ren, G. Li, C. Zhou, and C. P. Team, Nuclear Fusion 61 , 046002 (2021). [19] Y. Yamamura and H. Tawara, Atomic Data and Nuclear Data Tables 62 , 149 (1996). [20] W. A. Houlberg, K. C. Shaing, S. P. Hirshman, and M. C. Zarnstorff, Physics of Plasmas 4,3230 (1997). 
+
+11 END MATTER Density-limit identification 
+
+Each candidate stable state is evaluated for a complete 230 s observation window before the end of simulation. Stable state identification requires density tracking within 1%, a hot and unclipped state with positive current and delayed LCFS power, and stationary radiation and thermal profiles. An isolated radiation peak is not assigned a growth rate; it supports a lower bound only when the complete observation window remains stationary and all other quality checks pass. An operational density interval pairs such a stable state with a higher-density state that satisfies the radiation-growth criterion. The interval bar therefore reflects the finite density-scan resolution, rather than a unique range of asymptotic threshold. For a radiation peak ( tk, P k) between neighboring troughs ( tl, P l) and ( tr, P r), the lower envelope and half-amplitude are 
+
+Bk = Pl + ( Pr − Pl)tk − tl
+
+tr − tl
+
+, Ak = Pk − Bk
+
+2 . (5) Resolved half-amplitudes satisfy Ak/[( Pk + Bk)/2] ≥ 0.05 and Ak ≥ max(5 σ, 10 −6 MW). The effective noise scale σ is estimated from the median absolute deviation of the residual between the raw radiation and the smoothed detection signal, using the standard Gaussian consistency factor of 1.4826. Peaks and troughs are located using the smoothed signal, with their times and power values determined from the raw signal. The growth rate is obtained from a Theil–Sen fit of ln Ak = c + bt k at the actual peak times. A growing state requires at least three consecutive resolved peaks and a positive lower 95% confidence limit for b. States not satisfying the growth criterion are classified as stable only if all stability checks are passed; otherwise, they remain unresolved. Figure 4 illustrates the application of these criteria to neighboring stable and growing states. 12 C0-Eo ff , Tt = 50 eV 0510 15 20 25 30 35 40 45 50 0 50 100 150 200 250 Impurity radiation (MW) Elapsed observation time (s) Stable: n = 21 x 10 19 m-3 010 20 30 40 50 60 70 80 0 50 100 150 200 250 Impurity radiation (MW) Elapsed observation time (s) Growing: n = 22 x 10 19 m-3 0.1 110 0 50 100 150 200 250 Fluctuation amplitudes Resolution cuto ff       
+
+> Half-amplitude (MW) Elapsed observation time (s) 110 100 050 100 150 200 250 Resolved amplitudes Growth fi tResolution cuto ff
+> Half-amplitude (MW) Elapsed observation time (s)
+
+FIG. 4. Radiation-growth criterion for neighboring C0-Eoff states at Tt = 50 eV and prescribed densities 21 and 22 × 10 19 m−3. Upper panels show the raw impurity radiation, detected peaks and interpolated lower envelope. Lower panels show half-amplitudes on logarithmic axes and the resolution cutoff. The lower-density fluctuations remain unresolved, whereas the higher-density state satisfies the positive lower 95% confidence bound required by the finite-window Theil–Sen growth test. Time axes begin at each displayed interval. 
+
+13
