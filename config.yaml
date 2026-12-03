@@ -25,3 +25,73 @@ subscriptions:
     stage: A
     diff_threshold_pct: 15
   keyword_recall_mode: or
+  intent_profiles:
+    - tag: tokamak-phys
+      description: 追踪托卡马克等离子体物理的核心理论、模拟与实验进展，涵盖台基湍流与输运、微观不稳定性、MHD 宏观稳定性、高β先进运行模式、内部输运垒、共振磁扰动控制、回旋动理学与集成建模等方法。
+      enabled: true
+      paper_sources:
+        - arxiv
+      keywords:
+        - keyword: pedestal turbulence
+          keyword_cn: 台基湍流
+          query: pedestal turbulence and transport in tokamak edge plasmas
+        - keyword: microtearing mode
+          keyword_cn: 微撕裂模
+          query: microtearing mode instability and electromagnetic turbulence in tokamak pedestals
+        - keyword: kinetic ballooning mode
+          keyword_cn: 动气球模
+          query: kinetic ballooning mode instability affecting pedestal transport and stability
+        - keyword: internal transport barrier
+          keyword_cn: 内部输运垒
+          query: internal transport barrier formation and confinement improvement in tokamaks
+        - keyword: resonant magnetic perturbation
+          keyword_cn: 共振磁扰动
+          query: resonant magnetic perturbation coils for edge localized mode suppression and control
+        - keyword: gyrokinetic turbulence simulation
+          keyword_cn: 回旋动理学湍流模拟
+          query: gyrokinetic simulation of turbulent transport in tokamak pedestal and core plasmas
+      intent_queries:
+        - query: >-
+            Identify experimentally validated studies of pedestal turbulence and transport driven by microtearing and
+            kinetic ballooning modes in tokamak plasmas.
+          query_cn: 识别托卡马克等离子体中由微撕裂模和动气球模驱动的台基湍流与输运的实验验证研究。
+          enabled: true
+          source: manual
+          note: ''
+        - query: >-
+            Search for validated simulations and experiments on magnetohydrodynamic stability including peeling
+            ballooning and neoclassical tearing modes in high beta advanced scenarios.
+          query_cn: 检索高比压先进运行模式下包含剥离 气球模和新经典撕裂模的磁流体稳定性模拟与实验验证。
+          enabled: true
+          source: manual
+          note: ''
+        - query: >-
+            Find studies on internal transport barrier formation and resonant magnetic perturbation control of edge
+            localized modes relevant to steady state tokamak operation.
+          query_cn: 查找与稳态托卡马克运行相关的内部输运垒形成及共振磁扰动控制边缘局域模的研究。
+          enabled: true
+          source: manual
+          note: ''
+        - query: >-
+            Locate gyrokinetic and integrated modeling studies with code validation or machine learning acceleration for
+            reactor relevant tokamak scenarios.
+          query_cn: 定位具有代码验证或机器学习加速的、面向反应堆相关托卡马克场景的回旋动理学与集成建模研究。
+          enabled: true
+          source: manual
+          note: ''
+      updated_at: '2026-12-03T11:51:14.799Z'
+source_backends:
+  arxiv:
+    papers_table: arxiv_papers
+    use_vector_rpc: true
+    vector_rpc: match_arxiv_papers
+    vector_rpc_exact: match_arxiv_papers_exact
+    use_bm25_rpc: true
+    bm25_rpc: match_arxiv_papers_bm25
+    sync_table: arxiv_sync_status
+    sync_success_value: success
+    schema: public
+    kind: supabase
+    enabled: true
+    url: https://lyucdwgefyfbmaiopjbk.supabase.co
+    anon_key: sb_publishable_lX-oi64Uxyd7SIVv3_w2Uw_MTOojeKq
