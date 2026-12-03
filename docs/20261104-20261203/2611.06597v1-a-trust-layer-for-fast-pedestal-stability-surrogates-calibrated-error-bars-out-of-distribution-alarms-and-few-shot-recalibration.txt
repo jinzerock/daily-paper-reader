@@ -1,0 +1,773 @@
+A trust layer for fast pedestal-stability surrogates: calibrated error bars,
+out-of-distribution alarms and few-shot recalibration
+Amin Vakhshouria)
+dataquanta LLC, Delaware, USA
+(Dated: 5 November 2026)
+Machine-learning surrogates of linear peeling-ballooning stability now run in milliseconds, but they are mostly
+deployed as point estimators: they do not say how wrong they may be, or when a query lies outside what they
+were trained on. For a fusion company designing a new device, every equilibrium of interest is outside the
+training data of existing surrogates, so this is the case that matters. We describe a model-agnostic trust layer
+for stability surrogates, made of conformal error bars, out-of-distribution alarms that route doubtful cases to
+the physics code, and recalibration from a few simulations of a new design, and we test it with pre-registered
+hypotheses. On a large public dataset of JET-like equilibria with ideal-MHD growth rates, the error bars hold
+their nominal coverage in distribution and fall short under a shift in plasma shape; a few dozen simulations
+of the new shape, or routing the cases the alarms flag, restore it. On resistive BOUT++ surrogates, the
+bars stay calibrated on held-out runs, the alarm flags tokamaks absent from training, and a scenario scan
+is screened in seconds instead of hours. Across equilibria from the SPARC library and the DIII-D coil set,
+a surrogate trained on our own graded BOUT++ labels beats the baseline on unseen equilibria, while a
+surrogate trained elsewhere ranks the same cases backwards and its alarm declines them. Building our own
+neural-operator surrogate, the harness exposed two input defects whose fix closed its gap to a simple network.
+For every surrogate tested, the trust layer keeps coverage near target, with a bar width set by that surrogate’s
+own error. Not every pre-registered hypothesis held, and we report those results and the limits of all of them.
+I.
+INTRODUCTION
+Linear stability of the edge pedestal to peeling-
+ballooning modes sets the pedestal height in predic-
+tive models such as EPED1 and constrains the oper-
+ating space of present and planned tokamaks.
+Codes
+that compute it (ELITE, MISHKA, BOUT++, PB3D)
+need minutes to hours per equilibrium2,3, so scenario
+scans and between-shot analysis are rationed by com-
+pute.
+Machine-learning surrogates remove that bot-
+tleneck:
+EPED1-NN4, EuroPED-NN5, MISHKA-NN6,
+KARHU7 and, most recently, ELMO8 predict pedestal
+or stability quantities in milliseconds.
+Speed alone does not make a surrogate usable for de-
+cisions. A physicist or an engineer will act on a growth
+rate only if it comes with an error bar that means what
+it says, and with a warning when the input is unlike
+the training data. Existing pedestal surrogates either re-
+turn point estimates (KARHU, MISHKA-NN, EPED1-
+NN) or Bayesian uncertainties whose calibration is not
+guaranteed: ELMO’s authors report that their Gaussian-
+process intervals cover 62% of test cases at a nominal 68%
+and 86% at a nominal 95%8. The problem is sharpest for
+fusion companies designing new devices, whose equilib-
+ria are by construction outside the training distribution
+of every existing surrogate.
+This paper treats the missing piece, a trust layer, as the
+object of study. The layer wraps any surrogate and sup-
+plies (i) distribution-free conformal intervals with a finite-
+sample coverage guarantee under exchangeability9,10, (ii)
+a)Electronic mail: amin@dataquanta.io
+out-of-distribution (OOD) alarms that route unfamiliar
+cases to the physics code, and (iii) cheap recalibration on
+a handful of labelled cases from a new device. Conformal
+prediction has been applied to fusion field surrogates by
+Gopakumar et al.11,12; to our knowledge this is its first
+systematic test on a stability surrogate, together with
+shift, alarms and recalibration.
+Contributions:
+1. A pre-registered evaluation of the trust layer on the
+public KARHU dataset (38,879 equilibria)13, under
+a controlled plasma-shape shift, with all outcomes
+reported.
+2. Two practical onboarding paths for a new device:
+recalibration on ∼30 labelled cases, or zero-label
+routing of flagged cases to the physics code.
+3. A resistive BOUT++ case study with real-machine
+equilibria: calibrated intervals, an ensemble alarm
+that separates seen from unseen tokamaks, and a
+decision-level scenario scan.
+4. The same harness applied to our own architecture,
+which exposed two input defects (a radial grid too
+coarse at the pedestal and unscaled profiles) and
+confirmed their fix on a pre-registered shifted test.
+5. A pre-registered onboarding test (how many sim-
+ulations of a new design, chosen how) and a path
+from a G-EQDSK file to a calibrated answer or a
+reasoned refusal.
+6. An account of what went wrong along the way
+(Sec. VI), including a reported number we could
+not reproduce.
+arXiv:2611.06597v1  [cs.LG]  4 Nov 2026
+
+
+2
+II.
+TRUST LAYER
+Let ˆγ(x) be any surrogate of the growth rate γ for
+input x.
+Split conformal intervals.
+Given n labelled calibra-
+tion cases not used for training, with scores si = |γi −
+ˆγ(xi)|, the interval ˆγ(x)±q with q the ⌈(n+1)(1−α)⌉-th
+smallest score covers a new exchangeable case with prob-
+ability at least 1 −α10. We use α = 0.1. The guarantee
+is marginal, not conditional on x.
+Mondrian (per-range) calibration.
+Computing q sep-
+arately within bins of the predicted growth rate gives cov-
+erage per bin9, which matters because errors are not uni-
+form across stable, marginal and strongly unstable cases.
+Weighted conformal under covariate shift.
+When the
+test distribution differs from calibration by a known or
+estimable likelihood ratio w(x), weighting the calibration
+scores restores coverage14. We estimate w with a logistic
+domain classifier on shape features. Weighted conformal
+requires overlapping support: where the calibration data
+contain no comparable cases it returns infinite intervals,
+which is the correct answer.
+Few-shot recalibration.
+With m labelled cases from a
+new device, split conformal on those m cases alone gives
+a valid interval for m ≥9 at α = 0.1; the open question
+is how its width and its draw-to-draw variability depend
+on m.
+OOD alarms and routing.
+We use two alarms: the
+spread σ(x) of a K = 5 deep ensemble15, and a Maha-
+lanobis distance of the input from the training data16.
+Each threshold is set from in-distribution calibration
+data only (99th percentile, or the maximum when n is
+small), so the false-alarm rate is fixed before any shifted
+data are seen. Flagged cases are sent to the physics code;
+the coverage that matters is then the coverage of the cases
+kept.
+III.
+DATA AND SURROGATES
+KARHU (ideal MHD).
+The public KARHU train-
+ing set13 contains 38,880 JET-ILW-like equilibria with
+MISHKA growth rates for toroidal mode numbers 3–50,
+pressure, safety-factor and RBϕ profiles on 64 flux points,
+a 128-point boundary, and global scalars. The target is
+the maximum growth rate γmax ∈[0, 0.59] (27.4% sta-
+ble); one case without a label is dropped. The boundary
+is normalised and up-down symmetric; elongation barely
+varies (interquartile range within 1.67), triangularity δ
+spans 0.02–0.59, so δ is the shift variable.
+BOUT++ (resistive MHD).
+Linear growth rates of
+the BOUT++ elm pb model2 on the CBM18 equilibrium,
+varying resistivity η and viscosity ν: 50 training runs on
+an η×ν grid (η ∈[10−6, 2×10−4], ν ∈[3×10−7, 3×10−4])
+and 42 held-out runs at geometric midpoints of that
+grid, generated afterwards.
+Four real-machine equilib-
+ria (three SPARC, one DIII-D) are used in fine-tuning;
+TABLE I. Pre-registered outcomes on KARHU (MLP ensem-
+ble).
+Result
+Verdict
+H1
+89.9% at 90%, q = ±0.016, R2 =
+0.933
+pass
+H2
+hard shift: 85.3% (criterion < 85%)
+not met
+H3
+soft shift: 89.0% →91.1% weighted
+pass (weak)
+H4
+m = 10/30/100: 91.5/90.3/90.4%,
+±0.055/0.026/0.024
+knee at 30
+H5
+AUROC: spread 0.63, distance 0.73
+mixed
+H6
+γ > 0.2:
+78.4% →88.4% (Mon-
+drian)
+pass
+JET 79692, NSTX 132588 and ITER 15 MA are never
+seen.
+Surrogates.
+MLP: a 4-layer multilayer perceptron on
+the 333 KARHU inputs, used to test the trust layer inde-
+pendently of architecture. plasmafast: a flux-surface at-
+tention network (0.80 M-parameter encoder) that maps
+an equilibrium and (η, ν) to γ. Its input is built from
+the q(ψ) and p(ψ) profiles on a 64 × 64 flux grid, with
+pressure rescaled to a fixed axis value; it does not see
+plasma shape or the pressure magnitude. For BOUT++
+we feed log10 η and log10 ν directly to the growth-rate
+head (Sec. VI). For KARHU (“v2”) we feed 15 global
+quantities (βN, βp, q95, q0, κ, δ, inverse aspect ratio,
+field, current, axis pressure and others) to the head and
+train from scratch.
+IV.
+RESULTS ON KARHU (PRE-REGISTERED)
+The hypotheses, pass criteria and one design amend-
+ment were committed before any result (repository file
+docs/research/karhu trust layer plan.md).
+Splits:
+S0 random 60/20/20; S1 hard shift, training and cali-
+bration on δ ≤0.356 (70th percentile), test on the rest
+(n = 11,664); S2 soft shift, a test set drawn with prob-
+ability ∝e2zδ, overlapping the source.
+Figure 1 sum-
+marises.
+In distribution (H1).
+Coverage is 89.9% at a 90% tar-
+get with a half-width of 0.016.
+Shape shift (H2, H3).
+Training on lower triangularity
+and testing on higher lowers coverage from 90.1% on held-
+out source cases to 85.3%, and raises the mean absolute
+error from 0.0083 to 0.0106. We had predicted a larger
+drop; within this JET-like family the shift is mild. On
+the soft shift, standard calibration already gives 89.0%
+and weighting gives 91.1%, with 7.7% infinite intervals;
+on the hard shift weighting returns infinite intervals for
+99.7% of cases, as expected without support overlap.
+Onboarding a new shape (H4).
+Recalibrating on m
+labelled cases of the new shape gives mean coverage
+91.5/90.3/90.4% for m = 10/30/100, with half-widths
+0.055/0.026/0.024. Thirty cases bring the interval close
+
+
+3
+FIG. 1. Trust layer on KARHU (MLP ensemble, K = 5). (a) Coverage in distribution and under a soft and a hard triangularity
+shift, with standard and adjusted calibration. (b) Few-shot recalibration on the new shape: mean and worst-5% coverage over
+200 draws, and interval half-width.
+(c) Exploratory: coverage of the cases kept after routing what each alarm flags.
+(d)
+Coverage by true growth rate, one interval for all vs. per predicted-γ range.
+to its in-distribution width; one hundred add little. Cov-
+erage varies between draws of the m cases: the worst 5%
+of 30-case draws reach 82%.
+Alarms (H5) and routing (exploratory).
+As detec-
+tors of the shifted shape, the ensemble spread is weak
+(AUROC 0.63) and the Mahalanobis distance moderate
+(0.73), each at about 1% false alarms. In an analysis we
+had not pre-registered we asked the question a user needs
+answered: does the alarm fire on the cases the surrogate
+gets wrong? The spread ranks misses well (AUROC 0.86;
+92% of the cases it flags lie outside the interval) but fires
+on only 2% of shifted cases; the distance flags 22%. Rout-
+ing the union (22.7% of shifted cases, 1.9% false alarms)
+to the physics code leaves 92.5% coverage on the cases
+kept, without any new simulation.
+Coverage by growth rate (H6).
+One interval for all
+gives 94.7% for stable cases and 95.0% near marginal
+stability but only 78.4% for γ > 0.2.
+Calibrating per
+predicted range gives 88–92% in every range, with half-
+widths from ±0.007 near marginal stability to ±0.023 for
+strongly unstable cases.
+The deployed architecture on KARHU
+We then trained plasmafast itself on KARHU and
+passed it through the same harness,
+in three pre-
+registered stages (Parts 2–4 of the plan) plus diagnostics
+that we label exploratory. Table II and Fig. 2 compare
+all surrogates.
+v2: global inputs, original grid.
+Feeding the 15 global
+quantities to the growth-rate head matters:
+a single
+model without them reaches R2 = 0.740, with them 0.875
+(pre-registered V2, passed). The five-member ensemble
+reaches R2 = 0.880 in distribution, short of the MLP’s
+0.933 (V1, failed).
+The trust layer behaves as on the
+MLP (coverage 90.2%, weighted coverage under the soft
+shift 90.4%, 30-case recalibration 90.6%), with intervals
+about twice as wide because the errors are.
+
+
+4
+TABLE II.
+Same trust-layer harness, four surrogates on
+KARHU (ensembles of five; S0 in distribution, S1 hard and
+S2 soft triangularity shift; p5: worst 5% of 200 draws of the
+30 recalibration cases).
+MLP
+v2
+v3
+v4
+R2 (S0)
+0.9333
+0.8802
+0.8836
+0.9325
+MAE (S0)
+0.0078
+0.0165
+0.0159
+0.0116
+Coverage (S0)
+89.9%
+90.2%
+90.3%
+90.3%
+Half-width (S0)
+0.016
+0.037
+0.036
+0.025
+MAE, S1 target
+0.0106
+0.0176
+0.0180
+0.0139
+Coverage, S1 target
+85.3%
+88.0%
+87.0%
+86.1%
+Weighted coverage, S2
+91.1%
+90.4%
+91.3%
+90.7%
+30-case recal. (p5)
+90.3 (82)
+90.6 (81)
+90.4 (81)
+90.6 (79)
+γ > 0.2, per range
+88.4%
+83.1%
+84.1%
+88.4%
+Why plasmafast trailed (exploratory).
+An MLP given
+exactly plasmafast’s information (the q and p profiles and
+the 15 scalars) reaches R2 = 0.92–0.94, so the informa-
+tion is present. Two losses explain the gap. First, the
+grid: resampling the profiles onto plasmafast’s 64-point
+uniform-ρ grid raises the MLP’s error by 16% (three
+seeds), because the pedestal falls between grid points
+(Sec. VI); float16 storage costs nothing.
+Second, scal-
+ing: plasmafast reads the q and p channels raw, while
+the MLP standardizes every input. In a two-by-two test
+of single networks (same seed), standardizing q and p
+per radial point lowers the error by 18% on the original
+grid (R2 0.875 to 0.900); the edge-packed grid below adds
+nothing on raw inputs but a further 11% once inputs are
+standardized (R2 0.924).
+v3: edge-packed grid.
+Regenerating the frames on a
+96-point grid with 64 points in ψN ∈[0.8, 1] (edge spacing
+0.0032) alone changes little for the network: R2 = 0.884,
+mean error 4% below v2, against a pre-registered 10%
+(W1 and W2 failed).
+v4: edge-packed grid and standardized profiles.
+Be-
+cause standardization was chosen after seeing one model’s
+in-distribution test error, we pre-registered the shifted
+split S1, which played no part in that choice, as the confir-
+matory test. On S1’s new shapes the v4 ensemble’s mean
+error is 23% below v3’s (0.0139 against 0.0180; criterion
+10%, passed).
+In distribution it reaches R2 = 0.9325,
+level with the MLP (0.933) but 0.0005 short of the bar
+we had set (failed); its mean error, 0.0116, is 30% be-
+low v2’s yet still above the MLP’s 0.0078. Its intervals
+narrow accordingly (±0.025 against ±0.037 for v2), and
+calibration per predicted range covers strongly unstable
+cases at 88.4%, as for the MLP.
+What carries over.
+For every surrogate, from 0.880
+to 0.933 in R2, the conformal layer keeps coverage at
+90–91% in distribution and restores it under shift; what
+changes is the interval width, which tracks the surrogate’s
+own error. A better surrogate buys a tighter interval; a
+worse one never buys a false guarantee.
+Onboarding a new design
+The customer’s question is how many simulations of
+a new design a surrogate needs, and whether letting the
+trust layer choose which ones to run saves any. We pre-
+registered a test (Part 5 of the plan): the v4 ensemble
+trained on the old family (S1 source) meets the high-
+triangularity family; a fixed 40% of that family is the
+test set and the other 6,999 equilibria form a pool whose
+labels are revealed on request. In every run 30 pool cases
+drawn at random are used only to calibrate the bar, be-
+cause cases chosen by the model are not exchangeable
+with the test set and cannot calibrate it.
+The rest of
+the budget is chosen at random or guided by the ensem-
+ble (highest spread, then spread out in parameter space),
+and the members are fine-tuned after each round.
+Within this family the model transfers well: with the
+30 calibration runs alone its error on the new shapes is
+0.0138, against 0.0122 when all 6,999 pool cases are sim-
+ulated (Fig. 3).
+To close half of that gap, guided se-
+lection needs 107 simulations and random 119, a 10%
+saving against the 30% we had set as the bar (not met).
+Guided selection is never worse than random (passed),
+and the bar stays honest throughout, on the conserva-
+tive side: mean coverage is 93–94% for random and 90–
+93% for guided picks, above the 88–92% band we had set
+(not met), with one guided repeat falling to 81%. In an
+analysis we had not pre-registered, 1,000 guided simula-
+tions match the model trained on all 6,999 (mean error
+0.0122 for both; R2 0.876 against 0.864), and the guided
+picks cover the sparse corners of the new family that ran-
+dom picks miss. For a mild shift the practical answer is
+therefore about 30 simulations for an honest bar; guided
+selection pays when the budget is larger.
+From an equilibrium file to an answer
+A tool must accept the file a user has.
+We built
+one path from a G-EQDSK to plasmafast’s inputs: the
+boundary is taken at ψN = 0.99 (KARHU equilibria have
+a fixed boundary), q and the normalized pressure are
+sampled on KARHU’s flux grid, and the 15 global in-
+puts are computed by their standard definitions, checked
+against KARHU’s own data where it allows (edge q ex-
+actly; normalized current and axis field within 3% and
+2%).
+The frames come from the same function that
+built the training frames, which regenerates the train-
+ing set byte for byte, so training and inference cannot
+drift apart (Sec. VI). The deployable ensemble (v4 with
+a floor on the per-point spread used for standardization,
+Sec. VI) reaches R2 = 0.933 and 90% coverage at ±0.026
+on KARHU, and reproduces that accuracy through this
+path.
+We then asked it about five real equilibria (Fig. 4). It
+answers for none of them. SPARC, ITER and NSTX lie
+outside the training range in field, current, size or shape,
+which a range check on the global inputs already shows.
+
+
+5
+FIG. 2.
+The deployed architecture through the same trust layer on KARHU. (a) Mean absolute error in distribution (S0) and
+on the shifted shapes (S1 target). (b) Calibrated half-width and in-distribution coverage at a 90% target.
+FIG. 3.
+Onboarding the high-triangularity family (pre-registered; three repeats, bands show the range). (a) Error on the
+new family’s test set against the number of new simulations, random against guided selection; diamonds mark where each
+reaches the target halfway between the base model and the model trained on the whole pool. (b) Coverage of the conformal
+bar calibrated on 30 random simulations. (c) Its half-width.
+JET and DIII-D are subtler: DIII-D’s global inputs all lie
+inside the training range, yet the five members disagree
+(spread 0.053 against a threshold of 0.030). The reason
+is visible in the profiles: every real pressure profile is
+more peaked than KARHU’s training set from mid-radius
+outward (p/p0 = 0.32 at ψN = 0.6 for DIII-D and 0.17
+for JET, against 0.59 for KARHU’s 5th percentile). The
+ensemble caught a shift that a check on scalar inputs
+would have missed, and the tool reports it as a reason,
+not just a flag. A surrogate that is to answer for these
+machines needs training equilibria with realistic profile
+shapes.
+V.
+RESULTS ON BOUT++
+Calibrated intervals.
+On the 42 held-out runs, the sur-
+rogate’s mean absolute error is 0.028 and split confor-
+mal gives 92.3% coverage at a 90% target with a half-
+width of 0.052–0.054.
+On the CBM18 reference case
+(η = 10−4, ν = 3 × 10−7, BOUT++ γ = 0.423) the
+prediction is 0.413 (−2.5%).
+As a code-to-code check
+of BOUT++ itself, the near-ideal run (η = 10−6) gives
+0.294 against PB3D’s ideal-MHD 0.245 on the same equi-
+librium (+20%).
+
+
+6
+FIG. 4.
+The deployable surrogate on five real G-EQDSK equilibria. Columns: plasma boundary used; pressure profile against
+the KARHU training envelope (5–95%), with the model’s radial grid as ticks; global inputs against their training range (dark:
+5–95%, light: 0.5–99.5%); verdict and reasons.
+Alarm on real machines.
+Table III lists the spread of
+a five-member head ensemble for six real equilibria, rela-
+tive to the largest spread on the in-distribution held-out
+set. All six inputs are built with the inference pipeline
+(Sec. VI). All three unseen tokamaks are flagged, includ-
+ing JET, where the surrogate is badly wrong (0.11 vs.
+BOUT++ 1.81); none of the three fine-tuning equilibria
+are. With six cases this is a demonstration, not a rate.
+An input-distance alarm, useful on KARHU, flags all six
+here, because the training data contain essentially one
+geometry.
+Many equilibria.
+The results above rest on one equi-
+librium family (CBM18 and four fine-tuning cases). To
+test the recipe across equilibria, we graded BOUT++
+elm pb tor growth rates on 96 equilibria from the public
+SPARC library and from FreeGS solutions on the DIII-
+D coil set (127 runs), keeping only runs whose seeded
+mode is resolved (radial width ≥5 cells), fitted with
+R2 ≥0.8, and not dominated by a numerical mode at
+the radial boundary (Sec. VI). In a pre-registered test
+
+
+7
+TABLE
+III.
+Ensemble-spread
+alarm
+on
+real
+equilibria
+(BOUT++ surrogate). Threshold: largest spread on 42 in-
+distribution held-out runs.
+Equilibrium
+In training
+Spread / mean
+Alarm
+SPARC 1358
+yes
+1.0×
+–
+SPARC 1514
+yes
+1.1×
+–
+DIII-D 145419
+yes
+0.6×
+–
+JET 79692
+no
+5.9×
+yes
+NSTX 132588
+no
+9.9×
+yes
+ITER 15 MA
+no
+4.8×
+yes
+with whole equilibria held out (grouped five-fold cross-
+validation, five fold assignments), gradient-boosted trees
+on the 15 global inputs, log10 η and three pedestal met-
+rics reach a mean absolute error of 0.087 on SPARC
+equilibria against 0.200 for the median (ratio 0.44; pre-
+registered pass ≤0.70).
+Group-wise CV+ 90% inter-
+vals cover 90.4% of all held-out labels and 86.4% of
+SPARC labels, with a median half-width of 0.20 (Fig. 5).
+The KARHU-trained surrogate ranks the same SPARC
+growth rates backwards (Spearman −0.52): SPARC lies
+outside KARHU’s range, and its alarm declines these
+cases (Sec. IV). All DIII-D labels so far are stable, so
+the signal is SPARC’s; the stable cases have pedestal
+pressure gradients αmax ≲8, the unstable SPARC cases
+αmax ≥15.
+Scenario scan.
+Figure 6 screens the 42 held-out op-
+erating points against a growth-rate budget: a point is
+accepted if its whole interval is below the budget, rejected
+if above, and sent to BOUT++ otherwise (intervals fitted
+leave-one-out). The scan takes about 2 s; BOUT++ took
+a median 16.7 min per point on x86 CPUs, about 12 h se-
+rially. Across budgets from 0.05 to 0.45, 289 confident
+decisions contain no error; 43–98% of the scan is settled
+without BOUT++, least when the budget sits inside the
+dense high-γ band.
+VI.
+LESSONS AND CORRECTIONS
+We report the problems found while preparing this
+work, because each would have misled a user.
+• An irreproducible number.
+An earlier version of
+this work (our conference abstract) reported that
+ensemble spread rank-correlates with error at 0.69.
+The ensemble had been scored before one mem-
+ber finished training; with all members trained
+the correlation is about zero in distribution.
+In-
+distribution errors are nearly uniform, so a fixed
+conformal interval is already the right tool, and we
+use the spread only as an OOD alarm.
+• Inputs the network could not see. Resistivity and
+viscosity entered as raw constant channels of order
+10−6–10−4 next to order-one channels; the growth-
+rate head saturated at 0.33 for every case above
+0.25, on training data too.
+Feeding log10 η and
+log10 ν to the head halved the held-out error (0.053
+to 0.028) and the interval width.
+• A validation gate on the wrong case.
+A check
+against PB3D read the input of a different run be-
+cause of an indexing error; fixed, it also showed
+that comparing a resistive surrogate with an ideal
+code is the wrong test, so we judge the surrogate
+against BOUT++ and report BOUT++ against
+PB3D separately.
+• Missing global inputs.
+The deployed input keeps
+only profile shapes; plasma shape and pressure
+magnitude are not seen. This is a main reason the
+BOUT++ surrogate fails on unseen machines, and
+the motivation for the v2 model.
+• A grid too coarse at the edge. The deployed input
+samples q and p on 64 points uniform in ρpol, an
+edge spacing of ∆ψN = 0.031; the steepest pressure
+gradient in KARHU sits at ψN ≈0.975–0.99, so the
+pedestal gets one or two points. The resampling
+alone costs a simple MLP 16% in mean error (three
+seeds). An edge-packed grid (32 points on ψN ∈
+[0, 0.8), 64 on [0.8, 1]) recovers it (Sec. IV).
+• The same scaling mistake, twice.
+After the η, ν
+lesson above, the q and p profiles still entered raw.
+Standardizing them per radial point cut a single
+network’s error by 18%, more than the grid fix; the
+two together made the KARHU surrogate compet-
+itive.
+• Two input conventions.
+The BOUT++ train-
+ing frames, built from simulation output, and the
+frames built from a G-EQDSK at inference differ:
+the radial coordinate spans the simulation annulus
+(ψN 0.40–1.19) in one and axis to separatrix in the
+other, the safety-factor channel is empty in train-
+ing, and pressure and poloidal angle are normal-
+ized differently. Real-machine predictions therefore
+rest on the four fine-tuning frames, which is consis-
+tent with the large error on JET. The held-out and
+scenario-scan results use the training convention
+and are unaffected. One frame builder for train-
+ing and inference is the fix; the KARHU surrogates
+already use one, and the shared builder regenerates
+their training frames byte for byte.
+• Which growth rates to trust. Our first quality rule
+for BOUT++ labels rejected 46 of 64 SPARC runs
+whose toroidal harmonics grew at one rate. Read
+on the properly assembled grid, the runs seed only
+n = 15; the other harmonics start at round-off
+(10−16 of it) and copy its growth, so the label is
+the seeded mode’s rate and the copies are ignored.
+The rates of 1–3 that worried us came from a nu-
+merical mode at the inner radial boundary, mostly
+
+
+8
+FIG. 5. Surrogate and trust layer on BOUT++ labels, equilibria held out (pre-registered). Left: held-out predictions with the
+90% CV+ interval. Centre: error on held-out SPARC equilibria by model. Right: the KARHU-trained surrogate’s output on
+the same SPARC cases, outside its range.
+FIG. 6. Scenario scan on 42 held-out BOUT++ operating points at a growth-rate budget of 0.25. Left: decision map in (η, ν).
+Right: prediction ± calibrated interval, sorted by prediction, with BOUT++ values as dashes.
+at the lowest resistivity; such runs are now excluded
+rather than labelled stable. The trainable SPARC
+set grew from 14 to 51 labels from the same runs,
+and an equilibrium’s growth rate agrees across re-
+sistivities to a median factor of 1.2.
+• Dividing by a near-zero spread. Standardizing each
+radial point by the training spread failed on real
+equilibria: near the axis KARHU’s pressure pro-
+files are almost identical, so a small real difference
+became |z| ≈100 and the ensemble members di-
+verged. A floor on the spread (10% of the channel
+mean) removed that without changing accuracy on
+KARHU.
+VII.
+DISCUSSION AND LIMITATIONS
+For a group designing a new device, the KARHU re-
+sults translate into two ways to start trusting a surro-
+gate on their equilibria: about thirty simulations of the
+new design to recalibrate, or none, at the price of send-
+ing roughly one case in four to the physics code. Every
+routed case also produces a label where the surrogate
+is weakest, so routing and recalibration combine into an
+active-learning loop17.
+The guarantees are marginal and assume exchange-
+ability between calibration and use; no distribution-free
+method can certify an individual prediction, which is
+why routing to the physics code remains part of the de-
+sign. The KARHU test covers one machine family, one
+shift variable and ideal MHD. The BOUT++ surrogate
+is trained on essentially one equilibrium plus four real
+
+
+9
+cases, so it is in effect a model of γ(η, ν) on CBM18, and
+its real-machine alarm result rests on six equilibria; cross-
+machine skill needs many equilibria, as in the KARHU
+surrogates.
+The input fixes found on KARHU (edge-
+packed grid, standardized profiles, one frame builder)
+are not yet applied to the BOUT++ surrogate; the
+v4 in-distribution result is selection-biased, and only its
+shifted-split result is confirmatory. On real machines we
+have no MISHKA labels, so the real-equilibrium result
+is about refusing correctly, not about accuracy. Noth-
+ing here is validated against experiment; anchoring to
+observed ELM onset is the next step. The approach is
+model-agnostic and could wrap other surrogates, ELMO8
+and KARHU7 included.
+ACKNOWLEDGMENTS
+We thank A. Bruncrona, A. Kit and A. J¨arvinen
+(VTT) for making the KARHU training data public un-
+der CC BY 4.0. This work was supported by dataquanta
+LLC.
+DATA AND CODE AVAILABILITY
+KARHU data: Zenodo, doi:10.5281/zenodo.18629219.
+Analysis code,
+pre-registration and results for the
+KARHU experiments are available from the author on
+request (amin@dataquanta.io).
+1P. B. Snyder, R. J. Groebner, A. W. Leonard, T. H. Osborne,
+and H. R. Wilson, “Development and validation of a predictive
+model for the pedestal height,” Phys. Plasmas 16, 056118 (2009).
+2B. D. Dudson, M. V. Umansky, X. Q. Xu, P. B. Snyder, and
+H. R. Wilson, “BOUT++: A framework for parallel plasma fluid
+simulations,” Comput. Phys. Commun. 180, 1467–1480 (2009).
+3T. Weyens, R. S´anchez, G. Huijsmans, A. Loarte, and L. Garc´ıa,
+“PB3D: A new code for edge 3-D ideal linear peeling-ballooning
+stability,” J. Comput. Phys. 330, 997–1009 (2017).
+4O. Meneghini, S. P. Smith, P. B. Snyder, G. M. Staebler,
+J. Candy, E. Belli, et al., “Self-consistent core-pedestal trans-
+port simulations with neural network accelerated models,” Nucl.
+Fusion 57, 086034 (2017).
+5A. Panera Alvarez, A. Ho, A. J¨arvinen, S. Saarelma, and
+S. Wiesen, “EuroPED-NN: uncertainty aware surrogate model,”
+Plasma Phys. Control. Fusion 66, 095012 (2024).
+6C. Heo, B. Kim, O. Kwon, S. K. Kim, and Y.-S. Na, “Develop-
+ment of a neural network model for peeling–ballooning stability
+analysis in the KSTAR tokamak pedestals,” Nucl. Fusion 64,
+076031 (2024).
+7A. M. Bruncrona, A. Kit, A. E. J¨arvinen, S. Saarelma, and
+L. Frassinetti, “Machine learning surrogate model for ideal
+peeling–ballooning pedestal MHD stability,” Phys. Plasmas 32,
+092501 (2025).
+8N. Li, X. Q. Xu, T. Osborne, E. Suchyta, Y. C. Fu, N. Pod-
+horszki, H. Wang, and Z. Li, “ELMO: An uncertainty-aware
+simulation-to-surrogate workflow for fast pedestal linear-stability
+prediction,” arXiv preprint arXiv:2608.28763 (2026).
+9V. Vovk, A. Gammerman, and G. Shafer, Algorithmic Learning
+in a Random World (Springer, 2005).
+10J. Lei, M. G’Sell, A. Rinaldo, R. J. Tibshirani, and L. Wasser-
+man, “Distribution-free predictive inference for regression,” J.
+Am. Stat. Assoc. 113, 1094–1111 (2018).
+11V. Gopakumar, A. Gray, J. Oskarsson, L. Zanisi, D. Giles, M. J.
+Kusner, S. Pamela, and M. P. Deisenroth, “Uncertainty quantifi-
+cation of surrogate models using conformal prediction,” Mach.
+Learn.: Sci. Technol. 7, 015025 (2026).
+12V. Gopakumar, A. Gray, L. Zanisi, T. Nunn, D. Giles, M. J.
+Kusner, S. Pamela, and M. P. Deisenroth, “Calibrated physics-
+informed uncertainty quantification,” in Proc. 42nd Int. Conf.
+Machine Learning (ICML), PMLR, Vol. 267 (2025) pp. 20103–
+20141.
+13A. Bruncrona, A. Kit, and A. J¨arvinen, “KARHU – MHD stabil-
+ity surrogate model – training dataset,” Zenodo (2026), CC BY
+4.0.
+14R. J. Tibshirani, R. Foygel Barber, E. J. Cand`es, and A. Ram-
+das, “Conformal prediction under covariate shift,” in Advances
+in Neural Information Processing Systems 32 (NeurIPS) (2019).
+15B. Lakshminarayanan, A. Pritzel, and C. Blundell, “Simple and
+scalable predictive uncertainty estimation using deep ensem-
+bles,” in Advances in Neural Information Processing Systems
+30 (NIPS) (2017).
+16K. Lee, K. Lee, H. Lee, and J. Shin, “A simple unified frame-
+work for detecting out-of-distribution samples and adversarial
+attacks,” in Advances in Neural Information Processing Systems
+31 (NeurIPS) (2018).
+17L. Zanisi, A. Ho, J. Barr, T. Madula, J. Citrin, S. Pamela, et al.,
+“Efficient training sets for surrogate models of tokamak turbu-
+lence with Active Deep Ensembles,” Nucl. Fusion 64, 036022
+(2024).

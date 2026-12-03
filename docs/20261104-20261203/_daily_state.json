@@ -1,0 +1,89 @@
+{
+  "date": "20261104-20261203",
+  "date_label": "2026-11-04 ~ 2026-12-03",
+  "generated_at": "2026-12-03 12:26:09 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.11227v1",
+      "route": "20261104-20261203/2611.11227v1-regulating-pedestal-pressure-profile-by-microtearing-modes-in-the-east-tokamak",
+      "title": "Regulating pedestal pressure profile by microtearing modes in the EAST tokamak",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 10.0,
+      "evidence": "EAST台基梯度被微观撕裂模钳制的实验证据",
+      "first_seen_at": "2026-12-03 12:26:09 UTC",
+      "updated_at": "2026-12-03 12:26:09 UTC"
+    },
+    {
+      "paper_id": "2611.21918v1",
+      "route": "20261104-20261203/2611.21918v1-kinetic-ballooning-and-resistive-x-point-dynamics-in-quasicontinuous-exhaust-tokamak-plasmas",
+      "title": "Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "托卡马克边界湍流中准相干模的动理学气球模特征",
+      "first_seen_at": "2026-12-03 12:26:09 UTC",
+      "updated_at": "2026-12-03 12:26:09 UTC"
+    },
+    {
+      "paper_id": "2611.27566v1",
+      "route": "20261104-20261203/2611.27566v1-edge-transport-mechanisms-in-small-elm-and-type-i-elm-regimes-at-jet-using-global-gyrokinetic-simulations",
+      "title": "Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "JET小ELM与I型ELM台基边缘输运的全局回旋动理学模拟",
+      "first_seen_at": "2026-12-03 12:26:09 UTC",
+      "updated_at": "2026-12-03 12:26:09 UTC"
+    },
+    {
+      "paper_id": "2611.06597v1",
+      "route": "20261104-20261203/2611.06597v1-a-trust-layer-for-fast-pedestal-stability-surrogates-calibrated-error-bars-out-of-distribution-alarms-and-few-shot-recalibration",
+      "title": "A trust layer for fast pedestal-stability surrogates: calibrated error bars, out-of-distribution alarms and few-shot recalibration",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "面向剥离-气球模台基稳定性代理模型的信任层",
+      "first_seen_at": "2026-12-03 12:26:09 UTC",
+      "updated_at": "2026-12-03 12:26:09 UTC"
+    },
+    {
+      "paper_id": "2611.12209v1",
+      "route": "20261104-20261203/2611.12209v1-heterogeneous-acceleration-of-trimeg-code-using-openmp-for-gyrokinetic-simulations",
+      "title": "Heterogeneous Acceleration of TRIMEG++ code using OpenMP for Gyrokinetic Simulations",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "覆盖核心与边缘湍流输运的回旋动理学PIC代码OpenMP异构加速",
+      "first_seen_at": "2026-12-03 12:26:09 UTC",
+      "updated_at": "2026-12-03 12:26:09 UTC"
+    }
+  ]
+}

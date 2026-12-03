@@ -1,0 +1,1038 @@
+Title: Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas
+
+URL Source: https://arxiv.org/pdf/2611.21918v1
+
+Published Time: Wed, 18 Nov 2026 01:25:51 GMT
+
+Number of Pages: 27
+
+Markdown Content:
+# Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas 
+
+Kaiyu Zhang ∗
+
+, Wladimir Zholobenko, Andreas Stegmeir, Michael Faitsch, Konrad Eder, Christoph Pitzal, Frank Jenko, and ASDEX Upgrade Team †
+
+Max Planck Institute for Plasma Physics, Boltzmannstr. 2, 85748 Garching, Germany 
+
+Abstract 
+
+We investigate quasicoherent modes (QCMs) and their interaction with scrape-off-layer (SOL) plasma blobs (filaments) in the type-I-ELM-free quasicontinuous exhaust (QCE) regime, extending the analysis in [K. Zhang et al., Phys. Rev. Lett. 137, 055102 (2026)]. Two-fluid electromagnetic turbulence simulations are compared for two self-consistent tur-bulence states with different separatrix densities. In both cases, a separatrix-spanning QCM resides within the radial-electric-field well, whereas blobs are observed only in the case with higher separatrix density. The QCM exhibits similar kinetic-ballooning-mode (KBM) signa-tures in both cases, with modest differences in coherence and harmonic content. The primary difference is the presence of an additional resistive X-point mode (RXM), which emerges as the near-X-point collisionality increases. The coexistence of the KBM and RXM shifts the potential–density cross-phase from its KBM-like value toward the interchange value in the SOL, allowing QCM perturbations to be ejected as blobs. These intermittent blobs account for over half of the net radial E × B transport in the far SOL. Neither QCM onset nor blob ejection requires an increase in upstream collisionality. The results distinguish the KBM-dominated mechanism that regulates the pedestal from the RXM-assisted blob-launching mechanism that enables intermittent SOL exhaust. 
+
+Keywords: tokamaks, quasicoherent mode, kinetic ballooning mode, resistive X-point mode, plasma blobs, electromagnetic turbulence 
+
+# 1 Introduction 
+
+Reconciling high energy confinement with tolerable steady-state exhaust remains a central chal-lenge for magnetic-confinement fusion [1]. Type-I edge-localized modes (ELMs) contribute to particle and impurity exhaust, but the associated transient heat loads pose a severe threat to plasma-facing components in reactor-scale devices such as ITER and DEMO [2, 3]. Even in the absence of ELMs, the narrow scrape-off-layer (SOL) heat-flux footprint presents a major difficulty. Multi-machine regressions indicate that the SOL heat-flux decay length scales ap-proximately as λq ∝ B−1pol [4], leading to a millimeter-scale exhaust channel when extrapolated to ITER conditions [5, 4]. An attractive reactor regime must therefore combine an H-mode pedestal and the absence of large ELMs with sufficiently strong, continuous radial transport to broaden the exhaust footprint. The enhanced-D α (EDA) and quasicontinuous-exhaust (QCE) regimes are prominent ex-amples of such type-I-ELM-free operation. EDA was first identified in Alcator C-Mod [6] and 
+
+> ∗
+
+corresponding author: kaiyu.zhang@ipp.mpg.de 
+
+> †
+
+See appendix or author list of T. P¨ utterich et al., 2026 Nucl. Fusion 66 116002 https://doi.org/10.1088/1741-4326/ae61c8. 
+
+1arXiv:2611.21918v1 [physics.plasm-ph] 16 Nov 2026 is characterized by a persistent electromagnetic fluctuation known as the quasicoherent mode (QCM). The QCM is localized around the pedestal foot, where it provides continuous particle transport, limits pedestal growth, and mitigates impurity accumulation. EDA is typically ac-cessed at moderately high plasma shaping and separatrix density nsep [7, 8]. QCE, first observed in ASDEX Upgrade (named type-II ELMs[9] and later renamed to QCE [10]) and subsequently realized in TCV [11] and JET [12], generally requires stronger shaping and higher nsep [13, 14]. Its pedestal remains close to marginal stability against high-n ballooning modes localized near the separatrix [15, 16]. QCE plasmas also exhibit QCM-like fluctuations, although their fre-quency spectra are generally broader than those measured in EDA [17]. The experimentally observed continuous transition from EDA to QCE with increasing nsep suggests that a common QCM-like instability contributes to pedestal regulation in both regimes [18, 17, 19]. Despite this apparent continuity, EDA and QCE differ substantially in their SOL dynamics. As nsep is increased toward QCE conditions, intermittent filamentary structures, hereafter re-ferred to as blobs, become prominent in the SOL, accompanied by a substantial broadening of the heat-flux footprint [10, 20]. Experimental measurements for the ASDEX Upgrade (AUG) discharges yield radial filament velocities of order 1 km /s in the QCE regime, comparable to those of type-I-ELM filaments and considerably larger than typical L-mode values[21]. The QCE blobs can therefore make a substantial contribution to radial particle and heat exhaust. Comparable blob activity is weak or absent under EDA conditions [21, 12]. The coexistence of continuous pedestal transport and enhanced filamentary SOL transport makes QCE particularly attractive for power exhaust. At the same time, it raises two closely connected questions: 
+
+(1) Instability underlying the QCM. QCMs have been observed in both EDA and QCE regimes and studied extensively across several devices. Although the radial envelope of the QCM is generally understood to span the separatrix [17, 22], measurements of its propagation direction and density–potential cross-phase αϕ,n differ among devices, leading to different interpretations of the underlying instability. Within a simplified classification based on linear instabilities, drift-wave-like fluctuations are characterized by 0 < α ϕ,n < π/ 2 and typically propagate in the electron-diamagnetic direction. Kinetic-shear-Alfv´ en-wave-like fluctuations are characterized by 
+
+π/ 2 < α ϕ,n < π and are generally associated with propagation in the ion-diamagnetic direc-tion. A cross-phase of αϕ,n = π/ 2 is characteristic of a pure interchange response, without a strong preference for either diamagnetic propagation direction. In Alcator C-Mod, the QCM was initially interpreted as a resistive X-point mode [23] and was subsequently associated with an electron drift wave with electromagnetic contributions [24, 25, 26]. These interpretations were consistent with observations of propagation in the electron-diamagnetic direction and a small cross-phase, αϕ,n ∼ 0 [26]. Later measurements in Alcator C-Mod by Theiler et al. [22], however, indicated propagation in the ion-diamagnetic direction near the minimum of the radial electric field Er, where the QCM is localized. Consistent with this result, measurements in AUG showed that the QCM propagates in the ion-diamagnetic direction within the Er well, with a plasma-frame phase velocity approximately one half of the ion diamagnetic velocity [17]. The corresponding density–potential cross-phase is close to αϕ,n ∼ π [17, 27]. These signatures are more consistent with kinetic-shear-Alfv´ en dynamics and a kinetic ballooning mode (KBM) than with a conventional electron drift wave. The diagnostic picture nevertheless changes outside the separatrix. In the AUG SOL, the measured cross-phase decreases toward αϕ,n ∼ 0 [27], resem-bling the phase relation reported in some earlier Alcator C-Mod observations. The apparent differences among these measurements may therefore reflect a genuine radial variation in the QCM dynamics rather than mutually exclusive mode identifications. 
+
+(2) Connection between the QCM and SOL blobs. The mechanism by which edge turbulence generates blobs depends on the confinement regime and remains incompletely un-derstood [28]. Candidate mechanisms include nonlinear drift-wave dynamics [29], interchange 2instability [30], and Kelvin–Helmholtz instability driven by shear in the E × B flow [31]. The QCM-identification and blob-launching problems are inseparable. If the same dominant insta-bility drives QCM in both EDA-like and QCE states, what will enable QCM-scale perturbations to develop into radially propagating blobs in QCE but not under EDA conditions? The onset of blobs must result either from a qualitative change in the nonlinear dynamics of QCM or from its interaction with the mean flow or an additional mode. These possibilities remain unresolved. We address these problems using global, nonlinear, full-f , two-fluid electromagnetic turbu-lence simulations performed with the GRILLIX code [32]. Its locally field-aligned discretization maintains turbulence-scale resolution both across the separatrix and near the X-points [33, 34, 35]. By evolving the mean profiles and turbulent fluctuations self-consistently, these simulations capture both the mesoscopic pedestal motion associated with the QCM and the intermittent propagation of SOL blobs. The main QCE simulation and its experimental validation were reported previously in a Letter [36]. Here, we provide the detailed analysis underlying those results and extend the comparison to an EDA-like state in the same magnetic geometry. This EDA-like state is obtained at a lower separatrix density and exhibits a QCM but no blobs. The comparison helps clarify the physical nature of the QCM and the conditions for blob launching. We further examine how collisionality and E × B shear regulate the QCM and blob dynamics and quantify the intermittent transport resulting from those blobs. 
+
+# 2 Model and simulation setup 
+
+The simulations are performed with GRILLIX , including magnetic-flutter [37], a trans-collisional Landau-fluid heat-flux closure [38, 39], neoclassical flow and heat viscosities [40], and a three-component neutral-gas model [41]. The code has been validated in attached L-mode on TCV [42] and across several AUG regimes: attached L-mode [43, 44], detached XPR L-mode [45, 46], ITER baseline ELMy H-mode [40], and ELM-free QCE [36]. It has also been used to study an L–H power ramp on AUG [47]. The magnetic equilibrium is taken from AUG discharge #36165 at t = 6 .1 s, during a QCE phase in a highly shaped, near-double-null configuration [10]. In the experiment, type-I ELMs disappear after t = 5 s in a fuelling ramp while filament activity and the SOL temperature and power fall-off lengths increase. We compare two simulations with identical magnetic geometry and core boundary conditions but different neutral boundary treatments. Figure 1 compares the outboard-midplane profiles of n, Te, and Ti. Solid curves are toroidal and temporal means; shaded bands span the 1st–99th percentiles. The adaptive source affects the region ρpol < 0.92, whereas the separatrix and SOL profiles evolve freely. In the first case, a particle-conserving plasma–neutral recycling model [41] yields the separatrix density nsep = 4 × 10 19 /m3, together with strong fluctuations of QCM at the separatrix and broad SOL fluctuation envelopes. This case reproduces the measured mean profiles and fluctuation characteristics of discharge #36165 at t = 6 .1 s [36], and is referred to as the high-nsep case in this study. By contrast, in the low-nsep case, the neutral density is fixed at the divertor targets, following earlier GRILLIX studies [43, 44, 40]; the saturated density is 
+
+nsep = 3 × 10 19 /m3. It exhibits a stronger and more coherent QCM near the separatrix but no comparable blobs, only weak fluctuations farther into the SOL. In both simulations, the adaptive heat input to 0 .9 < ρ pol < 0.92 saturates at approximately 3.2 MW and maintains the core-boundary temperatures. The global recycling fraction [43] is defined as rrcy = 1 − Sn/(Sn + Siz ), where Sn denotes the volume integral of the adaptive numerical particle source applied at the core boundary to maintain the prescribed density, and 
+
+Siz denotes the volume integral of the particle source due to neutral-gas ionization. In the saturated state, the recycling fractions are rrcy = (99 .95 ± 0.1)% and rrcy = (99 .8 ± 0.2)% for the high- and low-nsep cases, respectively. These values indicate that neutral-gas ionization supplies nearly all particles, with only a negligible contribution from the numerical source at the core 30.90 0.95 1.00 1.05         
+
+> pol
+> 02468
+> n [10 19 /m 3]
+> high-nsep
+> low-nsep (a) 0.90 0.95 1.00 1.05
+> pol
+> 012345
+> Te [100eV]
+> high-nsep
+> low-nsep (b) 0.90 0.95 1.00 1.05
+> pol
+> 012345
+> Ti [100eV]
+> high-nsep
+> low-nsep (c)
+
+Figure 1: Density and temperature profiles at the outboard midplane. Solid lines represent the toroidally and temporally averaged values, while the shaded regions indicate the range of fluctuations, spanning the 1% to 99% quantiles. boundary. However, the global ionization rate, Siz , differs significantly between the two cases, reaching 1 .3 × 10 23 /s in the high-nsep case, approximately 3.7 times the value of 3 .5 × 10 22 /sin the low-nsep case. We compute the key parameters relevant to the separatrix operational space [48] in our simulations. The separatrix density nsep and electron temperature Te, sep are obtained by time and toroidal averaging at the intersection of the separatrix and the outboard midplane. The pressure fall-off length is computed as a flux-surface average, λp = −⟨ p⟩/⟨∂rp⟩,evaluated at the separatrix and additionally averaged in time. Here, p = nT i + nT e is the total plasma pressure, and r denotes the minor radius. The edge safety factor is qcyl = 4 .7, and the effective ion charge is Zeff = 1 .24. The major radius is R0 = 1 .65 m. The λp-dependent MHD ballooning parameter follows the definition of Eq.(8) in Ref. [14] and reads 
+
+αm = 4μ0R0q2cyl nsep Te, sep 
+
+λp
+
+. (1) where μ0 is the vacuum permeability. The collisionality follows the definition of Eq.(6) in Ref. [14] and reads 
+
+ν∗ 
+
+> e
+
+= πq cyl R0Zeff 
+
+1.03 · 10 16 
+
+nT 2
+
+> e
+
+. (2) The two states have nearly the same pressure-gradient drive: their MHD ballooning parameters are αm = 2 .3, close to the equilibrium-dependent ideal-ballooning threshold αc = 2 .7 (computed by the linear MHD code HELENA [15]). Their electron collisionalities differ much more strongly. At the outboard midplane (i.e. evaluating Eq. 2 with nsep and Te, sep ), the low-nsep case has 
+
+ν∗ 
+
+> e, omp
+
+= 5 .2, and the high-nsep case has ν∗ 
+
+> e, omp
+
+= 10. This pair of simulations is designed as a controlled comparison of two edge states, not as a scan in which nsep alone is varied. Changing the neutral boundary treatment modifies the ionization sources and, through the evolved profiles, 
+
+nsep , Te, sep , Ti, sep , the gradient drive, collisionality, and the radial electric field, all of which can affect the microinstabilities. The time-dependent analysis in Section 6.3 will be used to determine which local parameters track the transitions in the QCM and blob dynamics. 
+
+# 3 Edge dynamics across confinement regimes 
+
+Both the low- and high-nsep cases use the same ELM-free magnetic equilibrium and exhibit a QCM. We first distinguish these two states from conventional L-mode [41] and inter-ELM H-mode [40] turbulence simulated with GRILLIX . Figure 2 shows instantaneous outboard-midplane 40.92 0.94 0.96 0.98 1.00 1.02 1.04           
+
+> pol
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6
+> p [kPa] L-mode
+> 5393 s
+> 5398 s
+> 5403 s
+> 5407 s
+> 5412 s
+> 5417 s
+> 5422 s
+> 5426 s
+> 5431 s
+> 5436 s
+
+(a) 0.92 0.94 0.96 0.98 1.00 1.02 1.04            
+
+> pol
+> 0246810 12 14 16 18
+> p [kPa] ELMy H-mode
+> 2303 s
+> 2308 s
+> 2313 s
+> 2317 s
+> 2322 s
+> 2327 s
+> 2332 s
+> 2337 s
+> 2341 s
+> 2346 s
+
+(b) 0.92 0.94 0.96 0.98 1.00 1.02 1.04            
+
+> pol
+> 0246810 12
+> p [kPa] ELM-free H-mode, low-nsep
+> 3307 s
+> 3312 s
+> 3316 s
+> 3321 s
+> 3326 s
+> 3331 s
+> 3335 s
+> 3340 s
+> 3345 s
+> 3350 s
+
+(c) 0.92 0.94 0.96 0.98 1.00 1.02 1.04            
+
+> pol
+> 0246810 12
+> p [kPa] ELM-free H-mode, high-nsep
+> 3307 s
+> 3312 s
+> 3316 s
+> 3321 s
+> 3326 s
+> 3331 s
+> 3335 s
+> 3340 s
+> 3345 s
+> 3350 s
+
+(d) 
+
+Figure 2: Instantaneous outboard-midplane pressure profiles in (a) L-mode discharge #38839, (b) inter-ELM H-mode discharge #40411, (c) the low-nsep EDA-like case, and (d) the high-nsep 
+
+QCE case. Successive curves are separated by approximately 5 μs. profiles of the total pressure, p = n(Te + Ti), sampled approximately every 5 μs. In the L-mode case based on discharge #38839 [41], broadband turbulence produces chaotic fluctuations throughout the edge and SOL. In the inter-ELM H-mode case based on discharge #40411 [40], a steep pedestal begins near ρpol = 0 .95, and the instantaneous profiles remain tightly clustered around their mean, consistent with strong shear suppression of turbulence, a well-recognized feature of an H-mode pedestal. The two ELM-free cases behave differently from the L-mode and inter-ELM H-mode scenar-ios. Their mean pedestals begin near ρpol = 0 .97, and the pedestal foot moves quasiperiodically across the separatrix while retaining a steep instantaneous gradient. In the high-nsep case, the envelope of instantaneous profiles extends farther into the SOL and contains outward-moving corrugations associated with blobs. The preserved instantaneous gradient shows that the QCM does not merely flatten the profile through local diffusion. Instead, it displaces the pedestal boundary over a mesoscopic radial distance comparable to the background gradient length. The former can be represented by the radial autocorrection length Lc = 12mm of QCM, while the latter is λp = 8mm, in the high-nsep case. A fixed-position diagnostic therefore samples al-ternating high- and low-pressure states, producing the non-Gaussian distributions discussed in Section 5. The three-dimensional representation in Figure 3 makes the geometry of this motion explicit. The QCM corrugates the pressure pedestal while the radial gradient is preserved. As the mode propagates poloidally, an outboard-midplane measurement records the pedestal foot moving radially, as seen in Figure 2. 
+
+# 4 Mode structures 
+
+4.1 Field alignment and parity 
+
+Figure 4 shows the non-axisymmetric components ˜ϕ = ϕ − ⟨ ϕ⟩φ and ˜A∥ = A∥ − ⟨ A∥⟩φ on the unfolded surface ρpol = 0 .999 in the high-nsep case at t = 3 .4 ms (similar figures are also found in the low-nsep case). Here ⟨·⟩ φ denotes a toroidal average, and the outboard midplane (OMP) is at θpol = 0. The calculation uses 16 toroidal planes, located at φtor = N π/ 16 for 
+
+N = −8, . . . , 7. Values between adjacent planes are obtained by nearest-plane continuation along field lines, without smoothing. Both fields remain continuous along the dashed field-line trajectories, confirming that the mode is well aligned with the equilibrium magnetic field. The dominant pattern corresponds to a toroidal mode number n = 26. With respect to the OMP, ˜ϕ has even parity and ˜A∥ has odd parity. This parity combination is characteristic of twisting parity [49]. Field alignment and twisting parity establish the ballooning character of the fluctuation, but they do not by themselves distinguish an ideal, kinetic, or resistive ballooning 5𝑟 
+
+> ln(𝑝)
+> 𝜃
+
+Figure 3: Topographic representation of the logarithmic plasma pressure on the low-field side in the high-nsep case. The QCM corrugates the pedestal foot, while detached structures propagate into the SOL. branch. 
+
+4.2 Mode structure in Fourier space 
+
+Figure 5 compares binormal spectra at ρpol = 0 .999. The left and right columns show the low-and high-nsep cases, respectively; the rows give fluctuation amplitudes, potential–density cross-phases, and plasma-frame dispersion relations. Because the mode is field-aligned, the transform is performed in the symmetry-flux coordinate θy [50]. This angle straightens magnetic-field lines in the toroidal direction, and ky denotes its conjugate binormal wavenumber. It is worth noticing that experimental measurements generally report the conventional OMP poloidal wavenumber 
+
+kpol [17]. The two scales are related by kpol /k y = d θy/dθpol , which is approximately 1 /6.05 at the outboard midplane for this magnetic equilibrium. The transformation between the symmetry coordinate θy and the geometric poloidal angle θpol is shown in Figure 15 in the Appendix. 
+
+4.2.1 Common ground: Kinetic Ballooning Mode 
+
+In both cases, the spectra of ϕ, n, Te, Ti, and A∥ peak at kyρs = 0 .2 [Figures 5a and 5b]. The finite A∥ amplitude confirms that the QCM is electromagnetic. Under the OMP coordinate conversion in Figure 15, the peak becomes kpol ρs = 0 .033, within the measured AUG range 0.025–0 .075 [17]. The potential–density cross-phase, αϕ,n = arg( ˜ϕky ) − arg(˜ nky ), is close to 
+
+π at the QCM scale in both cases. The temperature cross-phases satisfy αϕ,T e ≈ αϕ,T i ≈
+
+π, so density and temperature perturbations are approximately in phase. This behavior is characteristic of kinetic-shear-Alfv´ en dynamics and of a marginal KBM when finite-Larmor-radius polarization is retained [51, 52]; it is also consistent with recent probe measurements of QCM inside the separatrix in AUG [27]. By contrast, the cross-phase αϕ,n = π/ 2, characteristic of an ideal interchange response, would maximize the radial E × B flux at fixed amplitudes. The plasma-frame frequency is obtained by subtracting the flux-surface-averaged E × B advection, 6(a) (b) 
+
+Figure 4: Instantaneous fluctuations of (a) electrostatic potential ˜ϕ and (b) parallel vector potential ˜A∥ on the unfolded surface ρpol = 0 .999 in the high-nsep case at t = 3 .4 ms. Dashed lines follow the equilibrium magnetic field. 
+
+ωr = ωlab − ky 12π
+
+R 2π 
+
+> 0
+
+vyE dy . Negative ωr denotes ion-diamagnetic propagation. Figure 5f shows the frequency spectrum in the high-nsep case, corresponding to the result reported in Fig. 3 of Ref. [36]; Figure 5e provides the comparison with the low-nsep case. In both cases, the dominant branch is negative and follows the KBM estimate shown by the dashed curves in Figures 5e and 5f. Two common instabilities propagate in the ion-diamagnetic direction: the ion-temperature-gradient mode (ITG) and the kinetic ballooning mode (KBM). For the two-fluid model used here, the long-wavelength asymptotic dispersion yields ωitg ∼ √ωB ωi∗ for the ITG mode and ωkbm ∼ ωi∗/2 for the KBM [53, 54]. Here ωi∗ is the ion diamagnetic frequency and ωB is the magnetic drift frequency. For the edge parameters of the present simulations, 
+
+|ωitg /ω kbm | ∼ | ωB /ω i∗|1/2 ∼ 0.1. The two frequencies are therefore well separated, making an ITG interpretation unlikely. Together with the twisting parity, electromagnetic amplitude, and 
+
+αϕ,n ∼ π, these results identify the KBM as the dominant driver of the QCM. 
+
+4.2.2 Distinction: Resistive X-point mode 
+
+As shown in Figures 5a and 5b, the high-nsep spectra are broader around kyρs = 0 .2 and extend farther along the KBM dispersion curve. The low-nsep ones are more coherent and contain clear harmonics at kyρs ≈ 0.18, kyρs ≈ 0.18 × 2, kyρs ≈ 0.18 × 3, and kyρs ≈ 0.18 × 4. The frequencies of those higher harmonics are also equally distant, as shown in Figure 5e. More importantly, only the high-nsep case contains a secondary branch in Figure 5f, which propagates slowly in the electron diamagnetic direction and was interpreted as a resistive X-point mode (RXM) in Ref. [36]. Several pieces of evidence support this RXM interpretation. 
+
+Frequency The small real frequency observed in Figure 5f is consistent with the resistive-mode estimate ωresi ∼ (ωe∗ + ωi∗)/3 [55]. The sign of ωresi is not essential because it depends on the balance between the electron and ion pressure-gradient contributions. Since ωe∗ > 0 and 
+
+ωi∗ < 0, their partial cancellation keeps the real frequency close to zero and gives no strong directional preference. Consequently, this resistive branch remains spectrally distinct from the KBM, with |ωresi | ≪ | ωkbm |.70.0 0.2 0.4 0.6 0.8 
+
+ky s        
+
+> 10 5
+> 10 4
+> 10 3
+> 10 2
+> 10 1
+> ||
+> Te/e
+> |n|
+> n
+> |Ti|
+> Ti
+> |Te|
+> Te
+> |A|
+> Bax R0
+
+(a) low-nsep 0.0 0.2 0.4 0.6 0.8 
+
+ky s         
+
+> 10 5
+> 10 4
+> 10 3
+> 10 2
+> 10 1
+> ||
+> Te/e
+> |n|
+> n
+> |Ti|
+> Ti
+> |Te|
+> Te
+> |A|
+> Bax R0
+
+(b) high-nsep 0.0 0.2 0.4 0.6 0.8 
+
+ky s     
+
+> /2
+> 0/2
+> , n
+> 10 5
+> 10 4
+> 10 3
+> 10 2
+> 10 1
+
+(c) low-nsep 0.0 0.2 0.4 0.6 0.8 
+
+ky s      
+
+> /2
+> 0/2
+> , n
+> 10 5
+> 10 4
+> 10 3
+> 10 2
+> 10 1
+
+(d) high-nsep 
+
+(e) low-nsep (f) high-nsep 
+
+Figure 5: Binormal Fourier spectra at the flux surface ρpol = 0 .999, comparing the low-nsep case (left column) and the high-nsep case (right column). Panels (a) and (b): Fourier amplitudes of selected fluctuating quantities. Panels (c) and (d): histograms of the phase shift between ˜ n and ˜ϕ. Panels (e) and (f): dispersion relations in the plasma frame, represented by the amplitudes of ˜ϕ. The dashed line and dash-dot line indicate the kinetic-ballooning-mode (KBM) dispersion and the resistive mode dispersion, respectively, evaluated from the local equilibrium and profile parameters. 80 /4 /2 pol                         
+
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+> y
+> 4
+> 2
+> 024
+> OMP near X point
+> [50eV] n[10 19 /m 3](a) low-nsep 0/4 /2 pol
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+> y
+> 4
+> 2
+> 024
+> OMP near X point
+> [50eV] n[10 19 /m 3](b) high-nsep
+
+Figure 6: Potential fluctuations ˜ϕ and density fluctuations ˜ n along the ρpol = 0 .999 flux surface at t = 3 .41 ms for (a) the low-nsep case and (b) the high-nsep case. The bottom and top axes show the symmetry-flux angle θy and the geometric poloidal angle θpol , respectively. The plotted interval extends from the outboard midplane ( θy = θpol = 0) to the point of minimum Z on the flux surface near the X point. 
+
+Wavenumber Further evidence arises from the wavenumber characteristics. The resistive ballooning mode (RBM) has a characteristic wavelength Lrbm = 2 πqR/ √1.96 τeωci ωce trbm [56], where τe is the collision time, ωci and ωce are ion and electron cyclotron frequencies, respectively. And trbm = c−1
+
+> s
+
+pR0Ln/2 is the characteristic time scale of RBM. RBMs will only grow at shorter wavelengths than Lrbm [56]. In contrast, a resistive mode with longer wavelength will no longer be restricted in the bad curvature region, and therefore its ballooning characteristic will be lost [56]. In our high-nsep simulation, the resistive mode appears at kyρs = 0 .02–0 .2, corresponding to the wavelength L ≈ 31 ρs–310 ρs. These values are much longer than the wavelength Lrbm ≈ 14 ρs expected for the unstable RBM. This suggests this mode is more likely a resistive mode near the X-point region than an RBM that peaks at the outboard midplane. 
+
+Phase shift The RXM satisfies −π/ 4 < α ϕ,n < π/ 4 and therefore has a drift-wave-like phase relation, distinct from the interchange-like value αϕ,n ∼ π/ 2 expected for an RBM. This can be understood by the effectiveness of the interchange force in setting the phase shift. The phase shift of the interchange mode is largely set by the ion polarization and the curvature of pressure in the vorticity equation, which reads ∇2 
+
+> ⊥
+
+˜ϕ ∝ −C (˜ n). RBM peaks at the outward plane, where 
+
+∇2 
+
+> ⊥
+
+∼ − k2 
+
+> y
+
+and C ∼ ik y. Hence, after canceling −ky on both sides, we have ky ˜ϕ ∝ i˜n, resulting a cross-phase around π/ 2. However, for RXM around the X-point, ∇2 
+
+> ⊥
+
+∝ − k2 
+
+> y
+
+while C ∼ ik x.This leads to k2 
+
+> y
+
+˜ϕ ∝ ik x ˜n. Notice that ik x ˜n will not change the cross phase defined in the y
+
+direction. Therefore, we have αϕ,n ∼ 0. 
+
+Spatial origin Figure 6 shows the eigenfunction-like fluctuation structures on the ρpol = 0 .999 flux surface, which we use to identify where the modes are localized. The bottom axis shows the symmetry-flux angle θy, the coordinate used to define the Fourier wavenumbers in Section 4.2. The top axis marks the corresponding poloidal angle θpol , with θy = θpol = 0 at the outboard midplane. The right edge of each panel, at θy ≈ 1.5, corresponds to the point of minimum Z
+
+on this flux surface. The mapping between the two angles is nonlinear, as shown in Figure 15 in the Appendix. The region near the X point ( θpol > π/ 2) spans a wide interval in θy. Here, dθpol /dθy ≈ 0, so even a mode with a short poloidal wavelength can have a long wavelength in θy
+
+and thus appear at ky ≈ 0. In both the low- and high-nsep cases (Figures 6a and 6b, respectively), the KBM fluctuations peak at the outboard midplane and exhibit an anticorrelation between ˜ϕ and ˜ n. A secondary mode localized near the X point appears only in the high-nsep case. 9The positive correlation between ˜ϕ and ˜ n in this region is consistent with the near-zero cross-phase ( αϕ,n ≈ 0) at small ky in Figure 5d and a secondary branch propagating in the electron direction ( ωr > 0) in Figure 5f. Together, the spatial localization, cross-phase, and propagation direction support the identification of this secondary mode as an RXM. In the low-nsep case, the KBM fluctuations gradually weaken toward the X point, while ˜ϕ and ˜ n remain anticorrelated throughout the plotted region. No single observable uniquely identifies the mode. The RXM inference is instead based on the conjunction of its frequency, wavenumber, phase relation, and spatial localization as demon-strated in Figures 5 and 6. The KBM is driven primarily in the bad-curvature OMP region, whereas the resistive branch grows where k⊥ and collisional magnetic diffusion are amplified near the X-point. Their separation explains how both branches can coexist on the same flux surface without the RXM replacing KBM, or vice versa. The shaping dependence of the QCE regime, in particular its larger triangularity and safety factor, increases the connection length from the high-field side to the low-field side, lHFS →LFS [16]. This may also facilitate the separation of X-point modes from OMP modes inside the separatrix. 
+
+# 5 Blob dynamics 
+
+5.1 Identification 
+
+Large-amplitude, field-aligned filaments—commonly called blobs—are coherent SOL structures with perpendicular sizes of centimeters and parallel extents of meters [28]. A major criterion for identifying blobs is intermittency. At every spatial point, the fluctuation and its local standard deviation are defined by ˜n = n − ⟨ n⟩t,φ , σn = ˜n2 1/2 
+
+> t,φ
+
+, (3) where ⟨·⟩ t,φ denotes a temporal and toroidal average, and ˜ n/σ n is the intermittency variable. Blob samples satisfy ˜ n/σ n > 2.5. Samples with ˜ n/σ n < −2.5 are classified as voids, and 
+
+−2.5 < ˜n/σ n < 2.5 defines the non-intermittent background. Figure 7 compares the probability density of ˜ n/σ n at five OMP radii. At ρpol = 0 .995, near the QCM, both cases are non-Gaussian. In particular, the low-nsep distribution is distinctly bimodal because the oscillating pedestal repeatedly carries strong fluctuations across a fixed radial location. The local signal therefore alternates between pedestal-top and SOL values, as shown in Figure 2c. Away from the QCM, the two cases diverge clearly. In the low-nsep case, the distributions are approximately symmetric and remain largely within |˜n/σ n| < 2.5. In the high-nsep case, the confined-side distribution at 
+
+ρpol = 0 .97 develops a long negative tail, whereas the SOL distributions at ρpol = 1 .005 and 1 .03 develop long positive tails. The former identifies voids and the latter blobs. The simultaneous appearance of inward voids and outward blobs is consistent with pressure-gradient relaxation producing paired perturbations [57]. We therefore identify blobs only in the high-nsep case, not in the low-nsep case. 
+
+5.2 Transport quantification 
+
+We now quantify how much of the radial particle flux is carried by the blobs identified above. The analysis is restricted to the low-field-side domain in Figure 8, where the dominant fluctuations occur and flux surfaces can be compared consistently before the magnetic topology divides beyond the secondary separatrix. The diamagnetic particle flux vanishes at the separatrix, while magnetic-flutter particle transport is confined to a narrow cross-separatrix layer and is similar in both cases. We therefore focus on the radial E × B flux nv rE . Figure 8 compares nv rE and ˜ n/σ n
+
+in the high-nsep case at t = 3 .42 ms. The near-separatrix flux is large but mostly associated with |˜n/σ n| < 2.5. Strongly intermittent positive events occur farther into the SOL. In the zoomed inset of Figure 8(b), we identify two blobs. The upper one coincides with a coherent 10 5 0 5
+
+n/ n      
+
+> 10 3
+> 10 2
+> 10 1
+> 10 0
+> Probability density  pol = 0.97
+> 505
+
+n/ n   
+
+> pol = 0.995
+> 505
+
+n/ n 
+
+> pol = 1
+
+high-nsep low-nsep   
+
+> 505
+
+n/ n   
+
+> pol = 1.005
+> 505
+
+n/ n 
+
+> pol = 1.03
+
+Figure 7: Probability densities of the normalized OMP density fluctuation ˜ n/σ n at selected radii. Blue and red distributions correspond to the high- and low-nsep cases. Vertical dashed lines mark ˜ n/σ n = ±2.5, the thresholds used to classify voids and blobs. region of positive nv rE , directly demonstrating outward convection. The lower event instead has a dipolar flux pattern consistent with a spinning structure. Finite-Te sheath coupling can align ˜ϕ with ˜Te and close the potential contours around a hot blob, producing such rotation [28]. Thus, not every blob contributes the same instantaneous radial flux; a statistical decomposition is required. 0.8 1.0 1.2        
+
+> R/R0
+> 0.6
+> 0.4
+> 0.2
+> 0.0 0.2 0.4 0.6
+> Z/R0
+> t= 3.421ms
+> nv rE[10 22
+> m2s]
+> (a)
+> 0.8 1.0 1.2
+> R/R0
+> 0.6
+> 0.4
+> 0.2
+> 0.0 0.2 0.4 0.6
+> t= 3.421ms
+> n/n
+> (b)
+> 6
+> 4
+> 2
+> 02462.5
+> 0.0 2.5
+> Voids  Contiguous fluctuations  Blobs
+
+Figure 8: Low-field-side snapshot of (a) the radial E ×B particle flux nv rE and (b) the normalized density fluctuation ˜ n/σ n in the high-nsep case. The black dashed and dotted curves denote the primary and secondary separatrices, respectively. To obtain an additive decomposition, we categorize the instantaneous radial E × B flux according to the normalized density fluctuation ˜ n/σ n. Specifically, we define three transport channels using indicator functions: Γvoid = nv rE I˜n/σ n<−2.5 t,φ , (4) Γconti = nv rE I−2.5≤˜n/σ n≤2.5 t,φ , (5) Γblob = nv rE I˜n/σ n>2.5 t,φ . (6) Here, I is the indicator function. Each contribution includes both the event probability and 11 0.98 1.00 1.02 1.04     
+
+> pol
+> 40
+> 20
+> 020 40 60 80
+> nv rExB  [10 19 m 2s 1]
+> voids conti blobs sum (a) low-nsep 0.98 1.00 1.02 1.04
+> pol
+> 40
+> 20
+> 020 40 60 80
+> nv rExB  [10 19 m 2s 1]
+> voids conti blobs sum (b) high-nsep
+
+Figure 9: Radial E × B particle flux decomposed according to Equations (4)–(6) into void, background, and blob contributions, together with their sum, for (a) the low-nsep and (b) the high-nsep case. its signed instantaneous flux, and the three components satisfy Γ sum = Γ void + Γ conti + Γ blob .Figure 9 shows the resulting components for 0 .975 ≤ ρpol ≤ 1.045. In the low-nsep case, non-intermittent fluctuations (blue markers) carry nearly all the flux. The flux peaks near the separatrix and decreases rapidly, reaching a minimum by ρpol = 1 .005, consistent with the experimental measurements in the EDA regime [27]. The far-SOL rise of continuous-fluctuation-driven flux (blue markers) coincides with the emergence of the secondary separatrix at ρpol =1.026, which has been observed in both low- and high-nsep cases. In the high-nsep case, the total flux rises and remains elevated across the SOL because the blob contribution becomes strongly positive. For ρpol > 1.01, blobs carry approximately 50% of the net E × B particle flux, while the continuous component remains comparable in magnitude and radial shape to that in the low-nsep state. This blob-driven transport contrasts sharply with that in the low-nsep case. We emphasize that the approximately 50% contribution refers to the fraction of the radial flux carried by events satisfying the ˜ n/σ n > 2.5 criterion; it does not represent the fraction of particles contained within blobs. Its physical significance is that rare intermittent events make an order-unity contribution to the mean SOL transport, as demonstrated below. We focus on the high-nsep 
+
+case and examine the transport statistics in the far-SOL region 1 .03 ≤ ρpol ≤ 1.05, where blob-mediated transport is dominant. Frequent, low-amplitude density fluctuations produce large positive flux contributions for 0 < ˜n/σ n < 1 and negative contributions for −1 < ˜n/σ n < 0. These opposing contributions largely cancel, leaving a much smaller net flux from the range 
+
+|˜n/σ n| < 1. To quantify the transport associated with fluctuations of different amplitudes, we introduce the absolute intermittency variable 
+
+sn = |˜n/σ n| . (7) Figure 10 compares the probability distribution of sn with the corresponding flux-weighted distributions. The solid curve represents the probability density function of sn, such that its integral over a given interval gives the probability of observing fluctuations within that amplitude range. The dashed curve shows the distribution weighted by the signed radial particle flux 
+
+nv rE (negative values for inward flux), and therefore describes how fluctuations of different amplitudes contribute to particle transport. Similarly, the dotted and dash–dotted curves show the distributions weighted by the electron and ion radial heat fluxes, pevrE and pivrE , respectively. No significant void population is present in this SOL region. The condition sn > 2.5 is therefore effectively equivalent to the blob criterion ˜ n/σ n > 2.5. Events satisfying this criterion account 12 for only 1 .8% of all samples, as obtained by integrating the solid curve over sn ∈ [2 .5, +∞]. In contrast, the corresponding area under the particle-flux spectrum shows that these events carry 56% of the net radial particle flux. The numerical values are summarized in Table 1. The same blobs also make substantial contributions to radial heat transport, carrying 40% of the electron heat flux and 47% of the ion heat flux. Their fractional contributions to heat transport are somewhat smaller than their contribution to particle transport. This difference is also observed for ELM filaments in experiments [58, 59, 60], consistent with the stronger parallel energy losses along open field lines toward the divertor targets in the far SOL. If a less restrictive intermittency threshold of sn > 1.5 is adopted, the selected events account for 11% of all samples but carry 91% of the net particle flux, 65% of the electron heat flux, and 74% of the ion heat flux. These results demonstrate that particle and heat transport in the high-nsep SOL are both strongly dominated by the low-probability, large-amplitude tail of the fluctuation distribution. 0 1 2 3 4 5 6 7
+
+sn    
+
+> 0.0 0.2 0.4 0.6 0.8
+> Probability Density Function
+> pdf (sn)
+> pdf (sn|nv rE)
+> pdf (sn|pevrE)
+> pdf (sn|pivrE)
+
+Figure 10: Intermittency probability and transport spectra in the high-nsep case, evaluated over the low-field-side SOL region 1 .03 ≤ ρpol ≤ 1.05. The solid curve shows the probability density with respect to sn = |˜n/σ n|. The dashed, dotted, and dash–dotted curves show the corresponding flux-weighted distributions by the radial particle flux nv rE , electron heat flux pevrE ,and ion heat flux pivrE , respectively. All the probability density distributions are normalized, so that their integrals are unity. Quantity sn > 2.5 sn > 1.5Event probability 1.8% 11% Contribution to nv rE 56% 91% Contribution to pevrE 40% 65% Contribution to pivrE 47% 74% Table 1: Event probabilities obtained using the intermittency thresholds sn > 2.5 and sn > 1.5, together with the corresponding fractions of the net radial particle flux nv rE , electron heat flux pevrE , and ion heat flux pivrE . The values are obtained by integrating the corresponding distributions in Figure 10 beyond each threshold. 
+
+# 6 Mechanism of QCM-driven blob launching 
+
+Tokamak SOL blobs generally emerge through the nonlinear evolution of edge turbulence, but the detailed formation mechanism depends on the confinement regime. Blob generation is commonly associated with interchange dynamics and sheared E × B flows [28, 30]. As shown above, both 13 0.96 0.97 0.98 0.99 1.00 1.01 1.02 1.03 1.04 0.0 0.5 1.0 1.5 2.0                 
+
+> (n) [10 19 /m 3]
+> (a)
+> high-nsep
+> low-nsep
+> 0.96 0.97 0.98 0.99 1.00 1.01 1.02 1.03 1.04 6
+> 4
+> 2
+> 024
+> 1(n)
+> (b)
+> 0.96 0.97 0.98 0.99 1.00 1.01 1.02 1.03 1.04
+> pol
+> 30
+> 20
+> 10
+> 010
+> Er [kV/m]
+> (c)
+
+Figure 11: Outboard-midplane profiles of (a) the density-fluctuation standard deviation σn, (b) the density-fluctuation skewness γ1(n), and (c) the radial electric field Er. The vertical lines bound the region between the extrema of the Er shear. cases contain a KBM-driven QCM, whereas only the high-nsep case contains the RXM and launches blobs. This comparison motivates an examination of the two candidate ingredients in the launching process: E × B flow shear and interchange-like dynamics. 
+
+6.1 Role of E × B shear 
+
+Figure 11 shows the outboard-midplane profiles of the density-fluctuation standard deviation and skewness, together with the radial electric field, on the same ρpol coordinate. In both cases, the strong QCM fluctuations near the separatrix, quantified by σn, are consistently encompassed by a pronounced Er shear layer. This region is indicated by the shaded area, which is slightly wider in the low-nsep case. The large positive skewness in the SOL of the high-nsep case is consistent with the blobs identified in Figure 7, whereas the skewness remains close to zero in the SOL of the low-nsep case. Within the shaded region, the QCM skewness changes from negative to positive in both cases. A radial skewness reversal develops within both QCM envelopes, but only the high-nsep case has clear blobs outside the QCM range. The E ×B shear alone cannot explain the blob generation from the QCM in the SOL. In fact, the low-nsep case exhibits an even stronger Er shear at the outer edge of the QCM fluctuation region, while no blobs are detected in the SOL. The QCM and the Er profile coevolve and regulate one another through the radial force-balance relation Er = ( ∂rpi)/(en ) + uφBθ − uθBφ.The intrinsic flow and magnetic nonlinearity associated with the QCM can modify the poloidal flow uθ, while QCM-driven transport can reshape the ion pressure gradient ∂rpi. In turn, the 
+
+Er shear layer limits the radial extent of the QCM. The QCM and the Er shear layer should therefore be viewed as a coupled dynamical state, rather than treating the QCM as a mode evolving on a fixed Er background. The role of the Er shear is primarily to regulate the radial location and width of the QCM. In the saturated phase, the QCM remains confined within the 
+
+Er well. The strongest E × B shear is located outside the region of intense QCM fluctuations and therefore cannot cut off QCM fragments or account for the continuous ejection of blobs. The E × B shear can advect existing blobs poloidally away from the QCM as shown in Ref.[36]. However, it cannot explain how the blobs are generated from the QCM in the first place. 14 1.230 1.235 1.240 1.245 1.250            
+
+> R/R0
+> 0.125
+> 0.120
+> 0.115
+> 0.110
+> 0.105
+> 0.100
+> 0.095
+> Z/R0
+> 3414.2 s
+> =40V
+> =20V
+> = 0V
+> = 20V
+> 1.5
+> 1.0
+> 0.5
+> 0.0 0.5 1.0 1.5
+> n [10  19 /m 3](a) low-nsep 1.230 1.235 1.240 1.245 1.250
+> R/R0
+> 0.125
+> 0.120
+> 0.115
+> 0.110
+> 0.105
+> 0.100
+> 0.095
+> Z/R0
+> 3414.2 s
+> =40V
+> =20V
+> = 0V
+> = 20V
+> 1.5
+> 1.0
+> 0.5
+> 0.0 0.5 1.0 1.5
+> n [10 19 /m 3](b) high-nsep
+
+Figure 12: Density fluctuations ˜ n (color) and electrostatic-potential contours ˜ϕ in (a) the low-
+
+nsep case, where no blob is launched, and (b) the high-nsep case during the birth of a blob. Dashed, dash–dotted, and solid contours denote ˜ϕ < 0, ˜ϕ = 0, and ˜ϕ > 0, respectively; the contour spacing is 20 V. 
+
+6.2 Interchange conversion 
+
+Our simulations instead indicate that interchange-like dynamics play a crucial role in blob forma-tion. This is evident in the two-dimensional correlation between ˜ n and ˜ϕ during a blob-launching event, as shown in Figure 12b. The main body of the positive ˜ n fluctuation associated with the QCM lies beneath the negative ˜ϕ contours (dashed lines), consistent with the anti-phase correlation in Figure 5d. At the outermost radial layer of the QCM, ˜ϕ develops a butterfly-shaped pattern, indicating a sudden change in phase correlation and E × B advection along the open, outward-directed ˜ϕ = 0 contour (dash–dotted line). This structure suggests a transition from kinetic-shear-Alfv´ en-like oscillations to interchange-like dynamics. This local interchange structure facilitates the radial detachment of filaments from the QCM and their subsequent propagation into the SOL. In contrast, the low-nsep case in Figure 12a shows that most positive ˜n fluctuations remain confined within the ˜ϕ ≤ 0 region. The absence of an interchange-like potential structure suggests that the fluctuating E × B drift primarily rotates the QCM packet along closed ˜ϕ contours without expelling fragments from the QCM region. The Fourier spectra of the phase shift in Figure 13 show how the conversion develops. Because a unique binormal wavenumber is unavailable on open field lines, the horizontal axis is the poloidal mode number m. At ρpol = 1 .004, both cases retain the QCM peak near m = 50 and αϕ,n = π. Only the high-nsep case contains an additional low-m RXM component. Its cross-phase changes from approximately −π/ 4 inside the separatrix to + π/ 4 in the SOL. With increasing radius, the high-nsep QCM cross-phase changes continuously from π at ρpol = 1 .004 to approximately π/ 2 at ρpol = 1 .008. By ρpol = 1 .012, the QCM peak has faded into a spectrum centered near αϕ,n = π/ 4. The electron- and ion-temperature cross-phases evolve similarly, so the blobs contain in-phase positive n, Te, and Ti perturbations, consistent with experimental blob measurements [61, 62]. In the low-nsep case, which lacks the RXM, the cross-phase changes abruptly from π to approximately zero and does not form a robust π/ 2 band at the QCM scale. The comparison supports a mechanism in which KBM–RXM coupling drives an interchange-like phase conversion that launches blobs. 15 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.004    
+
+> 10 5
+> 10 4
+> 10 3
+
+(a) 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.004     
+
+> 10 5
+> 10 4
+> 10 3
+
+(b) 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.008    
+
+> 10 5
+> 10 4
+> 10 3
+
+(c) 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.008     
+
+> 10 5
+> 10 4
+> 10 3
+
+(d) 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.012    
+
+> 10 5
+> 10 4
+> 10 3
+
+(e) low-nsep 0 50 100 150 200 250 300 
+
+m
+
+/2 
+
+0/2  
+
+> , n
+> pol
+
+= 1.012     
+
+> 10 5
+> 10 4
+> 10 3
+
+(f) high-nsep 
+
+Figure 13: Evolution of the phase shift αϕ,n with increasing ρpol in the SOL. The right column illustrates the high-nsep case, which includes a subdominant resistive mode. The left column provides a comparison with the low-nsep case, where this mode is absent. 16 6.3 Dynamical transition and parameter dependence 
+
+The above interpretation is further supported by the dynamical transition observed in the high-
+
+nsep simulation. Figure 14(a) shows the time evolution of the density fluctuations at the outboard midplane. On the same time axis, Figure 14(b) shows the Fourier spectrum at the flux surface 
+
+ρpol = 0 .999. The QCM emerges around t = 1 .5 ms in the vicinity of the separatrix, while blobs in the SOL first appear at approximately t = 3 ms. These two events mark two important transitions during the simulation. During the interval [1 .5, 2.5] ms, the QCM does not produce blobs. As shown in Figure 14(b), the KBM is present at kyρs = 0 .2 together with higher harmonics, whereas the RXM is absent. This stage is consistent with the low-nsep case. In the later stage, after t = 2 .5 ms, the RXM emerges at low ky and begins to interact with the KBM spectrum. The KBM becomes more broadband around kyρs = 0 .2, while its higher harmonics disappear. Blobs are detected subsequently, as shown in Figure 14(a). To facilitate the interpretation, Figure 14(c) shows three key dimensionless parameters rele-vant to the microinstabilities. The MHD ballooning parameter, normalized to the ideal balloon-ing threshold, αm/α c, provides a measure of the proximity to the KBM threshold. Here, αc is constant and equal to 2 .7 for this equilibrium. The electron collisionality at the outboard mid-plane, ν∗ 
+
+> e, omp
+
+(evaluating Eq. 2 with nsep and Te, sep ), is relevant to the destabilization of resistive ballooning modes and collisional drift waves. We note that the turbulence control parameter αt
+
+[63] is proportional to ν∗ 
+
+> e, omp
+
+in this simulation, as the magnetic equilibrium is fixed. The near-X-point collisionality, ν∗
+
+> e, X
+
+, is evaluated at the orthogonal projection of the X-point onto the flux surface ρpol = 0 .999 and serves as a local control parameter for the RXM. (Quantities evaluated at the exact X-point are less representative because the vanishing poloidal magnetic field leads to a formally divergent parallel connection length and hence a decoupling from the upstream plasma.) Figure 14(d) shows the E × B shear rate, γE , at two radial locations: ρpol = 0 .999, corresponding approximately to the center of the QCM, and ρpol = 1 .008 at the outermost layer of the QCM. During the simulation, the magnetic shear and plasma shaping remain fixed by the equilibrium, while those dimensionless parameters and the E × B shear rates evolve as the plasma profiles change. The emergence of the RXM and the subsequent appearance of blobs coincide with an increase in ν∗ 
+
+> e, X
+
+to approximately 25 ∼ 30 around t = 2 .5 ms. (We note that the increase in ν∗
+
+> e, X
+
+is associated with the ramp-up of the global ionization rate, which more than doubles from 
+
+Siz = 5 .6 · 10 22 /s at t = 1 .5 ms to Siz = 1 .3 · 10 23 /s after t = 3 ms.) By contrast, the evolution of the upstream collisionality, ν∗
+
+> e, omp
+
+, cannot explain the transition to the blob-launching stage. (Consistently, the low-nsep case has ν∗ 
+
+> e, X
+
+= 10, which remains below the corresponding value in the high-nsep case.) Moreover, a high γE in the SOL is not required for blob generation; it actually decreases with the onset of blobs. This supports our interpretation that blob launching results from interchange-like dynamics promoted by the RXM, rather than from E × B shear cutting fragments off the QCM. The main drive for the KBM, characterized by αm, approaches the ideal ballooning threshold 
+
+αm/α c ∼ 1 as early as t = 0 .5 ms, well before the QCM is observed at t = 1 .5 ms. However, during the interval [0 .5, 1.5] ms, the strong E × B shear at ρpol = 0 .999 suppresses the growth of QCM. The onset of the QCM at t = 1 .5 ms coincides with a significant reduction of the shear rate to approximately γE = 0 at ρpol = 0 .999. This result emphasizes the role of nonlinear physics and turbulence self-organization in the formation of the QCM, as discussed in Ref.[36]. The upstream electron collisionality, ν∗
+
+> e, omp
+
+, shows no corresponding increase at the QCM onset. This observation provides further evidence against interpreting the QCM as a collisionality-destabilized mode and is instead consistent with its identification as a KBM. 17 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 0.98 1.00 1.02 1.04 1.06 
+
+> pol
+
+(n/n)2
+
+(a)        
+
+> 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 0.0 0.1 0.2 0.3 0.4 0.5
+> ky s0
+
+| (ky)| [a. u. ] 
+
+(b)        
+
+> 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 0246
+> Dimensionless parameters
+
+(c) 
+
+> m
+
+/ c *
+
+> e, omp
+
+/5 *
+
+> e, X
+
+/5        
+
+> 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+
+t [ms] 
+
+> 2
+> 024
+> E[MHz]
+
+(d)  
+
+> pol
+
+= 0.999  
+
+> pol
+
+= 1.008 
+
+0.00 0.02 0.04 0.06 0.08 0.10 
+
+10 2
+
+10 1Figure 14: Time evolution of the high-nsep case: (a) relative outboard-midplane density-fluctuation amplitude versus radius; (b) Fourier amplitude of ˜ϕ at ρpol = 0 .999; (c) dimensionless parameters measuring the MHD ballooning drive αm/α c and electron collisionality at the OMP, 
+
+ν∗
+
+> e, omp
+
+, and near the X-point, ν∗ 
+
+> e, X
+
+(Both collisionality curves are divided by 5 for display.); and (d) outboard-midplane E × B shear rate at ρpol = 0 .999 (QCM center) and ρpol = 1 .008 (blob-launching surface). 18 7 Conclusions 
+
+We have investigated the physical origin of the quasicoherent mode (QCM) in quasicontinu-ous exhaust (QCE) ELM-free H-mode tokamak plasmas, as well as the mechanism by which QCM perturbations develop into SOL blobs. Global, nonlinear, full-f , two-fluid electromag-netic simulations were compared for two edge states with different separatrix densities in the same magnetic geometry. The states were obtained using different treatments of neutral gas boundary conditions. They constitute a comparison between two self-consistent edge conditions rather than a scan in nsep alone. In both states, the QCM drives a radial oscillation of the pedestal foot across the separatrix, a behavior distinct from conventional L-mode and inter-ELM H-mode turbulence. Its field align-ment, twisting parity, electromagnetic character, characteristic scale kyρs ≈ 0.2, ion-diamagnetic propagation, plasma-frame frequency, and potential–density cross-phase near π identify a kinetic ballooning mode as the main drive. The stronger coherence and higher harmonics in the low-nsep 
+
+case resemble the experimental characteristics of the EDA regime in ASDEX Upgrade, while the high-nsep case has more broadband QCM and was previously validated against the QCE experiment [36]. The presence of a KBM-driven QCM is not, however, sufficient to launch blobs. Although the fluctuation skewness changes from negative to positive across the QCM envelope in both cases, the SOL blobs appear only in the high-nsep state. These blobs originate from positive-density perturbations that detach from the outer edge of the QCM near ρpol ≈ 1.01 and subsequently propagate into the SOL. For ρpol > 1.01, those blob events with an occurrence probability below 2% account for approximately half of the net radial E × B particle and heat fluxes and therefore make an order-unity contribution to the mean SOL transport. The E × B shear regulates the radial position and width of the QCM and advects existing blobs poloidally, but it does not explain their formation. Instead, blob ejection is accompanied by a change in the potential– density cross-phase from the KBM-like value near π toward the interchange value near π/ 2. This conversion is associated with an additional resistive X-point mode (RXM), which originates from the X-point and appears at lower wavenumbers ky than the QCM. The dynamical transition of the high-nsep case provides further support for those inter-pretations. The QCM emerges after the MHD ballooning parameter αm approaches the ideal ballooning threshold αc and E × B shear weakens. The RXM and blobs appear only after the near-X-point collisionality rises. Neither of the corresponding transitions is associated with a rising upstream collisionality. Taken together, these results suggest that the QCE regime should be understood not as the manifestation of a single instability of QCM, but as a coupled edge state. The KBM-driven QCM provides continuous pedestal regulation, while the RXM enables an interchange-like con-version that opens a pathway from coherent edge fluctuations to intermittent SOL exhaust. This separation of roles implies that predictive access to reactor-relevant QCE operation requires ac-counting not only for the dominant edge instability, but also for its spatially structured coupling to X-point physics. 
+
+# Conflict of Interest 
+
+The authors have no conflicts to disclose. 
+
+# Acknowledgements 
+
+This work received funding from the German Federal Ministry of Research, Technology and Space (BMFTR) within the funding program Fusion 2040 (Reference No. 13F1046). This work was carried out within the framework of the EUROfusion Consortium, funded by the 19 0 2 
+
+> 32
+
+2
+
+> y
+
+0
+
+> 2
+> 32
+
+2       
+
+> pol
+> OMP X-point IMP top OMP
+> dpol /d y= 6.05
+
+Figure 15: Variation of the conventional poloidal angle θpol as a function of the symmetry coordinate θy at the flux surface ρpol = 0 .999. Key poloidal locations are marked: outboard midplane (OMP), X-point, inboard midplane (IMP), and top of the tokamak. European Union via the Euratom Research and Training Programme (Grant Agreement No. 101052200—EUROfusion). The views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Commission. Neither the European Union nor the European Commission can be held responsible for them. The simulations were performed on the national supercomputer HPE Apollo Hawk at the High Performance Computing Center Stuttgart (HLRS) under Grant No. GRILLIX/44281. 
+
+# Appendix 
+
+Figure 15 shows the mapping relationship between the symmetry coordinate θy and the conven-tional poloidal angle θpol at the flux surface ρpol = 0 .999. 
+
+# References 
+
+[1] Eleonora Viezzer, ME Austin, M Bernert, KH Burrell, Pilar Cano-Megias, X Chen, Diego Jos´ e Cruz-Zabala, S Coda, M Faitsch, O F´ evrier, et al. Prospects of core–edge integrated no-elm and small-elm scenarios for future fusion devices. Nuclear Materials and Energy , 34:101308, 2023. [2] A. Loarte and et al. Elm energy and particle losses and their extrapolation to iter. Plasma Physics and Controlled Fusion , 45(9):1549, 2003. [3] Thomas Eich, B Sieglin, AJ Thornton, M Faitsch, A Kirk, A Herrmann, W Suttrop, et al. Elm divertor peak energy fluence scaling to iter with data from jet, mast and asdex upgrade. 
+
+Nuclear Materials and Energy , 12:84–90, 2017. [4] T. Eich and et al. Scaling of the tokamak near the scrape-off layer H-mode power width and implications for ITER. Nuclear Fusion , 53(9):093031, 2013. [5] Alberto Loarte, Bruce Lipschultz, AS Kukushkin, GF Matthews, PC Stangeby, Nobuyuki Asakura, GF Counsell, Gianfranco Federici, Arne Kallenbach, K Krieger, et al. Power and particle control. Nuclear Fusion , 47(6):S203, 2007. 20 [6] A. E. Hubbard and et al. Characterization of the Enhanced D-alpha H-mode in Alcator C-Mod. Physics of Plasmas , 8(5):2033–2042, 2001. [7] L Gil, C Silva, T Happel, G Birkenmeier, G. D. Conway, L Guimarais, A Kallenbach, T P¨ utterich, J Santos, P. A. Schneider, et al. Stationary ELM-free H-mode in ASDEX Upgrade. Nuclear Fusion , 60(5):054003, 2020. [8] L Gil, T P¨ utterich, C Silva, D Hachmeister, G. D. Conway, P David, M Faitsch, R Fischer, T Happel, A Kallenbach, et al. EDA H-mode in ASDEX Upgrade: scans of heating power, fueling, and plasma current. Nuclear Fusion , 65(4):046002, 2025. [9] J Stober, C Fuchs, O Gruber, M Kaufmann, B Kurzan, F Meo, HW M¨ uller, F Ryter, ASDEX Upgrade Team, et al. Dependence of the density shape on the heat flux profile in asdex upgrade high density h modes. Nuclear Fusion , 41(11):1535–1538, 2001. [10] Michael Faitsch, T Eich, GF Harrer, Elisabeth Wolfrum, D Brida, P David, M Griener, U Stroth, ASDEX Upgrade Team, EUROfusion MST1 Team, et al. Broadening of the power fall-off length in a high density, high confinement H-mode regime in ASDEX Upgrade. 
+
+Nuclear Materials and Energy , 26:100890, 2021. [11] Benoˆ ıt Labit, T Eich, Georg Friedrich Harrer, Elisabeth Wolfrum, M Bernert, MG Dunne, L Frassinetti, Pascale Hennequin, R Maurizio, A Merle, et al. Dependence on plasma shape and plasma fueling for small edge-localized mode regimes in tcv and asdex upgrade. Nuclear fusion , 59(8):086020, 2019. [12] M Faitsch, M Dunne, E Lerche, P Lomas, I Balboa, P Bilkova, P Bohm, A Kappatou, D Kos, B Labit, et al. The quasi-continuous exhaust regime in jet. Nuclear Fusion , 65(2):024003, 2025. [13] GF Harrer, Elisabeth Wolfrum, MG Dunne, P Manz, M Cavedon, PT Lang, B Kurzan, T Eich, B Labit, J Stober, et al. Parameter dependences of small edge localized modes (elms). Nuclear Fusion , 58(11):112001, 2018. [14] Michael Faitsch, T Eich, GF Harrer, Elisabeth Wolfrum, Dominik Brida, Pierre David, Mike Dunne, Lu´ ıs Gil, Benoit Labit, Ulrich Stroth, et al. Analysis and expansion of the quasi-continuous exhaust (qce) regime in asdex upgrade. Nuclear Fusion , 63(7):076013, 2023. [15] L Radovanovic, M Dunne, E Wolfrum, G Harrer, M Faitsch, R Fischer, and F Aumayr. Developing a physics understanding of the quasi-continuous exhaust regime: Pedestal profile and ballooning stability analysis. Nuclear Fusion , 2022. [16] G. F. Harrer, M. Faitsch, L. Radovanovic, E. Wolfrum, C. Albert, A. Cathey, M. Cavedon, M. Dunne, T. Eich, R. Fischer, M. Griener, M. Hoelzl, B. Labit, H. Meyer, F. Aumayr, The Asdex Upgrade Team, and The EUROfusion MST1 Team. Quasicontinuous Exhaust Scenario for a Fusion Reactor: The Renaissance of Small Edge Localized Modes. Physical Review Letters , 129(16):165001, 2022. [17] J Kalis, G Birkenmeier, P Manz, T Eich, M Griener, R Goti, M Cavedon, L Gil, M Faitsch, L Radovanovic, et al. Experimental characterization of the quasi-coherent mode in EDA H-mode and QCE scenarios at ASDEX Upgrade. Nuclear Fusion , 64(1):016038, 2023. [18] H. Zohm and et al. Common physics of qce and eda regimes in aug and jet. Nuclear Fusion ,64(11):112001, 2024. 21 [19] J Schellpfeffer, B Vanovac, M Faitsch, L Gil, Lidija Radovanovic, N Bonanomi, R Bielajew, W Burke, GD Conway, Y Li, et al. Edge fluctuation measurements in eda h-mode and qce plasmas in asdex upgrade using the correlation electron cyclotron emission diagnostic. 
+
+Plasma Physics and Controlled Fusion , 68(1):015004, 2026. [20] A Stagni, N Vianello, CK Tsui, C Colandrea, S Gorno, M Bernert, JA Boedo, D Brida, G Falchetto, A Hakola, et al. Dependence of scrape-off layer profiles and turbulence on gas fuelling in high density H-mode regimes in TCV. Nuclear Fusion , 62(9):096031, 2022. [21] M. Griener, E. Wolfrum, G. Birkenmeier, M. Faitsch, R. Fischer, G. Fuchert, L. Gil, G.F. Harrer, P. Manz, D. Wendler, and U. Stroth. Continuous observation of filaments from the confined region to the far scrape-off layer. Nuclear Materials and Energy , 25:100854, 2020. [22] C Theiler, JL Terry, E Edlund, I Cziegler, RM Churchill, JW Hughes, B LaBombard, T Golfinopoulos, Alcator C-Mod Team, et al. Radial localization of edge modes in al-cator c-mod pedestals using optical diagnostics. Plasma Physics and Controlled Fusion ,59(2):025016, 2017. [23] JR Myra and DA D’Ippolito. Edge instability regimes with applications to blob transport and the quasicoherent mode. Physics of Plasmas , 12(9), 2005. [24] J. R. Myra, D. A. D’Ippolito, and X. Q. Xu. Drift wave instability near a magnetic separatrix. Physics of Plasmas , 9(5):1637–1645, 2002. [25] JA Snipes, B LaBombard, M Greenwald, IH Hutchinson, J Irby, Y Lin, A Mazurenko, and M Porkolab. The quasi-coherent signature of enhanced D α H-mode in Alcator C-Mod. 
+
+Plasma physics and controlled fusion , 43(4):L23, 2001. [26] Brian LaBombard, T Golfinopoulos, JL Terry, D Brunner, E Davis, M Greenwald, JW Hughes, Alcator C-Mod Team, et al. New insights on boundary plasma turbulence and the quasi-coherent mode in alcator c-mod using a mirror langmuir probe. Physics of Plasmas , 21(5), 2014. [27] G Grenfell, L Gil, P Manz, C Silva, J Adamek, D Brida, GD Conway, T Eich, M Faitsch, T Happel, et al. The multi-faced nature of the quasicoherent mode in EDA H-mode. Nuclear Fusion , 64(10):104002, 2024. [28] DA D’Ippolito, JR Myra, and SJ Zweben. Convective transport by intermittent blob-filaments: Comparison of theory and experiment. Physics of Plasmas , 18(6), 2011. [29] P Manz, TT Ribeiro, BD Scott, G Birkenmeier, D Carralero, G Fuchert, SH M¨ uller, HW M¨ uller, U Stroth, and E Wolfrum. Origin and turbulence spreading of plasma blobs. 
+
+Physics of Plasmas , 22(2):022308, 2015. [30] I. Furno, B. Labit, M. Podest` a, A. Fasoli, S. H. M¨ uller, F. M. Poli, P. Ricci, C. Theiler, S. Brunner, A. Diallo, and J. Graves. Experimental observation of the blob-generation mechanism from interchange waves in a plasma. Physical Review Letters , 100(5):055004, 2008. [31] P W Gingell, S C Chapman, and R O Dendy. Plasma blob formation by ion kinetic kelvin–helmholtz and interchange instabilities. Plasma Physics and Controlled Fusion ,56(3):035012, 2014. [32] A. Stegmeir, A. Ross, T. Body, M. Francisquez, W. Zholobenko, D. Coster, O. Maj, P. Manz, F. Jenko, B. N. Rogers, and K. S. Kang. Global turbulence simulations of the tokamak edge region with GRILLIX. Physics of Plasmas , 26(5):052517, may 2019. 22 [33] Andreas Stegmeir, David Coster, Omar Maj, Klaus Hallatschek, and Karl Lackner. The field line map approach for simulations of magnetically confined plasmas. Computer Physics Communications , 198:139–153, 2016. [34] Andreas Stegmeir, Omar Maj, David Coster, Karl Lackner, Markus Held, and Matthias Wiesenberger. Advances in the flux-coordinate independent approach. Computer Physics Communications , 213:111–121, 2017. [35] A. Stegmeir, T. Body, and W. Zholobenko. Analysis of locally-aligned and non-aligned discretisation schemes for reactor-scale tokamak edge turbulence simulations. Computer Physics Communications , 290:108801, 2023. [36] Kaiyu Zhang, Wladimir Zholobenko, Andreas Stegmeir, Michael Faitsch, Konrad Eder, Christoph Pitzal, Frank Jenko, and ASDEX Upgrade Team. Turbulent nature of the qua-sicontinuous exhaust regime for fusion plasmas. Physical Review Letters , 137(5):055102, 2026. [37] Kaiyu Zhang, Wladimir Zholobenko, Andreas Stegmeir, Konrad Eder, and Frank Jenko. A dynamical high-pass filter for magnetic fluctuations in full-f field-aligned turbulence codes. 
+
+Computer Physics Communications , page 109670, 2025. [38] Christoph Pitzal. Low-collisionality extension of fluid models for plasma edge simulations .PhD thesis, Technische Universit¨ at M¨ unchen, 2024. [39] Christoph Pitzal, Andreas Stegmeir, Wladimir Zholobenko, Kaiyu Zhang, and Frank Jenko. Landau-fluid simulations of edge-sol turbulence with grillix. Physics of Plasmas , 30(12), December 2023. [40] Wladimir Zholobenko, Kaiyu Zhang, Andreas Stegmeir, Jan Pfennig, Konrad Eder, Christoph Pitzal, Philipp Ulbl, Michael Griener, Lidija Radovanovic, Ulrike Plank, et al. Tokamak edge-sol turbulence in H-mode conditions simulated with a global, electromag-netic, transcollisional drift-fluid model. Nuclear Fusion , 64(10):106066, 2024. [41] Konrad Eder, Andreas Stegmeir, W. Zholobenko, Jan Pfennig, Dominik Brida, Gustavo Grenfell, Frank Jenko, and ASDEX Upgrade Team. Self-consistent plasma-neutrals fluid modeling of edge and scrape-off layer turbulence in diverted tokamaks. Plasma Physics and Controlled Fusion , 67(6):065034, 2025. [42] D.S. Oliveira, T. Body, D. Galassi, C. Theiler, E. Laribi, P. Tamain, A. Stegmeir, M. Gi-acomin, W. Zholobenko, P. Ricci, H. Bufferand, J.A. Boedo, G. Ciraolo, C. Colandrea, D. Coster, H. de Oliveira, G. Fourestey, S. Gorno, F. Imbeaux, F. Jenko, V. Naulin, N. Offeddu, H. Reimerdes, E. Serre, C.K. Tsui, N. Varini, N. Vianello, M. Wiesenberger, C. W¨ uthrich, and the TCV Team. Validation of edge turbulence codes against the TCV-X21 diverted L-mode reference case. Nuclear Fusion , 62(9):096001, jul 2022. [43] W. Zholobenko, A. Stegmeir, M. Griener, G.D. Conway, T. Body, D. Coster, and F. Jenko. The role of neutral gas in validated global edge turbulence simulations. Nuclear Fusion ,61(11):116015, 2021. [44] Kaiyu Zhang, Wladimir Zholobenko, Andreas Stegmeir, Konrad Eder, and Frank Jenko. Magnetic flutter effect on validated edge turbulence simulations. Nuclear Fusion ,64(3):036016, 2024. [45] K. Eder, W. Zholobenko, A. Stegmeir, M. Bernert, D. Coster, and F. Jenko. Simulating X-point radiator turbulence. Nuclear Fusion , 65(9):096029, August 2025. 23 [46] Konrad Eder, Wladimir Zholobenko, Andreas Stegmeir, Kaiyu Zhang, and Frank Jenko. The impact of plasma turbulence on atomic reaction rates in the detached ASDEX Upgrade divertor. Physics of Plasmas , 33(3), March 2026. [47] Wladimir Zholobenko, Frank Jenko, Kaiyu Zhang, Philipp Ulbl, Konrad Eder, Andreas Stegmeir, Clemente Angioni, and Peter Manz. Fast turbulence phase transition in a flux-driven global edge-sol simulation of a tokamak plasma. Physical Review Letters , 136(7), February 2026. [48] Thomas Eich, Peter Manz, ASDEX Upgrade Team, et al. The separatrix operational space of asdex upgrade due to interchange-drift-alfv´ en turbulence. Nuclear Fusion , 61(8):086017, 2021. [49] Akihiro Ishizawa, Yasuaki Kishimoto, and Yuji Nakamura. Multi-scale interactions be-tween turbulence and magnetic islands and parity mixture—a review. Plasma Physics and Controlled Fusion , 61(5):054006, 2019. [50] Tiago Tamissa Ribeiro and Bruce D Scott. Conformal tokamak geometry for turbulence computations. IEEE Transactions on plasma science , 38(9):2159–2168, 2010. [51] Bruce Scott. Turbulence and Instabilities in Magnetised Plasmas, Volume 1: Fluid drift turbulence . IOP Publishing, 2021. [52] H Doerk, C Challis, J Citrin, J Garcia, T G¨ orler, F Jenko, and JET Contributors. Gy-rokinetic study of turbulence suppression in a jet-ilw power scan. Plasma Physics and Controlled Fusion , 58(11):115005, 2016. [53] Ksenia Aleynikova and Alessandro Zocco. Quantitative study of kinetic ballooning mode theory in simple geometry. Physics of Plasmas , 24(9), 2017. [54] Kaiyu Zhang. Electromagnetic Boundary Turbulence in Magnetically Confined High-Performance Plasmas . PhD thesis, Technische Universit¨ at M¨ unchen, 2026. [55] JA Morales, Marina Becoulet, X Garbet, F Orain, Guilhem Dif-Pradalier, M Hoelzl, S Pamela, GTA Huijsmans, P Cahyna, Alexandre Fil, et al. Edge localized mode rota-tion and the nonlinear dynamics of filaments. Physics of Plasmas , 23(4), 2016. [56] Andreas Zeiler. Tokamak Edge Turbulence . Habilitation thesis, Universit¨ at Ulm, 1999. [57] Mingyun Cao and PH Diamond. Physics of edge-core coupling by inward turbulence prop-agation. Physical Review Letters , 134(23):235101, 2025. [58] JA Boedo, DL Rudakov, E Hollmann, DS Gray, KH Burrell, RA Moyer, George R McKee, R Fonck, PC Stangeby, TE Evans, et al. Edge-localized mode dynamics and transport in the scrape-off layer of the DIII-D tokamak. Physics of Plasmas , 12(7), 2005. [59] Qingquan Yang, Fangchuan Zhong, Guosheng Xu, Ning Yan, Liang Chen, Xiang Liu, Yong Liu, Liang Wang, Zhendong Yang, Yifeng Wang, et al. Combined Langmuir-magnetic probe measurements of type-I ELMy filaments in the EAST tokamak. Plasma Science and Technology , 20(6):065101, 2018. [60] Hans Werner M¨ uller, J Adamek, R Cavazzana, GD Conway, C Fuchs, JP Gunn, A Her-rmann, J Horaˇ cek, C Ionita, A Kallenbach, et al. Latest investigations on fluctuations, elm filaments and turbulent transport in the sol of asdex upgrade. Nuclear Fusion , 51(7):073023, 2011. 24 [61] Jose A Boedo, Dmitry L Rudakov, Rick A Moyer, George R McKee, Richard J Colchin, Mike J Schaffer, PG Stangeby, WP West, Steve L Allen, Todd E Evans, et al. Transport by intermittency in the boundary of the diii-d tokamak. Physics of Plasmas , 10(5):1670–1677, 2003. [62] M Endler, I Garc´ ıa-Cort´ es, C Hidalgo, GF Matthews, ASDEX Team, JET Team, et al. The fine structure of ELMs in the scrape-off layer. Plasma physics and controlled fusion ,47(2):219, 2005. [63] T Eich, P Manz, RJ Goldston, Pascale Hennequin, P David, M Faitsch, B Kurzan, B Sieglin, E Wolfrum, ASDEX Upgrade Team, et al. Turbulence driven widening of the near-SOL power width in ASDEX Upgrade H-Mode discharges. Nuclear Fusion , 60(5):056016, 2020. 
+
+# ASDEX Upgrade Collaboration Author List 
+
+T. P¨ utterich 1, F. Albrecht 1,7 , E. Alessi 12 , S. An 1, C. Angioni 1,F. Antlitz 1, N. Arden 1, V. Artigues 1, M. Astrain 1, M. Balden 1,A. Banon Navarro 1, A. Bergmann 1, M. Bergmann 1, M. Bernert 1, A. Biancalani 42 ,R. Bielajew 41 , M. Biasizzo 1, R. Bilato 1, G. Birkenmeier 1,7 , T. Blanken 5,V. Bobkov 1, A. Bock 1, T. Bolzonella 8, A. Bortolon 32 , B. B¨ oswirth 1,A. Bottino 1, H. van den Brand 5, M. Brenzke 10 , S. Brezinsek 10 , D. Brida 1,D. Brioschi 1, F. Brochard 11 , J. Buchanan 6, A. Buhler 1, A. Burckhart 1,Y. Camenen 51 , B. Cannas 38 , P. Cano Meg´ ıas 20 , J.A. Capitan Garcia 1, M. Carr 6,C. Castaldo 50 , A. Castillo Castillo 1, A. Cathey 1, M. Cavedon 44 , C. Cazzaniga 8,C. Challis 6, A. Chankin 1, A. Chomiczewska 16 , C. Cianfarani 50 , F. Clairet 9,S. Coda 13 , J.W. Coenen 10 , G. Conway 1, S. Costea 14 , D. Coster 1,T. Cote 46 , D. Cretu 1, G. Croci 12 , D.J. Cruz Zabala 20 , G. Cseh 15 ,I. Cziegler 30 , O. D’Arcangelo 34 , A. Dal Molin 44 , P. David 1, C. Drobny 1,M. de Baar 5, P. de Marn´ e1, R. Delogu 8, P. Denner 10 , A. Di Siena 1,J.J. Dominguez Palacios Dur´ an 20 , D. Dunai 15 , M. Dreval 52 , M. Dunne 1, B.P. Duval 13 ,R. Dux 1, T. Eich 55 , S. Elgeti 1, A. Encheva 43 , B. Esposito 50 ,E. Fable 1, M. Faitsch 1, D. Fajardo Jimenez 1, U. Fantz 1, M. Farnik 45 ,H. Faugel 1, F. Felici 13 , O. Ficker 45 , R. Fischer 1, O. Ford 2,L. Frassinetti 18 , M. Fr¨ oschle 1, G. Fuchert 2, J.C. Fuchs 1, M. Fulici 1,H. F¨ unfgelder 1, S. Futatani 33 , K. Galazka 16 , J. Galdon-Quiroga 20 , D. Gallart Escol´ a33 ,Y. Gao 10 , S. Garavaglia 12 , J. Garcia-Dominguez 20 , M. Garcia Mu˜ noz 20 , M. Gehring 1,B. Geiger 46 , L. Giannone 1, S. Gibson 49 , L. Gil 3, E. Giovannozzi 50 ,O. Girka 1, T. Gleiter 1, M. Gobbin 8, I. Gomez Ortiz 1, J.C. Gonzalez 1,J. Gonzalez Martin 20 , T. Goodman 13 , G. Gorini 44 , T. G¨ orler 1, D. Gradic 2,G. Granucci 12 , A. Gr¨ ater 1, G. Grenfell 1, H. Greuner 1, M. Griener 1,M. Groth 4, O. Grover 1, A. Gude 1, S. G¨ unter 1, D. Hachmeister 3,A.H. Hakola 21 , C. Ham 6, T. Happel 1, N. den Harder 1, G. Harrer 29 ,J. Harrison 6, V. Hartmann 1, T. Hayward-Schneider 1, B. Heinemann 1, P. Heinrich 1,T. Hellsten 19 , S. Henderson 6, P. Hennequin 23 , C. Herkommer 1, A. Herrmann 1,M. Herschel 1,7 , S. Heuraux 11 , E. Heyn 53 , J. Hidalgo-Salaverri 20 , F. Hindenlang 1,J. Hobirk 1, I. Hofer-Maksymiw 1, K. H¨ ofler 1, L. Hollendonner 1, J.H. Holm 25 ,M. H¨ olzl 1, C. Hopf 1, S. H¨ ormann 1,7 , L. Horvath 30 , T. H¨ oschen 1,A. Houben 10 , A. Hubbard 41 , A. Huber 10 , K. Hunger 1, V. Igochine 1,M. Iliasova 40 , J. Illerhaus 1, K. Insulander Bj¨ ork 47 , C. Ionita-Schrittwieser 14 , S. Irmer 1,I. Ivanova-Stanik 16 , S. Jachmich 43 , W. Jacob 1, A. Jansen van Vuuren 20 , F. Jaulmes 45 ,F. Jenko 1, T. Jensen 25 , M. Jimenez-Comez 20 , A. Kallenbach 1, J. Kalis 1,M. Kantor 5, A. Kappatou 1, J. Karhunen 4, C.-P. K¨ asemann 1, S. Kasilov 53,54 ,Y. Kazakov 28 , A. Kendl 14 , R. Kermenov 1, W. Kernbichler 29 , E. Khilkevitch 40 ,M. Kircher 1, A. Kirk 6, S. Kjer Hansen 1, F. Klossek 1, G. Kocsis 15 ,M. Komm 45 , M. Kong 13 , A. Kr¨ amer-Flecken 10 , M. Krause 1, A. Kreuzeder 1,K. Krieger 1, O. Kudlacek 1, D. Kulla 2, B. Kurzan 1, B. Labit 13 ,F. Laggner 32 , A. Lahtinen 4, P. Lainer 29 , P.T. Lang 1, P. Lauber 1,
+
+25 M. Lehnen 43 , E. Lerche 28 , N. Leuthold 54 , L. Li 10 , Y.-C. Liang 1,7 ,J. Likonen 21 , H. Lindl 1, B. Lipschultz 30 , Y. Liu 19 , G. Lo-Cascio 1,Z. Lu 1, T. Luda di Cortemiglia 1, N.C. Luhmann 31 , T. Lunt 1, A. Lyssoivan 28 ,J. Madsen 25 , H. Maier 1, M. Maierbeck 1, J. Mailloux 6, R. Maingi 32 ,S. Makarov 1, E. Maljaars 5, V. Maquet 28 , A. Mancini 1, A. Manhard 1,P. Mantica 12 , M. Mantsinen 17,33 , P. Manz 17 , M. Maraschek 1, C. Marchetto 37 ,M. Markl 29 , L. Marrelli 8, P. Martin 8, M. Mayer 1, M.-L. Mayoral 6,P.J. McCarthy 35 , R. McDermott 1, K. McKay 20 , R. Merkel 1, A. Merle 13 ,H. Meyer 6, D. Milanesio 37 , V. Mitterauer 1, A. Moreau 1, V. Naulin 25 ,R. Nazikian 32 , R.D. Nem 25 , R. Neu 1,36 , A. Nischler 1, A.H. Nielsen 25 ,S.K. Nielsen 25 , M. Nocente 44 , R. Nocentini 1, R. Novak 1, S. Nowak 12 ,R. Ochoukov 1, J. Olsen 25 , P. Oyola 20 , A. Orduna Martinez 1, O. Pan 1,G. Papp 1, I. Paradela Perez 4, A. Patel 1, A. Pau 13 , G. Pautasso 1,C. Paz-Soldan 54 , M. Peglau 1, E. Peluso 26 , J. Perez Gonzalez 20 , P. Petersson 18 ,J. Pfennig 1, C. Piron 8, L. Piron 8, B. Plaum 24 , B. Pl¨ ockl 1,G. Pokol 15,22 , E. Poli 1, L. Porte 13 , J. Puchmayr 1, T. P¨ utterich 1,L. Radovanovic 29 , M. Ramisch 24 , J. Rasmussen 25 , G. Ratta 48 , S. Ratynskaia 18 ,G. Raupp 1, A. Redl 1, D. R´ efy 15 , M. Reich 1, D. Reiser 10 ,M. Reisner 1, D. Reiter 10 , D. Ricci 12 , R. Riedl 1, J. Riesch 1,J.F. Rivero Rodriguez 20 , G. Rocchi 50 , P. Rodriguez-Fernandez 41 , V. Rohde 1, G. Ronchi 5,M. Rott 1, M. Rubel 18 , D.A. Ryan 6, F. Ryter 1, S. Saarelma 6,M. Salerno 1, M. Salewski 25 , A. Salmi 4, O. Samoylov 1, L. Sanchis Sanchez 20 ,J. Santos 3, S. Sasidharan 1, O. Sauter 13 , G. Schall 1, J. Schellpfeffer 41 ,A. Schl¨ uter 1, J. Scholte 5, K. Schmid 1, O. Schmitz 46 , P.A. Schneider 1,R. Schramm 1, R. Schrittwieser 14 , M. Schubert 1, T. Schwarz-Selinger 1, J. Schweinzer 1,O. Seibold-Benjak 1, A. Shalpegin 13 , S. Sharapov 6, F. Sheffield 1, U. Sheikh 13 ,A. Shevelev 40 , G. Sias 38 , B. Sieben 1, M. Siccinio 1, B. Sieglin 1,A. Sigalov 1, A. Silva 3, C. Silva 3, D. Silvagni 1, J. Simpson 6,S. Sipil¨ a4, A. Snicker 4, E. Solano 48 , F. Solfronk 1, C. Sommariva 13 ,C. Sozzi 12 , M. Spacek 1, G. Spizzo 8, M. Spolaore 8, R. Stadler 1,F. Stefanelli 1, B. Stefanoska 1, A. Stegmeir 1, M. Stejner 25 , D. Stieglitz 1,J. Stobbs 1, J. Stober 1, U. Stroth 1,7 , E. Strumberger 1, R. Stucchi 1,G. Suarez Lopez 43 , A. Sulimro 1, W. Suttrop 1, T. Szepesi 15 , M. Sz¨ ucs 1,T. Tala 21 , W. Tang 1, G. Tardini 1, M. Tardocchi 12 , D. Terranova 8,M. Teschke 1, E. Thor´ en 18 , R. Takacs 1, D. Told 1, W. Treutterer 1,G. Trevisan 8, M. Tripsk´ y28 , P. Ulbl 1, M. Usoltseva 1, M. Valisa 8,M. Valovic 6, M. Van Zeeland 19 , S. Van Mulders 43 , F. Vannini 1, B. Vanovac 41 ,T. Verdier 25 , G. Verdoolaege 27,28 , N. Vianello 8, J. Vicente 3, T. Vierle 1,E. Viezzer 20 , I. Voitsekhovitch 6, J.-C. Volz 1, U. von Toussaint 1, D. Wagner 1,X. Wang 1, M. Weiland 1, D. Wendler 1,7 , A.E. White 41 , M. Willensdorfer 1,B. Wiringer 1, M. Wischmeier 1, R. Wolf 2, E. Wolfrum 1, Q. Yang 39 ,C. Yoo 41 , Q. Yu 1, R. Zag´ orski 16 , F. Zahn 1, I. Zammuto 1,T. Zehetbauer 1, H. Zhang 1, W. Zhang 39 , W. Zholobenko 1, M. Zilker 1,C.F.B. Zimmermann 1, A. Zito 1, H. Zohm 1, S. Zoletnik 15 
+
+Affiliations  
+
+> 1
+
+Max-Planck-Institut f¨ ur Plasmaphysik, Garching, Germany  
+
+> 2
+
+Max-Planck-Institut f¨ ur Plasmaphysik, Greifswald, Germany  
+
+> 3
+
+Instituto de Plasmas e Fus˜ ao Nuclear, Instituto Superior T´ ecnico, Universidade de Lisboa, Portugal  
+
+> 4
+
+Department of Applied Physics, Aalto University, Espoo, Finland  
+
+> 5
+
+Eindhoven, University of Technology, Eindhoven, Netherlands  
+
+> 6
+
+CCFE, Culham Science Centre, Abingdon, United Kingdom of Great Britain and Northern Ireland  
+
+> 7
+
+Physics Department, Technical University of Munich, TUM School of Natural Sciences, 85748 Garching, Germany  
+
+> 8
+
+Consorzio RFX, Padova, Italy  
+
+> 9
+
+CEA/IRFM, Saint Paul Lez Durance, France  
+
+> 10
+
+Forschungszentrum J¨ ulich, Germany  
+
+> 11
+
+Institut Jean Lamour, Universit´ e de Lorraine, Nancy, France 
+
+26 12 ENEA, IFP-CNR, Milan, Italy  
+
+> 13
+
+Ecole Polytechnique F´ ed´ erale de Lausanne (EPFL), Swiss Plasma Center (SPC), Lausanne, Switzer-land  
+
+> 14
+
+¨OAW, IAP, University of Innsbruck, Innsbruck, Austria  
+
+> 15
+
+Centre for Energy Research, Budapest, Hungary  
+
+> 16
+
+Institute of Plasma Physics and Laser Microfusion, Warsaw, Poland  
+
+> 17
+
+Universit¨ at Greifswald, Germany  
+
+> 18
+
+KTH Royal Institute of Technology, Stockholm, Sweden  
+
+> 19
+
+General Atomics, San Diego, CA, United States of America  
+
+> 20
+
+Universidad de Sevilla, Spain  
+
+> 21
+
+VTT Technical Research Centre of Finland, VTT, Espoo, Finland  
+
+> 22
+
+Budapest University of Technology and Economics, Budapest, Hungary  
+
+> 23
+
+Laboratoire de Physique des Plasmas, Ecole Polytechnique, Palaiseau, France  
+
+> 24
+
+IGVP Universit¨ at Stuttgart, Germany  
+
+> 25
+
+Department of Physics, Technical University of Denmark, Kgs. Lyngby, Denmark  
+
+> 26
+
+Department of Industrial Engineering, University of Rome, Italy  
+
+> 27
+
+Ghent University, Ghent, Belgium  
+
+> 28
+
+ERM/KMS, Brussels, Belgium  
+
+> 29
+
+¨OAW, IAP, Vienna University of Technology, Austria  
+
+> 30
+
+York Plasma Institute, University of York, United Kingdom of Great Britain and Northern Ireland  
+
+> 31
+
+Electrical and Computer Engineering, University of California, Davis, CA, United States of America  
+
+> 32
+
+Princeton Plasma Physics Laboratory, Princeton, NJ, United States of America  
+
+> 33
+
+Barcelona Supercomputing Center, Barcelona, Spain  
+
+> 34
+
+ENEA Consorzio CREATE, Naples, Italy  
+
+> 35
+
+School of Physics, University College Cork, Cork, Ireland  
+
+> 36
+
+Department of Materials Engineering, Technical University of Munich, TUM School of Engineering and Design, 85748 Garching, Germany  
+
+> 37
+
+ISC-CNR, Politecnico di Torino, Italy  
+
+> 38
+
+Department of Electrical and Electronic Engineering, University of Cagliari, Italy  
+
+> 39
+
+Chinese Academy of Sciences, Hefei, China  
+
+> 40
+
+Ioffe Institute, St. Petersburg, Russian Federation  
+
+> 41
+
+MIT Plasma Science and Fusion Center, Cambridge, MA, United States of America  
+
+> 42
+
+De Vinci Higher Education, De Vinci Research Center, 92 916 Paris, France  
+
+> 43
+
+ITER Organization, Saint-Paul-lez-Durance, France  
+
+> 44
+
+ENEA, University of Milano-Bicocca, Milano, Italy  
+
+> 45
+
+Institute of Plasma Physics of the CAS, Praha, Czech Republic  
+
+> 46
+
+University of Wisconsin, Madison, WI, United States of America  
+
+> 47
+
+Department of Physics, Chalmers University of Technology, Gothenburg, Sweden  
+
+> 48
+
+Laboratorio Nacional de Fusi´ on, CIEMAT, Madrid, Spain  
+
+> 49
+
+Department of Physics, Durham University, United Kingdom of Great Britain and Northern Ireland  
+
+> 50
+
+ENEA, Centro Ricerche Frascati, Italy  
+
+> 51
+
+Aix-Marseille University, CNRS, Marseille, France  
+
+> 52
+
+Institute of Plasma Physics, National Science Center Kharkov Institute of Physics and Technology, Krakov, Ukraine  
+
+> 53
+
+¨OAW, Graz University of Technology, Graz, Austria  
+
+> 54
+
+Columbia University, New York City, NY, United States of America  
+
+> 55
+
+CFS, Fort Devens, MA, United States of America 
+
+> Source: T. P¨ utterich et al., “Overview of the ASDEX Upgrade results, extitNuclear Fusion extbf66 (2026) 116002, DOI: 10.1088/1741-4326/ae61c8. Licensed under CC BY 4.0.
+
+27

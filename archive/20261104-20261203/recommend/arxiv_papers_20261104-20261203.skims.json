@@ -1,0 +1,255 @@
+{
+  "mode": "skims",
+  "generated_at": "2026-12-03T12:25:32.586233+00:00",
+  "stats": {
+    "mode": "skims",
+    "forced_all_quick": true,
+    "min_score": 8.0,
+    "deep_divecandidates": 5,
+    "deep_cap": null,
+    "deep_selected": 0,
+    "quick_candidates": 5,
+    "quick_skim_target": null,
+    "quick_selected": 5
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2611.11227v1",
+      "source": "arxiv",
+      "title": "Regulating pedestal pressure profile by microtearing modes in the EAST tokamak",
+      "abstract": "The pedestal pressure profile plays a critical role in determining the overall confinement of tokamak fusion plasmas. This letter reports the first evidence on regulating pedestal pressure profile by microtearing modes (MTMs) via limiting the pedestal gradient, which was thought to be limited by kinetic ballooning modes over the last decades. This is observed in an ITER-baseline-like target plasma in the EAST tokamak. MTMs arrest the recovery of pedestal electron temperature (and hence pressure) by clamping its gradient at a critical value while leaving the density profile essentially unaffected. Global fluid and local gyrokinetic simulations confirm the excitation of MTMs when the pedestal electron temperature gradient exceeds a threshold value in this experiment. This finding reveals MTMs as an alternative electromagnetic micro-instability that imposes an additional constraint in determining the pedestal structure in tokamaks.",
+      "authors": [
+        "Jinze Shi",
+        "Youwen Sun",
+        "Kaixuan Fan",
+        "Tonghui Shi",
+        "Shifan Wang",
+        "Hailin Zhao",
+        "Qing Zang",
+        "Ziqiang Zhou",
+        "Hua Yang",
+        "Xuemin Wu",
+        "Jinyue Liu",
+        "Haoyu Nan",
+        "Qun Ma",
+        "Hui Sheng",
+        "Jinyi An",
+        "Jian Xu",
+        "Shuai Gu",
+        "Huihui Wang",
+        "Kaiyang He"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-08T08:19:28+00:00",
+      "link": "https://arxiv.org/pdf/2611.11227v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 10.0,
+      "llm_evidence_en": "experimental evidence of microtearing modes clamping EAST pedestal gradient",
+      "llm_evidence_cn": "EAST台基梯度被微观撕裂模钳制的实验证据",
+      "llm_evidence": "EAST台基梯度被微观撕裂模钳制的实验证据",
+      "canonical_evidence": "EAST台基梯度被微观撕裂模钳制的实验证据",
+      "llm_tldr_en": "In an ITER-baseline-like EAST plasma, microtearing modes are shown for the first time to clamp the pedestal electron temperature gradient at a critical value, arresting pressure recovery while leaving density unchanged, confirmed by global fluid and local gyrokinetic simulations.",
+      "llm_tldr_cn": "该文针对台基压强梯度长期被认为仅由动理学气球模限制的问题，在EAST类似ITER基准等离子体中结合实验测量与全局流体、局域回旋动理学模拟，首次发现微观撕裂模在电子温度梯度超过阈值时被激发。MTM将台基电子温度梯度钳制在临界值，从而抑制压强恢复，而密度剖面基本不受影响。该结果改写了台基输运限制的传统图像。",
+      "llm_tldr": "该文针对台基压强梯度长期被认为仅由动理学气球模限制的问题，在EAST类似ITER基准等离子体中结合实验测量与全局流体、局域回旋动理学模拟，首次发现微观撕裂模在电子温度梯度超过阈值时被激发。MTM将台基电子温度梯度钳制在临界值，从而抑制压强恢复，而密度剖面基本不受影响。该结果改写了台基输运限制的传统图像。",
+      "llm_title_zh": "在EAST托卡马克中由微观撕裂模调控台基压强剖面",
+      "llm_motivation_cn": "长期以来认为台基梯度由动理学气球模限制，微观撕裂模的作用缺乏实验证据。",
+      "llm_method_cn": "在EAST类似ITER基准等离子体中结合实验诊断与全局流体、局域回旋动理学模拟。",
+      "llm_result_cn": "发现MTM在电子温度梯度超过阈值时被激发，并将台基梯度钳制在临界值。",
+      "llm_conclusion_cn": "首次实验证明微观撕裂模可调控台基压强剖面，改写台基限制的传统认识。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "Identify experimentally validated studies of pedestal turbulence and transport driven by microtearing and kinetic ballooning modes in tokamak plasmas.",
+      "matched_requirement_id": "req-7",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "id": "2611.21918v1",
+      "source": "arxiv",
+      "title": "Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas",
+      "abstract": "We investigate quasicoherent modes (QCMs) and their interaction with scrape-off-layer (SOL) plasma blobs (filaments) in the type-I-ELM-free quasicontinuous exhaust (QCE) regime, extending the analysis in [K. Zhang et al., Phys. Rev. Lett. 137, 055102 (2026)]. Two-fluid electromagnetic turbulence simulations are compared for two self-consistent turbulence states with different separatrix densities. In both cases, a separatrix-spanning QCM resides within the radial-electric-field well, whereas blobs are observed only in the case with higher separatrix density. The QCM exhibits similar kinetic-ballooning-mode (KBM) signatures in both cases, with modest differences in coherence and harmonic content. The primary difference is the presence of an additional resistive X-point mode (RXM), which emerges as the near-X-point collisionality increases. The coexistence of the KBM and RXM shifts the potential--density cross-phase from its KBM-like value toward the interchange value in the SOL, allowing QCM perturbations to be ejected as blobs. These intermittent blobs account for over half of the net radial $E\\times B$ transport in the far SOL. Neither QCM onset nor blob ejection requires an increase in upstream collisionality. The results distinguish the KBM-dominated mechanism that regulates the pedestal from the RXM-assisted blob-launching mechanism that enables intermittent SOL exhaust.",
+      "authors": [
+        "Kaiyu Zhang",
+        "Wladimir Zholobenko",
+        "Andreas Stegmeir",
+        "Michael Faitsch",
+        "Konrad Eder",
+        "Christoph Pitzal",
+        "Frank Jenko",
+        "ASDEX Upgrade Team"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-16T21:31:06+00:00",
+      "link": "https://arxiv.org/pdf/2611.21918v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 9.0,
+      "llm_evidence_en": "kinetic ballooning mode signatures of quasicoherent modes in tokamak edge turbulence",
+      "llm_evidence_cn": "托卡马克边界湍流中准相干模的动理学气球模特征",
+      "llm_evidence": "托卡马克边界湍流中准相干模的动理学气球模特征",
+      "canonical_evidence": "托卡马克边界湍流中准相干模的动理学气球模特征",
+      "llm_tldr_en": "Two-fluid electromagnetic turbulence simulations of the type-I-ELM-free quasicontinuous exhaust regime show a separatrix-spanning quasicoherent mode with kinetic-ballooning signatures inside the radial electric field well, while blobs appear only at higher separatrix density.",
+      "llm_tldr_cn": "该文针对无I型ELM的准连续排气运行区中相干模与刮削层丝状结构的相互作用，采用双流体电磁湍流模拟比较两种分界面密度的自洽湍流态。结果显示，跨越分界面的准相干模位于径向电场阱内并呈现动理学气球模特征，而丝状结构仅在高分界面密度情形出现。研究揭示了该运行区边界湍流与刮削层输运耦合的关键差异，对无ELM排气方案有参考价值。",
+      "llm_tldr": "该文针对无I型ELM的准连续排气运行区中相干模与刮削层丝状结构的相互作用，采用双流体电磁湍流模拟比较两种分界面密度的自洽湍流态。结果显示，跨越分界面的准相干模位于径向电场阱内并呈现动理学气球模特征，而丝状结构仅在高分界面密度情形出现。研究揭示了该运行区边界湍流与刮削层输运耦合的关键差异，对无ELM排气方案有参考价值。",
+      "llm_title_zh": "准连续排气托卡马克等离子体中的动理学气球模与电阻X点动力学",
+      "llm_motivation_cn": "需厘清无I型ELM的准连续排气运行区中相干模与刮削层丝状结构的相互作用。",
+      "llm_method_cn": "用双流体电磁湍流模拟比较两种不同分界面密度的自洽湍流态。",
+      "llm_result_cn": "两种情形下准相干模均呈动理学气球模特征并位于径向电场阱内，丝状结构仅在高分界面密度时出现。",
+      "llm_conclusion_cn": "阐明了该运行区中动理学气球模型相干模与边界丝状结构的耦合规律。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "kinetic ballooning mode instability affecting pedestal transport and stability",
+      "matched_requirement_id": "req-3",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "id": "2611.27566v1",
+      "source": "arxiv",
+      "title": "Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations",
+      "abstract": "To explore tokamak operating regimes that combine high energy confinement with edge dynamics relevant for ITER, new regimes with small edge-localized modes (ELMs), referred to as baseline small-ELM (BSE), have been obtained at JET with the Be wall and W divertor. In this work, the edge transport mechanisms in a selected BSE discharge are compared with those in a standard H-mode with type-I ELMs using radially global gyrokinetic simulations with the GENE code. The simulations use experimental input profiles and include kinetic electrons and deuterium ions, electromagnetic (EM) effects, and the radially varying equilibrium $E\\times B$ flow. At low toroidal mode number $n$, the type-I ELM pedestal is found to be unstable to kinetic-ballooning modes (KBMs), with radial mode structures covering the full pedestal. In the BSE regime, no KBM branch is found, and the same spectral range is dominated by hybrid ITG--TEM modes. The modifications of the linear modes by finite$-β$ effects are discussed in details. In nonlinear simulations of the type-I ELM regime, KBM-driven turbulence produces high transport levels that are resilient to the equilibrium $E\\times B$ flow. By contrast, in the BSE regime, EM effects moderately increase transport, which is strongly regulated by the equilibrium $E\\times B$ flow. The two regimes also differ in their radial turbulence organization and in the amplitude and persistence of the zonal shearing rate. These results identify the interplay between EM effects and equilibrium $E\\times B$ flow as a key element of edge transport regulation.",
+      "authors": [
+        "Mattia Dicorato",
+        "Jeronimo Garcia",
+        "Tobias Görler",
+        "Elena de la Luna",
+        "Gabriele Merlo",
+        "Emiliano Fable",
+        "Frank Jenko",
+        "Žiga Štancar",
+        "Luca Garzotti",
+        "Vito K. Zotta",
+        "Fernanda Rimini",
+        "Domenico Frigione",
+        "JET Contributors",
+        "the EUROfusion Tokamak Exploitation Team"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-20T13:04:03+00:00",
+      "link": "https://arxiv.org/pdf/2611.27566v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 9.0,
+      "llm_evidence_en": "global gyrokinetic simulations of edge transport in JET small-ELM and type-I ELM pedestals",
+      "llm_evidence_cn": "JET小ELM与I型ELM台基边缘输运的全局回旋动理学模拟",
+      "llm_evidence": "JET小ELM与I型ELM台基边缘输运的全局回旋动理学模拟",
+      "canonical_evidence": "JET小ELM与I型ELM台基边缘输运的全局回旋动理学模拟",
+      "llm_tldr_en": "Global GENE gyrokinetic simulations with experimental profiles and electromagnetic effects compare edge transport in a JET small-ELM discharge and a type-I ELM H-mode, finding the type-I pedestal unstable at low toroidal mode number.",
+      "llm_tldr_cn": "该文针对JET小边缘局域模（BSE）运行区的边缘输运机制尚不明确的问题，采用GENE代码开展含动理学电子、电磁效应和径向变化E×B流的全局回旋动理学模拟。比较BSE放电与标准I型ELM H模后发现，低环向模数下I型ELM台基呈不稳定，两种运行区的边缘输运通道存在差异。研究为面向ITER的高约束边缘运行区设计提供了模拟依据。",
+      "llm_tldr": "该文针对JET小边缘局域模（BSE）运行区的边缘输运机制尚不明确的问题，采用GENE代码开展含动理学电子、电磁效应和径向变化E×B流的全局回旋动理学模拟。比较BSE放电与标准I型ELM H模后发现，低环向模数下I型ELM台基呈不稳定，两种运行区的边缘输运通道存在差异。研究为面向ITER的高约束边缘运行区设计提供了模拟依据。",
+      "llm_title_zh": "利用全局回旋动理学模拟研究JET小ELM与I型ELM运行区的边缘输运机制",
+      "llm_motivation_cn": "需理解兼顾高约束与ITER相关边缘动力学的小ELM运行区的边缘输运机制。",
+      "llm_method_cn": "用GENE代码开展径向全局回旋动理学模拟，输入实验剖面并含动理学电子与电磁效应。",
+      "llm_result_cn": "对比JET小ELM放电与标准I型ELM H模，发现低环向模数下I型ELM台基不稳定。",
+      "llm_conclusion_cn": "揭示了两种运行区边缘输运机制的差异，为ITER相关运行区提供模拟依据。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "pedestal turbulence and transport in tokamak edge plasmas",
+      "matched_requirement_id": "req-1",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "id": "2611.06597v1",
+      "source": "arxiv",
+      "title": "A trust layer for fast pedestal-stability surrogates: calibrated error bars, out-of-distribution alarms and few-shot recalibration",
+      "abstract": "Machine-learning surrogates of linear peeling-ballooning stability now run in milliseconds, but they are mostly deployed as point estimators: they do not say how wrong they may be, or when a query lies outside what they were trained on. For a fusion company designing a new device, every equilibrium of interest is outside the training data of existing surrogates, so this is the case that matters. We describe a model-agnostic trust layer for stability surrogates, made of conformal error bars, out-of-distribution alarms that route doubtful cases to the physics code, and recalibration from a few simulations of a new design, and we test it with pre-registered hypotheses. On a large public dataset of JET-like equilibria with ideal-MHD growth rates, the error bars hold their nominal coverage in distribution and fall short under a shift in plasma shape; a few dozen simulations of the new shape, or routing the cases the alarms flag, restore it. On resistive BOUT++ surrogates, the bars stay calibrated on held-out runs, the alarm flags tokamaks absent from training, and a scenario scan is screened in seconds instead of hours. Across equilibria from the SPARC library and the DIII-D coil set, a surrogate trained on our own graded BOUT++ labels beats the baseline on unseen equilibria, while a surrogate trained elsewhere ranks the same cases backwards and its alarm declines them. Building our own neural-operator surrogate, the harness exposed two input defects whose fix closed its gap to a simple network. For every surrogate tested, the trust layer keeps coverage near target, with a bar width set by that surrogate's own error. Not every pre-registered hypothesis held, and we report those results and the limits of all of them.",
+      "authors": [
+        "Amin Vakhshouri"
+      ],
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-04T14:50:51+00:00",
+      "link": "https://arxiv.org/pdf/2611.06597v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 8.0,
+      "llm_evidence_en": "trust layer with error bars for peeling-ballooning pedestal stability surrogates",
+      "llm_evidence_cn": "面向剥离-气球模台基稳定性代理模型的信任层",
+      "llm_evidence": "面向剥离-气球模台基稳定性代理模型的信任层",
+      "canonical_evidence": "面向剥离-气球模台基稳定性代理模型的信任层",
+      "llm_tldr_en": "A model-agnostic trust layer with conformal error bars, out-of-distribution alarms and few-shot recalibration makes fast peeling-ballooning pedestal stability surrogates reliable for new designs.",
+      "llm_tldr_cn": "机器学习剥离-气球模稳定性代理模型运行极快，却多为点估计，无法给出误差与越界判断。作者提出模型无关的信任层，含共形误差棒、分布外警报与少样本重校准。在大型公开数据集上以预注册假设验证其有效。这为新装置设计中的台基稳定性快速可靠预测提供不确定性量化。",
+      "llm_tldr": "机器学习剥离-气球模稳定性代理模型运行极快，却多为点估计，无法给出误差与越界判断。作者提出模型无关的信任层，含共形误差棒、分布外警报与少样本重校准。在大型公开数据集上以预注册假设验证其有效。这为新装置设计中的台基稳定性快速可靠预测提供不确定性量化。",
+      "llm_title_zh": "快速台基稳定性代理模型的信任层：校准误差棒、分布外警报与少样本重校准",
+      "llm_motivation_cn": "机器学习台基稳定性代理仅作点估计，无法给出误差与可靠性。",
+      "llm_method_cn": "构建含共形误差棒、分布外警报与少样本重校准的模型无关信任层。",
+      "llm_result_cn": "在大型公开数据集上以预注册假设验证了该信任层的有效性。",
+      "llm_conclusion_cn": "为新装置设计的台基稳定性快速预测提供可靠不确定性量化。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "Search for validated simulations and experiments on magnetohydrodynamic stability including peeling ballooning and neoclassical tearing modes in high beta advanced scenarios.",
+      "matched_requirement_id": "req-8",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "id": "2611.12209v1",
+      "source": "arxiv",
+      "title": "Heterogeneous Acceleration of TRIMEG++ code using OpenMP for Gyrokinetic Simulations",
+      "abstract": "Turbulent transport largely determines the performance of magnetic-confinement fusion devices such as tokamaks, and gyrokinetic particle-in-cell (PIC) simulations are a principal tool to predict it. Advancing up to hundreds of millions of markers and solving large sparse field systems at every time step makes whole-device simulations among the most expensive in plasma physics. GPUs can accelerate this workload, but porting a complex code requires restructuring its parallelism and memory traffic, ideally without a separate version per vendor. In this work, the gyrokinetic code TRIMEG-C1, whose unstructured triangular mesh and high-order finite elements cover both the confined core and the open-field-line edge of the plasma, is rewritten in C++ as TRIMEG++ and fully offloaded to GPUs with OpenMP target directives, so that one portable code base runs on both AMD and NVIDIA hardware. The particle-to-grid projection is offloaded in its standard and field-aligned formulations, the PETSc-based field solver runs on the GPU through the library's backends, and, together with the previously offloaded particle pusher, every stage whose cost scales with the marker count runs on the GPU. All speedups are node-to-node comparisons against a 256-core CPU node (2x AMD EPYC 9754). On the TCV-X21 tokamak reference case, the offloaded kernels reproduce the CPU results to a relative accuracy of 1e-11, and the full simulation runs 4.1-6.1x faster on a node with two AMD MI300A and 2.1-3.0x faster on a node with four NVIDIA A100, with the speedup growing with problem size. The MI300A, with shared CPU-GPU memory, needs no explicit data transfers, whereas the A100 needs them managed by hand. These results show that directive-based offloading can accelerate a complex gyrokinetic code across GPU vendors, making whole-volume tokamak simulations with hundreds of millions of markers practical on a single GPU node.",
+      "authors": [
+        "Nicola Noventa",
+        "Giorgio Daneri",
+        "Zhixin Lu",
+        "Matthias Hoelzl"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-09T11:04:32+00:00",
+      "link": "https://arxiv.org/pdf/2611.12209v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 8.0,
+      "llm_evidence_en": "OpenMP heterogeneous acceleration of gyrokinetic PIC code covering core and edge turbulent transport",
+      "llm_evidence_cn": "覆盖核心与边缘湍流输运的回旋动理学PIC代码OpenMP异构加速",
+      "llm_evidence": "覆盖核心与边缘湍流输运的回旋动理学PIC代码OpenMP异构加速",
+      "canonical_evidence": "覆盖核心与边缘湍流输运的回旋动理学PIC代码OpenMP异构加速",
+      "llm_tldr_en": "Rewrites the gyrokinetic PIC code TRIMEG-C1 with OpenMP to enable portable heterogeneous GPU acceleration, covering both confined core and open-field-line edge without vendor-specific versions.",
+      "llm_tldr_cn": "针对回旋动理学粒子模拟计算量巨大、全装置模拟成本极高且GPU移植需按厂商维护多版本的问题，作者将覆盖约束核心与开放磁力线边缘的TRIMEG-C1代码用OpenMP重写，重构并行结构与内存访问。改造后代码可在异构GPU上加速运行，且无需为不同硬件厂商分别维护版本。该工作显著提升了全装置回旋动理学湍流输运模拟的可行性。",
+      "llm_tldr": "针对回旋动理学粒子模拟计算量巨大、全装置模拟成本极高且GPU移植需按厂商维护多版本的问题，作者将覆盖约束核心与开放磁力线边缘的TRIMEG-C1代码用OpenMP重写，重构并行结构与内存访问。改造后代码可在异构GPU上加速运行，且无需为不同硬件厂商分别维护版本。该工作显著提升了全装置回旋动理学湍流输运模拟的可行性。",
+      "llm_title_zh": "使用OpenMP对TRIMEG++回旋动理学模拟代码的异构加速",
+      "llm_motivation_cn": "回旋动理学粒子模拟计算量巨大，全装置模拟成本极高，需要可移植的异构加速方案。",
+      "llm_method_cn": "将覆盖核心与边缘的TRIMEG-C1代码用OpenMP重写，重构并行结构与内存访问以支持GPU。",
+      "llm_result_cn": "实现跨厂商GPU的异构加速，无需为不同硬件维护多个代码版本。",
+      "llm_conclusion_cn": "提升了全装置回旋动理学湍流输运模拟的可扩展性与可行性。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "gyrokinetic simulation of turbulent transport in tokamak pedestal and core plasmas",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch"
+    }
+  ]
+}

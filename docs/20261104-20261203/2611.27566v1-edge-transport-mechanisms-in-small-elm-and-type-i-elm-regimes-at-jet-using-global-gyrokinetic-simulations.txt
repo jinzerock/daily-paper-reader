@@ -1,0 +1,1458 @@
+Title: Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations
+
+URL Source: https://arxiv.org/pdf/2611.27566v1
+
+Published Time: Mon, 23 Nov 2026 02:40:03 GMT
+
+Number of Pages: 27
+
+Markdown Content:
+IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+# Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations 
+
+Mattia Dicorato 1,∗ , Jeronimo Garcia 2 , Tobias G¨ orler 1 , Elena de la Luna 3, Gabriele Merlo 1,Emiliano Fable 1, Frank Jenko 1,4, ˇZiga ˇStancar 5, Luca Garzotti 5, Vito K. Zotta 6, Fernanda Rimini 5,Domenico Frigione 7, JET Contributors †, and the EUROfusion Tokamak Exploitation Team ‡       
+
+> 1Max Planck Institute for Plasma Physics, Boltzmannstr. 2, 85748 Garching, Germany
+> 2CEA, IRFM, Saint-Paul-lez-Durance, F-13108, FR
+> 3Laboratorio Nacional de Fusi´ on, CIEMAT, Madrid, ES
+> 4Institute for Fusion Studies, UT at Austin, Austin, USA
+> 5United Kingdom Atomic Energy Authority, Culham Science Centre, Abingdon, UK
+> 6Department of Astronautical, Electrical and Energy Engineering, Sapienza University, Rome, IT
+> 7University of Rome Tor Vergata, Rome, IT
+> †See the author list of C. F. Maggi et al. Nucl. Fusion 64 (2024) 112012
+> ‡See the author list of N. Vianello et al. Nucl. Fusion 66 (2026) 116010
+> ∗Author to whom any correspondence should be addressed.
+> E-mail: mattia.dicorato@ipp.mpg.de
+> Keywords: tokamak, gyrokinetic turbulence, H-mode pedestal, small-ELMs, kinetic-ballooning mode, electromagnetic transport, equilibrium flow shear, JET
+
+Abstract 
+
+To explore tokamak operating regimes that combine high energy confinement with edge dynamics relevant for ITER, new regimes with small edge-localized modes (ELMs), referred to as baseline small-ELM (BSE), have been obtained at JET with the Be wall and W divertor. In this work, the edge transport mechanisms in a selected BSE discharge are compared with those in a standard H-mode with type-I ELMs using radially global gyrokinetic simulations with the GENE code. The simulations use experimental input profiles and include kinetic electrons and deuterium ions, electromagnetic (EM) effects, and the radially varying equilibrium E × B flow. At low toroidal mode number n, the type-I ELM pedestal is found to be unstable to kinetic-ballooning modes (KBMs), with radial mode structures covering the full pedestal. In the BSE regime, no KBM branch is found, and the same spectral range is dominated by hybrid ITG–TEM modes. The modifications of the linear modes by finite −β effects are discussed in details. In nonlinear simulations of the type-I ELM regime, KBM-driven turbulence produces high transport levels that are resilient to the equilibrium E × B flow. By contrast, in the BSE regime, EM effects moderately increase transport, which is strongly regulated by the equilibrium E × B flow. The two regimes also differ in their radial turbulence organization and in the amplitude and persistence of the zonal shearing rate. These results identify the interplay between EM effects and equilibrium E × B flow as a key element of edge transport regulation. 
+
+1 Introduction 
+
+The development of fusion energy based on magnetically confined plasmas relies on the integration of plasma regimes combining high core pressure and energy-confinement time with edge dynamics compatible with the heat- and particle-load tolerances of plasma-facing components (PFCs). High confinement is achieved in tokamak experiments operating in H-mode through the formation of an edge transport barrier and the consequent steepening of the edge pressure profiles, known as the pedestal. Because the pedestal provides the boundary condition for the stiff core profiles, its properties strongly affect the achievable core pressure and fusion performance [1, 2]. The edge dynamics of conventional H-mode plasmas is typically characterized by edge-localized modes (ELMs), which transiently relax the pedestal and expel heat and particles. However, the compatibility of the most common ELMs, the so-called type-I ELMs, with the PFC heat- and particle-load limits is not guaranteed when extrapolated to reactor-scale fusion devices [3, 4]. This issue has motivated the development of ELM-free and small-ELM regimes that preserve high confinement while avoiding large transient pedestal losses. At JET with the Be wall and W divertor, experiments aimed at developing the ITER baseline scenario have led to a new regime with small-ELMs, referred to as the baseline small-ELM (BSE) [5, 6, 7, 8]. This regime retains high 1arXiv:2611.27566v1 [physics.plasm-ph] 20 Nov 2026 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+confinement, with an enhancement factor relative to the IPB98(y,2) scaling law [9] of H98 ≃ 1, while reducing the energy expelled per ELM. It also reaches normalized plasma parameters relevant to the ITER baseline scenario, including βN ≃ 1.8 and pedestal electron collisionality up to 
+
+ν∗ 
+
+> e, ped
+
+∼ 0.1 [5, 6]. Because these ITER-relevant parameters are rarely achieved in regimes without large type-I ELMs, it is important to understand the physical mechanisms that regulate the BSE edge structure. Because the BSE regime has only recently been identified, its regulating mechanisms have been less extensively explored than those of the type-I ELM pedestal. The latter is commonly interpreted within a theoretical framework in which coupled peeling–ballooning (P–B) MHD instabilities, driven by the edge pressure gradient and current density, constrain the maximum pedestal pressure gradient and provide a model for type-I ELM onset [10, 3], while kinetic-ballooning-mode (KBM)-driven transport is proposed to regulate the pedestal width [11, 12]. Although this framework has successfully described many conventional type-I ELM pedestals, additional physics may be required for regimes whose pedestal structure is not limited by proximity to the P–B boundary [2, 4]. This is particularly relevant to the BSE regime, whose atypical pedestal structure may reflect different regulating mechanisms. Ideal-MHD analyses have shown that the BSE pedestal remains stable to P–B modes and far from the local ideal-ballooning boundary, leaving the triggering mechanism of the small-ELMs unexplained [5, 6]. The present work investigates the turbulent transport mechanisms in the BSE edge through a comparative analysis with an ITER-baseline discharge with type-I ELMs. Gyrokinetic theory provides the first-principles framework used to study the low-frequency microinstabilities and turbulent transport driven by the steep pedestal gradients [13, 14]. Previous gyrokinetic studies of JET with the Be/W wall pedestals have identified several candidate transport mechanisms, including KBMs, microtearing modes (MTM), ion-temperature-gradient (ITG) and trapped-electron modes (TEM), and electron-temperature-gradient (ETG) instabilities [15, 16, 17]. Previous local gyrokinetic analyses around the pedestal top of the discharges considered here indicated different instability and turbulent transport regimes in the type-I ELM and BSE cases and highlighted the importance of electromagnetic effects and equilibrium E × B shear [18, 19]. Local simulations, however, cannot retain the strong radial variation of the equilibrium profiles, instability drive, magnetic geometry, and equilibrium flow across the full edge, nor determine the radially global localization and coupling of the unstable modes. These limitations become particularly relevant when the equilibrium scale lengths approach the turbulence radial scales and global effects can modify mode structures and turbulent transport [20]. The present analysis therefore employs state-of-the-art radially global simulations with the GENE code [21], allowing the transport mechanisms to be characterized across the edge region inside the last closed flux surface. The aim of this work is to characterize and compare the global turbulent transport mechanisms of a pre-type-I ELM pedestal and a time-averaged BSE edge. A comparison of electrostatic-limit (ES l) and electromagnetic (EM) simulations, with and without the equilibrium E × B flow, is used to assess the impact of finite −β effects and equilibrium-flow regulation in the two discharges. The analysis addresses the global linear stability, radial mode localization, nonlinear effective diffusivities, and radial and zonal organization of the turbulence. The remainder of the paper is organized as follows. Section 2 describes the experimental conditions and edge profiles of the two JET discharges. Section 3 introduces the global gyrokinetic model and simulation matrix. Sections 4 and 5 present the linear stability and nonlinear turbulence analyses, respectively. The implications of the results and conclusions are discussed in section 6. 
+
+2 JET edge profiles in type-I ELM and small-ELM regimes 
+
+To identify the dominant transport mechanisms in the BSE edge, a comparative analysis is performed against a standard gas-fuelled H-mode discharge with type-I ELMs. The nominal profiles are taken from the type-I ELM discharge #97395 and the BSE discharge #94442, which was obtained without an external edge particle source. The experimental conditions have been presented in previous works [5, 6, 19] and are summarized here for the present analysis. The two discharges have the same plasma current, Ip = 3 MA, toroidal magnetic field on axis, Btor = 2 .8 T, safety factor at the flux surface containing 95% of the poloidal magnetic flux, q95 = 3 .2, and average triangularity, δ = 0 .23. These parameters produce similar plasma shapes and reduce plasma shaping as a possible source of the differences identified below. Both discharges are heated predominantly by neutral beam injection (NBI), with an additional contribution from ion cyclotron resonance heating (ICRH): discharge #97395 has PNBI = 28 MW and PICRH = 4 MW, whereas discharge #94442 has PNBI = 17 .5 MW and PICRH = 3 MW. 2IOP Publishing Journal vv (yyyy) aaaaaa Author et al 246                         
+
+> ne [10 19  m 3]
+> hped tor
+> h
+> ped tor
+> JET97395 type-I ELMs
+> JET94442 small-ELMs
+> 0.850 0.875 0.900 0.925 0.950 0.975 1.000
+> tor
+> 010 20 30
+> ne = dln  ne/d tor 0.0 0.5 1.0 1.5
+> Te [keV]  h
+> ped tor
+> h
+> ped tor
+> JET97395 type-I ELMs
+> JET94442 small-ELMs
+> 0.850 0.875 0.900 0.925 0.950 0.975 1.000
+> tor
+> 010 20 30 40 50
+> Te = dln  Te/d tor 01234
+> Ti [keV]
+> h
+> ped tor
+> JET97395 type-I ELMs
+> JET94442 small-ELMs
+> 0.850 0.875 0.900 0.925 0.950 0.975 1.000
+> tor
+> 020 40 60
+> Ti = dln  Ti/d tor
+
+(a) (b) (c) 
+
+Figure 1. Comparison of the edge profiles of (a) electron density ne, (b) electron temperature Te, and (c) ion temperature Ti, as functions of ρtor , for the type-I ELMy discharge #97395 (red) and the BSE discharge #94442 (black). The upper and lower panels of (a)–(c) show the fitted profiles and the corresponding normalized logarithmic gradients, respectively. The shaded regions indicate the fitted pedestal widths, while h and ρped tor denote the pedestal height and the position of maximum absolute fitted gradient, respectively. 
+
+Table 1. Modified-hyperbolic-tangent characterization of the density and temperature pedestals. Density heights h
+
+are expressed in 10 19 m−3, temperature heights in keV, widths in ∆ ρtor , and radial positions in ρtor . The pedestal position ρped tor is the location of the maximum absolute gradient of the fitted profile. The pedestal-top position ρtop tor is the radial position corresponding to the fitted pedestal height. No pedestal parameters are reported for the #94442 ion-temperature profile because it does not exhibit a sufficiently well-defined pedestal. 
+
+Quantity Discharge Height h Width w ρped tor ρtop tor 
+
+ne #97395 5.34 0.049 0.978 0.935 #94442 1.40 0.067 0.968 0.933 
+
+Te #97395 1.09 0.050 0.959 0.931 #94442 1.22 0.057 0.949 0.924 
+
+Ti #97395 1.08 0.051 0.962 0.937 #94442 N.A. N.A. N.A. N.A. The two discharges exhibit different edge dynamics. Discharge #97395 has regular type-I ELMs with frequency fELM = 45 Hz and relative plasma-energy loss per ELM ∆ WELM /W MHD = 2 .2%. By contrast, discharge #94442 develops small-ELMs with frequencies in the range 
+
+fELM = 100 − 600 Hz and an estimated relative energy loss ∆ WELM /W MHD = 0 .6%. Because the small-ELMs are frequent and have low amplitude, they produce density and temperature perturbations that remain within the measurement uncertainties [6]. Different time intervals are therefore selected to characterize the edge profiles in the two regimes. For the type-I ELM discharge, a narrow time interval immediately preceding an ELM, t = 11 .95 − 11 .98 s, was selected, representing the maximum recovery of the pedestal before the ELM crash. For the BSE discharge #94442, the profiles were instead averaged over several small-ELM cycles, using t = 11 .35 − 11 .45 s. The following analysis should therefore be interpreted as a comparison between a pre-type-I ELM pedestal at the highest gradient during the ELM cycle, and a time-averaged BSE edge, for which averaging over small-ELM cycles may smooth transiently steeper gradients. The resulting time-averaged and fitted edge profiles of electron density ne, electron and ion temperatures Te and Ti are shown in figure 1 as functions of the normalized toroidal-flux coordinate ρtor = pΦtor /Φedge , where Φ tor is the toroidal magnetic flux and Φ edge is its value at the last closed flux surface. The edge profiles were fitted over the radial domain 0 .85 ≤ ρtor ≤ 1using a five-parameter modified-hyperbolic-tangent analytical function (see appendix A for definitions). This procedure allows the pedestal structure to be characterized quantitatively through its height h and width w. The pedestal position, ρped tor , is defined as the location of the maximum absolute gradient of the fitted profile. These quantities are indicated in figure 1 and summarized in table 1. In addition, the lower panels of figures 1(a)–(c) show the normalized logarithmic gradients ωX = −d(ln X)/dρtor with X ∈ { ne, T e, T i} which constitute the driving parameters for turbulent transport. As shown in figure 1 and table 1, operation without gas puffing reduces the ne pedestal height h
+
+3IOP Publishing Journal vv (yyyy) aaaaaa Author et al 010 20 30                      
+
+> Thermal pressure [kPa]
+> JET97395, ptot
+> JET97395, pe
+> JET97395, pi
+> JET94442, ptot
+> JET94442, pe
+> JET94442, pi
+> 0.850 0.875 0.900 0.925 0.950 0.975 1.000
+> tor
+> 0123
+> exp
+> JET97395 type-I ELMs
+> JET94442 small-ELMs
+> Figure 2. Comparison of the thermal-pressure profiles and normalized pressure-gradient parameter for the type-I ELMy discharge #97395 (red) and the BSE discharge #94442 (black). The upper panel shows the electron pressure
+> pe(dashed), ion pressure pi(dotted), and total thermal pressure ptot (solid). The lower panel shows the normalized pressure-gradient parameter relevant to ballooning stability αexp .
+
+by approximately a factor of 4 in the BSE discharge. It also increases the pedestal width w and shifts ρped tor inward. Because ne is lower, the normalized density-gradient drive ωne is up to approximately 3 times larger in the BSE case over the inner part of the edge region. Towards the outer pedestal, ωne becomes larger in the type-I ELM case. The Te pedestal height h is moderately larger in the BSE discharge, while its width w increases and ρped tor shifts slightly inward. The resulting ωTe is up to approximately 80% larger over a substantial part of the BSE pedestal. In addition, Ti is significantly higher in the BSE discharge but does not develop a steep pedestal region. Consequently, ωTi is smaller by up to approximately a factor of 4 than in the type-I ELM case. Notice, however, that edge Ti measurements have substantial uncertainty within the pedestal, whereas the pedestal-top value is better constrained. The present analysis uses the nominal fitted profiles; the propagation of the uncertainty in Ti into ωTi , the ion-pressure gradient, and the diamagnetic contribution to the reconstructed Er are therefore neglected. The ratio Ti/T e is therefore substantially larger in the BSE regime than in the type-I ELM H-mode, for which 
+
+Ti/T e ≃ 1. The resulting total thermal pressure ptot , together with the electron and ion contributions pe and pi, are shown in figure 2. The normalized pressure-gradient parameter relevant to ballooning stability is defined as 
+
+αexp = −q2R0
+
+dβtot 
+
+drtor 
+
+, βtot = 2μ0ptot 
+
+B20
+
+, rtor = ator ρtor , (1) where R0 and B0 are the reference major radius and magnetic field, respectively. Despite the strong reduction in density, the total pressure in the BSE pedestal is only approximately 50% lower than in the type-I ELM discharge because of the larger ion-pressure contribution, pi ∝ niTi. The broader and inward-shifted pedestal profiles of the BSE regime are clearly reflected in the corresponding αexp profile, whose maximum is approximately 3 times smaller than in the type-I ELM discharge. Indeed, previous ideal-MHD analyses found the type-I ELM pedestal to be close to the P–B boundary, whereas the BSE pedestal remains P–B stable and far from the local ideal-ballooning boundary across the pedestal [5, 6]. Finally, figure 3 compares the equilibrium radial electric field Er reconstructed from the main-ion radial force balance, including the diamagnetic, neoclassical poloidal-flow calculated with NCLASS [22], and toroidal-rotation contributions, together with the corresponding Hahm–Burrell shearing rate ωHB  
+
+> E×B
+
+, which provides a measure of the effectiveness of the equilibrium flow in shearing turbulent structures, given by [23], 
+
+ωHB  
+
+> E×B
+
+= R2B2
+
+> θ
+
+B ∆ψ∂∂ψ N
+
+ Er
+
+RB θ
+
+
+
+, B =
+
+q
+
+B2 
+
+> φ
+
++ B2 
+
+> θ
+
+, (2) 4IOP Publishing Journal vv (yyyy) aaaaaa Author et al 40          
+
+> 20
+> 020 40 60
+> Er [kV/m]
+> JET97395 type-I ELMs
+> JET94442 small-ELMs
+> Ercomponents
+> diamagnetic toroidal rotation neoclassical v
+> Enominal
+> rsensitivity
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 01234567
+> | E × B| [rad/s]
+> 1e5
+
+Figure 3. Main-ion force-balance radial electric field and corresponding Hahm–Burrell E × B shearing rate for the type-I ELMy discharge #97395 (red) and the BSE discharge #94442 (black). The upper panel shows the complete reconstructed Er and its diamagnetic, toroidal-rotation, and neoclassical poloidal-flow contributions. The lower panel shows |ωHB  
+
+> E×B
+
+|. The shaded regions indicate the range obtained by varying the reconstructed Er amplitude between 0 .5Er and 1 .5Er to account for its uncertainty. 
+
+where ψ is the poloidal flux, ∆ ψ = |ψbnd − ψaxis | and ψN = ψ−ψaxis  
+
+> ∆ψ
+
+. The resulting |ωHB  
+
+> E×B
+
+| profiles are shown in the lower panel of figure 3. The reconstructed profiles exhibit substantial differences in their radial shape. In the type-I ELM discharge, Er develops a well around ρtor ≃ 0.96, close to the region of maximum αexp , while the corresponding |ωHB  
+
+> E×B
+
+| exhibits a local minimum in this strongly driven region. In the BSE discharge, Er , and consequently |ωHB  
+
+> E×B
+
+|, is larger in magnitude over most of the radial domain, does not develop the same clear well structure, and exhibits a shearing-rate maximum close to the steepest-gradient region. Because the reconstruction contains substantial uncertainties associated with the individual force-balance contributions and their radial derivatives, the shaded regions show the range obtained by varying the reconstructed Er amplitude by ±50%. This amplitude dependence is considered explicitly in the nonlinear simulation matrix introduced in section 3. 
+
+3 Global electromagnetic gyrokinetic simulations 
+
+In this work, the edge transport mechanisms are investigated by means of gyrokinetic simulations performed with the GENE code [24, 21, 25]. GENE is an Eulerian code that numerically solves the gyrokinetic Vlasov–Maxwell system for the time evolution of the perturbed distribution function 
+
+F1σ of each plasma species σ in the five-dimensional phase space ( x, y, z, v ∥, μ ). It employs a field-aligned coordinate system [26], where x, y, and z are the radial, binormal, and parallel along the magnetic field oriented coordinates, respectively, while v∥ is the parallel velocity and μ the magnetic moment. The simulations include kinetic electrons and deuterium ions with the realistic electron-to-ion mass ratio, linearized Landau–Boltzmann collisional operator, electromagnetic fluctuations through ˆA1∥, and the experimental magnetic equilibrium via field-line tracing. In the edge, since the density and temperature profiles vary strongly over a narrow radial region, the scale separation between equilibrium quantities and the typical turbulence correlation length, as measured by the effective parameter ρ∗ 
+
+> eff
+
+= ρs/L Te , is weakened. This is shown in figure 4(a), where LTe /ρ s decreases to values of approximately 30 in the steep-gradient region. Previous studies have shown that global effects can become relevant at these values [20]. This motivates the use of radially global simulations covering the domain ρtor ∈ [0 .86 , 0.98]. This setup retains self-consistently the radial variation of the experimental profiles and magnetic geometry and allows for non-local radial coupling between turbulent structures, potentially affecting saturation 5IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.88 0.90 0.92 0.94 0.96           
+
+> tor
+> 050 100 150 200 250 300
+> 1/  *eff  = LTe/ s
+> JET97395 type-I ELMs
+> JET94442 small-ELMs 0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35
+> e [%]  JET97395, e
+> JET97395, Te
+> JET94442, e
+> JET94442, Te
+> 020 40 60 80 100 120 140
+> Te
+
+(a) (b)           
+
+> Figure 4. Radial profiles of the quantities characterizing the global gyrokinetic edge domains: (a) the ratio LTe/ρ s
+> and (b) the electron beta βeand normalized drift–Alfv´ en parameter bβTe. The reduction of LTe/ρ sin the steep-gradient region indicates weakened scale separation between equilibrium and turbulent radial scales. Grey regions denote the numerical radial buffers.
+
+mechanisms [27]. The simulations are gradient-driven, and the experimental profiles are prescribed in order to characterize the resulting turbulent transport. The simulations presented in the following use the nominal fitted profiles and do not consider their experimental uncertainties. A systematic profile-uncertainty or flux-matching analysis is beyond the scope of the present analysis. Zero-Dirichlet boundary conditions (B.C.) are imposed at the radial boundaries. Because the non-periodic radial B.C. allow the net radial transport to relax the input density and temperature profiles, Krook-type particle and heat sources are employed to maintain their time averages close to the initial values. In addition, buffer regions covering 10% of the radial domain at each boundary are used to reduce the fluctuation amplitudes towards the boundary and hence avoid numerical inconsistencies with the F1|boundary = 0 assumption. Recent numerical developments required for high-fidelity global edge-turbulence simulations are employed, including the block-structured discretization of the velocity-space grid ( v∥, μ ) [28] and a revised ˆA1∥ [29, 30] solver that ensures numerical stability also at large β values. The numerical setup is reported in appendix B.3. Because a δf approach is employed, all equilibrium quantities must be prescribed, including the equilibrium Er × B flow associated with the radial electric field Er . A new interface has been implemented in GENE to reconstruct Er from the main-ion radial force-balance equation. The complete expressions, including the GENE geometrical coefficients, sign conventions, and normalization, are given in appendix B. The resulting Er profiles and their three contributions are shown in the upper panel of figure 3. When the equilibrium potential Φ 0(x) is retained, the following contribution is included explicitly in the gyrokinetic Vlasov equation, which can be written schematically as, 
+
+∂F 1σ
+
+∂t = RHS − c
+
+C(x)
+
+B0
+
+B∗∥
+
+∂xΦ0(x)
+
+
+
+∂y F1σ − qσ
+
+cm σ
+
+∂y A1∥∂v∥ F0σ
+
+
+
+. (3) The first term in brackets arises from the E × B advection of the perturbed distribution function, while the second involving ˆA1∥ arises from the parallel acceleration, and F0σ is the local background Maxwellian. The global implementation retains the radial dependence of ∂xΦ0 without linearizing the equilibrium-flow profile, as is commonly done in local flux-tube simulations. The complete derivation and normalization are reported in appendix B. In the following sections, different linear and nonlinear numerical experiments are used to assess the impact of two key mechanisms in edge turbulence: electromagnetic effects associated with finite −β [31, 32] and the equilibrium Er × B flow [33]. In figure 4(b), the profiles of βe and the normalized drift–Alfv´ en parameter bβTe = βe (qR 0/L Te )2, which provides a measure of the coupling between drift-wave and shear-Alfv´ en dynamics and, consequently, of the potential relevance of electromagnetic effects [31, 32, 34, 35], are shown for the two discharges. Despite the relatively low electron beta, βe < 1% in both regimes, bβTe > 30 in the steep-gradient region. Since electromagnetic effects are expected to become relevant for bβTe ≳ 1 [31, 32], this comparison indicates that they may play an important role in both discharges. In the following, simulations in the electrostatic limit (ES l), performed by artificially reducing βe at the centre of the radial domain to βe = 10 −5 are compared with electromagnetic (EM) simulations performed at the nominal 6IOP Publishing Journal vv (yyyy) aaaaaa Author et al            
+
+> Table 2. Global nonlinear simulation matrix. Here, ES land EM denote the electrostatic-limit and electromagnetic models, respectively. For simulations with equilibrium E×Bflow, Eext
+> r=fEEFB
+> r.
+
+Edge profile Field model Equilibrium flow fE
+
+Type-I ELM ES l without 0Type-I ELM ES l with 1.0 Type-I ELM EM without 0Type-I ELM EM with 1.0 BSE ES l without 0BSE ES l with 0.5 BSE EM without 0BSE EM with 0.5 BSE EM with 0.8 0123            
+
+> [rad/s]
+> 1e5
+> ES EM
+> 20 40 60 80 100 120
+> Toroidal mode number n
+> 8
+> 6
+> 4
+> 2
+> 024
+> [rad/s]
+> 1e5 0123
+> [rad/s]
+> 1e5
+> ES EM
+> 20 40 60 80 100 120
+> Toroidal mode number n
+> 6
+> 4
+> 2
+> 0
+> [rad/s]
+> 1e5
+
+(a) Type-I ELM (b) BSE        
+
+> Figure 5. Global linear growth rates γand real frequencies ωas functions of the toroidal mode number nfor (a) the type-I ELM discharge #97395 and (b) the BSE discharge #94442. Electrostatic-limit, ES l, and electromagnetic, EM, simulations are compared. Positive and negative real frequencies denote propagation in the ion- and electron-diamagnetic directions, respectively, according to the GENE sign convention.
+
+experimental βe to assess their impact. In addition, nonlinear simulations are performed with and without the equilibrium radial electric field Er in order to assess its impact. The equilibrium Er is written as 
+
+Eext  
+
+> r
+
+(ρtor ) = fE EFB  
+
+> r
+
+(ρtor ), (4) where EFB  
+
+> r
+
+is the complete force-balance reconstruction and fE is the imposed amplitude factor. For the type-I ELM discharge, the nominal reconstructed profile is used, corresponding to fE = 1. For the BSE discharge, the principal analysis focuses on the reduced profile fE = 0 .5, which lies within the shaded range shown in figure 3. An additional EM simulation with fE = 0 .8 is used to test the sensitivity to the Er amplitude; at this larger value, the turbulent transport is almost completely suppressed (see section 5). The simulation matrix is summarized in table 2. 
+
+4 Global linear stability and mode identification 
+
+In this section, a global gyrokinetic stability analysis is performed to characterize the modes responsible for driving transport in the two discharges. The analysis focuses on the impact of EM effects on the most unstable modes through a detailed characterization of their transport fingerprints, parity, and global radial structures. 7IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0246     
+
+> i / e
+> ES EM
+> 20 40 60 80 100 120
+
+Toroidal mode number n      
+
+> 0.2
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> De / e0.00 0.25 0.50 0.75 1.00 1.25 1.50
+> i / e
+> ES EM
+> 20 40 60 80 100 120
+> Toroidal mode number n
+> 0.0 0.1 0.2 0.3 0.4 0.5
+> De / e
+
+(a) Type-I ELM (b) BSE 
+
+Figure 6. Reduced linear transport fingerprints for (a) the type-I ELM discharge #97395 and (b) the BSE discharge #94442. The buffer-excluded ratios ⟨χi⟩ρ/⟨χe⟩ρ and ⟨De⟩ρ/⟨χe⟩ρ are formed from separately radially averaged effective transport coefficients. 20 40 60 80 100 120 
+
+Toroidal mode number n      
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> Pf
+> EM,
+> EM, A
+> ES-limit, 20 40 60 80 100 120
+
+Toroidal mode number n 
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> Pf
+> EM,
+> EM, A
+> ES-limit,
+
+(a) Type-I ELM (b) BSE 
+
+Figure 7. Field-envelope-weighted parity of ˆϕ)1 and ˆA1∥ for (a) the type-I ELM discharge #97395 and (b) the BSE discharge #94442. Values approaching unity and zero indicate even and odd parity, respectively. 
+
+4.1 Global spectra and electromagnetic response 
+
+The growth rate γ and real frequency ω of the most unstable modes are shown in figure 5 as functions of the toroidal mode number n for the two discharges, for the ES l and EM simulations. Positive and negative frequencies correspond to propagation in the ion- and electron-diamagnetic directions, respectively. To complete the mode characterization and compare their relative contributions to the different transport channels, the corresponding transport fingerprints [16] are shown in figure 6 (see appendix C for the definition). In addition, the radially averaged parity of ˆϕ1
+
+and ˆA1∥ is shown in figure 7 (see appendix C for the definition). The dominant modes are thus classified based on their frequency, transport fingerprints, and parity together with their finite −β
+
+response and radial localization. For the type-I ELM discharge, retaining EM effects destabilizes the largest-scale modes in the range 20 ≤ n ≤ 60, accompanied by an increase of the positive real frequency. The corresponding transport fingerprints have χi/χ e ≃ 1 and De/χ e ≃ 2/3, indicating that these modes are similarly effective in transporting ion and electron heat and also produce non-negligible particle transport. In addition, the parity exhibits the characteristic ballooning structure, with even ˆϕ1 and odd ˆA1∥.These properties are compatible with KBMs, in agreement with the current understanding of the transport mechanisms that regulate type-I ELMy pedestals [11] and with the previous local GK 8IOP Publishing Journal vv (yyyy) aaaaaa Author et al    
+
+> Table 3. Radial positions ρϕ, max tor of the maxima of the normalized linear modes structures shown in figure 8.
+
+#97395 #94442 
+
+n ES l EM ES l EM 15 0.932 0.932 0.951 0.944 35 0.967 0.952 0.951 0.938 50 0.957 0.951 0.959 0.940 75 0.967 0.952 0.954 0.957 105 0.967 0.960 N.A. 0.954 analyses of the same discharge [18, 19]. At smaller scales, n > 60, two branches with negative frequencies appear. Their transport fingerprints have χi/χ e ≪ 1 and De/χ e < 0, indicating transport predominantly in the electron heat channel and an inward effective particle flux. These branches are compatible with TEM and intermediate-scale ETG modes occurring at the upper end of the ion-scale spectral range retained, rather than at the full electron-scale range conventionally associated with ETG turbulence [24, 19]. A different picture would emerge from the ES l simulations. At the largest scales, 5 < n < 50, the modes have significantly lower positive frequencies, χi/χ e ≃ 3 (with larger values for individual 
+
+n), and De/χ e < 0, which are compatible with an ITG-dominated branch. At smaller scales, 
+
+n > 50, modes with negative frequencies and χi/χ e < 1 are compatible with TEM and intermediate-scale ETG modes. These branches are also present in the EM simulations, although their frequencies and transport fingerprints are modified by finite −β effects. For the BSE discharge, EM effects again destabilize the largest-scale modes, approximately over 5 < n < 50, and modify their real frequencies, which remain relatively small in magnitude and change continuously from the electron- to the ion-diamagnetic direction. As inferred from the fingerprints, this corresponds to a single hybrid branch characterized by χi/χ e ≃ 5/4 and 
+
+De/χ e ≃ 1/2, compatible with hybrid ITG–TEM modes modified by finite −β effects. In contrast to the type-I ELM discharge, no KBM destabilization is observed across the edge region considered here. The global domain includes both the maximum of αexp at ρtor ≃ 0.95 and the maximum of 
+
+bβTe at ρtor ≃ 0.96, showing that the absence of a KBM branch does not result from excluding the most strongly driven part of the pedestal. This result confirms and strengthens the previous local analyses around the pedestal top [18, 19], indicating that KBMs are not the dominant transport mechanism at the nominal profiles of this BSE discharge across the pedestal region. At smaller scales, n > 60, the BSE discharge exhibits a negative-frequency branch that is slightly stabilized by EM effects. These modes have χi/χ e ≪ 1 and De/χ e ≪ 1 and are therefore compatible with ETG modes. Also in this case, they occur at intermediate scales between ion and electron scales, with a binormal wavenumber at the radial position of maximum mode amplitude of approximately ky ρi ≃ 0.5–0 .6. As shown in figure 7, this branch also develops tearing-like features. It therefore has characteristics of tearing-parity ETG modes affected by finite −β effects, resembling the modes reported in references [36, 37]. More generally, recent experimental measurements at DIII-D have also highlighted the role of ETG-driven drift-wave turbulence and its nonlinear interaction with larger-scale edge modes during ELM suppression [38]. 
+
+4.2 Radial localization 
+
+The effect of EM physics on the global radial structures is shown in figure 8 for selected toroidal mode numbers across the linear spectra. For each mode, the normalized radial structure of ϕ1 is defined as 
+
+ϕn(ρtor ) = |⟨ ϕ1(ρtor , z ; n)⟩z |
+
+max 
+
+> ρtor
+
+|⟨ ϕ1(ρtor , z ; n)⟩z | , (5) where ⟨· · · ⟩ z denotes the Jacobian-weighted parallel average (see appendix C for definition). We note that the narrow spikes in ϕn are located at the mode-rational surfaces, where q(ρtor ) = m/n ,and result from the mode structure near surfaces with vanishing parallel wavenumber. The radial structure is particularly relevant in view of the nonlinear coupling among modes localized at different radial positions, which can affect the radial diffusivity profiles and the resulting pedestal structure. In addition, the radial positions of the mode maxima are reported in table 3 and can be compared with the pedestal structures shown in figure 1 and table 1. For the type-I ELM discharge, the largest-scale mode, n = 15, has a broad radial structure in both the ES l and EM simulations, extending over a large fraction of the simulated radial domain and therefore coupling the outer-core region to the pedestal. For n = 35–50, corresponding to the 9IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.0 0.2 0.4 0.6 0.8 1.0                   
+
+> | z|/max|  z | ES-limit
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> | z|/max|  z | EM
+> Max pedestals width
+> n= 15
+> n= 35
+> n= 50
+> n= 75
+> n= 105 0.0 0.2 0.4 0.6 0.8 1.0
+> | z|/max|  z | ES-limit
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> | z|/max|  z | EM
+> Max pedestals width
+> n= 15
+> n= 35
+> n= 50
+> n= 75
+> n= 105
+
+(a) Type-I ELM (b) BSE    
+
+> Figure 8. Normalized radial structures of the Jacobian-weighted, parallel-averaged ˆϕ)1for selected toroidal mode numbers in (a) the type-I ELM discharge #97395 and (b) the BSE discharge #94442. The upper and lower panels compare the ES land EM simulations, respectively. Each mode is normalized independently. Dotted vertical lines mark the positions of the mode maxima, the yellow regions denote the union of the fitted pedestal intervals, and the grey regions denote the numerical radial buffers.
+
+KBM-compatible branch destabilized by EM effects, the EM modes peak around ρped tor and extend across most of the pedestal. This differs from the corresponding ES l modes, which develop multi-peaked radial structures and do not exhibit the same clear localization across the pedestal. The difference between the ES l and EM structures also persists for n = 75–105: in the ES l case, these modes tend to peak towards the pedestal bottom, whereas in the EM case they are more radially localized and their maxima are shifted towards the region of stronger drive. For the BSE discharge, the largest-scale mode, n = 15, also develops a broad radial structure in both the ES l
+
+and EM simulations and does not peak clearly within the fitted pedestal region. For n = 35–50, the electromagnetic destabilization is accompanied by an inward shift of the mode-structure maxima towards the pedestal-top region, from ρtor = 0 .951–0 .959 in the ES l simulations to 
+
+ρtor = 0 .938–0 .940 in the EM simulations. At higher toroidal mode numbers, n = 75–105, corresponding to the intermediate-scale ETG branch, electromagnetic effects modify the radial extent of the structures, which become strongly localized around the steepest-gradient region. The global linear analysis therefore provides evidence that EM effects associated with finite −β are relevant to the stability and radial organization of modes over the complete range from the largest to the smaller retained scales in both discharges. In summary, the resulting linear picture is as follows: in the type-I ELMy pedestal, the low-and intermediate-n linear spectrum is dominated by a KBM-compatible electromagnetic branch extending across the full pedestal and peaking close to the maximum drive, while the higher-n
+
+TEM and intermediate-scale ETG branches are more localized around the strongest-gradient region; in the BSE edge, the low- and intermediate-n linear spectrum is dominated by hybrid ITG–TEM modes modified by finite −β effects, whose structures extend from the outer core to the pedestal and peak around the pedestal top, while the higher-n intermediate-scale ETG modes are strongly localized around the maximum-gradient region. The effect of these instabilities on the nonlinear transport is addressed in the next section. Because the focus of the present work is the edge region, and because structures whose radial extent becomes comparable to the complete simulation domain can be artificially affected by the homogeneous Dirichlet B.C., the minimum nonzero toroidal mode number retained in the nonlinear simulations is n = 5. This choice minimizes the number of modes that may be artificially influenced by the radial boundaries while retaining the largest-scale structures that can be represented consistently in the present edge domain. Simulations covering a larger radial domain from the core 10 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.88 0.90 0.92 0.94 0.96     
+
+> tor
+> 012345
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 0.1 0.2 0.3 0.4
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e
+
+(a) ES l, without E × B (b) ES l, with E × B0.88 0.90 0.92 0.94 0.96     
+
+> tor
+> 0510 15 20
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 2.5 5.0 7.5 10.0 12.5 15.0
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e
+
+(c) EM, without E × B (d) EM, with E × B
+
+Figure 9. Time-averaged radial effective transport coefficients for the type-I ELM pedestal. The four panels compare the ES l and EM simulations without and with the nominal equilibrium E × B flow. The quantities shown are the total ion heat diffusivity χtot  
+
+> i
+
+, and the electrostatic and electromagnetic contributions to the electron heat diffusivity, χES  
+
+> e
+
+and χEM  
+
+> e
+
+. Shaded bands denote the statistical uncertainty, while grey regions denote the numerical radial buffers. 
+
+Table 4. Nonlinear radially averaged diffusivity ratios. For simulations with equilibrium E × B flow, the ratios use 
+
+fE = 1 for the type-I ELM discharge and fE = 0 .5 for the BSE discharge. 
+
+Discharge Diff. Sw/o E×B 
+
+> EM /ES l
+
+Sw/ E ×B 
+
+> EM /ES l
+
+SES l  
+
+> (E×B)/(w /oE×B)
+
+SEM (E×B)/(w /o E×B)
+
+Type-I ELM χi 4.64 43 .98 0.0497 0.471 
+
+χe 10 .25 76 .62 0.0715 0.535 BSE χi 1.470 1.009 0.307 0.210 
+
+χe 1.399 0.934 0.310 0.207 to the edge would be required to capture still lower-n modes consistently and are outside the scope of this work. 
+
+5 Nonlinear turbulent transport: electromagnetic effects and equilibrium E × B flow 
+
+In this section, the turbulent transport resulting from the instabilities identified in the linear analysis is investigated by means of nonlinear global simulations. The analysis focuses on the impact of electromagnetic effects and the equilibrium E × B flow, which are known to be key elements in edge-turbulence dynamics [31, 32, 33]. 
+
+5.1 Impact of electromagnetic effects and equilibrium flow on effective diffusivities 
+
+The radial profiles of the time-averaged total effective deuterium heat diffusivity χtot  
+
+> i
+
+, the electrostatic and electromagnetic contributions to the electron heat diffusivity, χES  
+
+> e
+
+and χEM  
+
+> e
+
+, are shown in figures 9 and 10 for the type-I ELM and BSE discharges, respectively. The definitions of the effective transport coefficients are given in appendix C. For completeness, the contributions of the individual toroidal mode numbers to the ion heat transport, Qi(ρtor , n ), are reported in appendix D. To summarize the comparison quantitatively, the radially averaged diffusivity ratios are defined as 
+
+Sj 
+
+> EM /ES l
+
+(χs) = ⟨χ⟩EM ,j 
+
+⟨χ⟩ES l,j 
+
+, j ∈ { w/o E × B, w/ E × B}, (6) 11 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.88 0.90 0.92 0.94 0.96     
+
+> tor
+> 0.0 0.5 1.0 1.5 2.0 2.5 3.0
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e
+
+(a) ES l, without E × B (b) ES l, with 0 .5 · E × B0.88 0.90 0.92 0.94 0.96     
+
+> tor
+> 012345
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e0.88 0.90 0.92 0.94 0.96
+> tor
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e
+
+(c) EM, without E × B (d) EM, with 0 .5 · E × B0.88 0.90 0.92 0.94 0.96            
+
+> tor
+> 0.000 0.005 0.010 0.015 0.020 0.025 0.030
+> Effective diffusivity [m 2/s]  tot
+> i
+> ES
+> e
+> EM
+> e0.86 0.88 0.90 0.92 0.94 0.96 0.98
+> tor
+> 0510 15 20 25
+> Heat power [MW]
+> Qtot =Qi+Qe
+> Qi
+> Qe
+> Pnominal in Prad
+> ±50% sensitivity
+
+(e) EM, with 0 .8 · E × B (f) EM, with 0 .5 · E × B
+
+Figure 10. Time-averaged radial transport for the BSE edge. Panels (a)–(e) show the effective transport coefficients. The simulations without equilibrium E × B flow and with fE = 0 .5 are compared; panel (e) shows the EM sensitivity case with fE = 0 .8. Panel (f) shows the ion, electron, and total turbulent heat powers for the EM simulation with fE = 0 .5. The heat power estimate Pin − Prad (< ρ tor ) is shown and the shaded green region denotes a ±50% sensitivity range. Grey regions denote the numerical radial buffers. 
+
+and 
+
+Sm
+
+(E×B)/(w /o E×B)(χs) = ⟨χ⟩w/ E ×B,m 
+
+⟨χ⟩w/o E×B,m 
+
+, m ∈ { ES l, EM }. (7) The resulting values are reported in table 4. Focusing first on the type-I ELM discharge, in the ES l simulation, the turbulent transport driven by the linearly identified ITG, TEM, and intermediate-scale ETG branches gives χi/χ e > 1over most of the radial domain. This turbulence regime is strongly regulated by the equilibrium flow. In the region of weaker instability drive and relatively larger shearing rate, approximately 0.87 ≲ ρtor ≲ 0.92, the turbulent transport is almost completely suppressed, while the residual transport becomes localized closer to the strong-gradient region, as shown in figure 9(b). Introducing EM effects changes the radial distribution of the diffusivities and produces a strong increase in all transport channels, although by different factors. As reported in table 4, without equilibrium flow, Sw/o E×B
+
+EM /ES l ≃ 4.64 for χi, while it reaches approximately 10 .25 for χe. This difference is partly associated with the activation of the electromagnetic electron heat-transport channel χEM 
+
+e by the KBM-driven turbulence, and the resulting heat-channel ratio becomes 
+
+χi/χ e ≃ 1 over a large fraction of the edge region. Nevertheless, the explicitly electromagnetic contribution does not account for the complete transport increase: finite −β effects also strongly 12 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+modify the electrostatic contribution to the heat flux within the EM simulation. The resulting EM turbulence regime is only partially regulated by the nominal equilibrium flow. Averaged over the radial domain, χi and χe are reduced to approximately 47% and 54%, respectively, of the corresponding values without equilibrium flow. This stabilization is not radially uniform. In particular, the transport is only weakly reduced over approximately 0 .92 ≲ ρtor ≲ 0.96, corresponding to the region of maximum pressure-gradient drive, minimum |ωHB  
+
+> E×B
+
+|, and radial localization of the linearly identified KBM modes. The electromagnetic transport driven by this branch is therefore comparatively resilient to the equilibrium flow in the strongly driven pedestal region. The very large values Sw/ E ×B 
+
+> EM /ES l
+
+≃ 43 .98 for χi and 76 .62 for χe result from the different response of the ES l and EM simulations to the equilibrium flow. Indeed, in the ES l case, the equilibrium flow strongly reduces χi and χe, whereas the EM turbulence regime is less sensitive to it. For the BSE discharge, the ES l turbulent transport driven by the linearly identified hybrid ITG–TEM branch produces χi/χ e ≃ 1 over most of the radial domain. This turbulence regime is strongly suppressed by the reconstructed equilibrium flow. Sensitivity tests were therefore performed by varying the amplitude of the Er profile within the associated uncertainty. The principal comparison uses fE = 0 .5, for which finite turbulent transport is retained. As shown in figure 10(b), introducing this reduced-amplitude equilibrium flow strongly modifies the radial diffusivity profiles and reduces both χi and χe by approximately the same factor. In particular, 
+
+SES l  
+
+> (E×B)/(w /oE×B)
+
+≃ 0.307 for χi and 0 .310 for χe, corresponding to an average reduction by approximately a factor of three in both heat channels. Introducing EM effects in the BSE case produces a milder modification of the radial diffusivity profiles than in the type-I ELM case. Without equilibrium flow, χi and χe increase by approximately 47% and 40%, respectively, while the explicitly electromagnetic contribution χEM 
+
+> e
+
+remains negligible over most of the radial domain. The resulting turbulence is therefore predominantly electrostatic, but modified by finite −β effects. In particular, finite −β effects modify the magnitude and radial distribution of the electrostatic flux without reaching the KBM-driven transport regime found in the type-I ELM pedestal. When the reduced equilibrium flow, fE = 0 .5, is included in the BSE EM simulation, both heat-transport channels are reduced by approximately a factor of five, with 
+
+SEM (E×B)/(w /o E×B) ≃ 0.210 for χi and 0 .207 for χe. At fixed equilibrium flow, the diffusivity ratios are then close to 1, with Sw/ E ×B 
+
+> EM /ES l
+
+≃ 1.009 for χi and 0 .934 for χe. Thus, although finite −β effects increase transport without equilibrium flow by approximately 40–47%, the combination of finite −β
+
+effects and equilibrium flow yields similar radially averaged heat transport in the ES l and EM simulations at fE = 0 .5. At the larger amplitude, fE = 0 .8, the BSE turbulent transport is almost completely suppressed, as shown in figure 10(e). The radial–spectral decomposition in appendix D shows that the low-n hybrid ITG–TEM contribution is strongly stabilized and that only a small residual contribution from modes with n ≳ 50 survives. This residual transport peaks over approximately 0.93 ≲ ρtor ≲ 0.97, corresponding to the radial region in which the intermediate-scale ETG branch was found in the linear analysis. The comparison between fE = 0 .5 and fE = 0 .8 therefore demonstrates the strong sensitivity of the two-species BSE turbulent transport to the amplitude of the equilibrium flow. Finally, the total turbulent heat power Qtot = Qi + Qe for the BSE EM simulation with 
+
+fE = 0 .5 is compared with the experimental heat power, estimated as P nominal in − Prad , where 
+
+P nominal in is the nominal input power and Prad is the radiated power. Although a strict power-balance comparison is not attempted, the simulated heat power reaches approximately 8–9 MW in the main transport-carrying region and is therefore of the same order as the reference range. The main nonlinear results can be summarized as follows. The steep pre-type-I ELM pedestal is dominated by an electromagnetic turbulence regime with χi/χ e ≃ 1, for which the equilibrium flow is comparatively ineffective in the most strongly driven region. By contrast, the BSE edge is regulated by a predominantly electrostatic turbulence regime driven by hybrid ITG–TEM modes. Finite −β effects modify its radial diffusivity profiles, and the equilibrium flow strongly reduces its transport. In both regimes, the combination of EM effects and the radially varying equilibrium flow is essential for determining not only the magnitude of transport, but also its radial distribution. In contrast to previous analyses of JET pedestals in which MTMs were found to be a dominant electron heat-transport mechanism [15, 16], no dominant MTM branch is identified in the present two discharges. 13 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0 10 20 30 40 50                
+
+> (x/s)
+> 0.2
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> C( x)
+> w/o Er, ES w/o Er, EM w/ Er, ES w/ Er, EM 010 20 30 40 50
+> (x/s)
+> 0.2
+> 0.0 0.2 0.4 0.6 0.8 1.0 1.2
+> C( x)
+> w/o Er, ES w/o Er, EM w/ Er, ES w/ Er, EM
+
+(a) Type-I ELM (b) BSE         
+
+> Figure 11. Radial autocorrelation of the nonlinear ion heat-flux fluctuations for (a) the type-I ELM and (b) the BSE. The ES land EM simulations without and with the equilibrium E×Bflow are compared. The horizontal dashed line corresponds to C= 1 /e .
+
+5.2 Radial turbulence organization and zonal-flow response 
+
+To shed light on the differences in the nonlinear transport response, the radial organization of the resulting turbulence regimes is characterized. The complete ion heat-transport distributions 
+
+Qi(ρtor , n ) are reported in appendix D. These maps show that EM effects and equilibrium flow modify not only the overall transport amplitude, but also the dominant toroidal mode numbers, radial localization, and radial extent of the transport. In the type-I ELM case, the EM simulations retain broad transport over the pedestal and strong contributions from low and intermediate n,whereas in the BSE case the equilibrium flow reduces the low-n contribution and reorganizes the residual transport towards more localized radial regions. The radial organization is quantified using the autocorrelation of the ion heat-flux fluctuations 
+
+Qi(x, t ) as a proxy for the turbulent structures. The signal is standardized independently at each radius according to 
+
+q(t, x ) = Qi(t, x ) − ⟨ Qi(t, x )⟩t
+
+σt[Qi(t, x )] , (8) and the radial correlation is defined as 
+
+C(∆ xk) = ⟨q(t, x i)q(t, x i+k)⟩t,i , ∆xk = k∆x. (9) Starting from this quantity, the integral radial correlation length is defined as 
+
+λint =
+
+Z ∆x0
+
+> 0
+
+C(∆ x) d∆ x, (10) where ∆ x0 is the first zero crossing of C(∆ x), or the largest retained radial lag if no zero crossing occurs. The corresponding results are shown in figure 11 and summarized in table 5. For the type-I ELM discharge, the ES l and EM simulations without equilibrium flow develop turbulent structures with large radial coherence across the domain, with λint = 22 .43 ρs and 21 .65 ρs, respectively. Introducing the nominal equilibrium flow produces a strong reduction of the radial coherence in both field models, yielding λint = 6 .16 ρs in the ES l simulation, and 8 .52 ρs in the EM simulation, consistently with the shearing apart of radially extended turbulent structures. In the EM simulation with equilibrium flow, despite the strongly reduced time-averaged radial coherence, the resulting effective diffusivities remain distributed over a relatively broad radial domain, as shown in figure 9(d). This differs from the ES l case, for which the reduction in radial coherence is also reflected in the much stronger radial localization of the residual diffusivities shown in figure 9(b). A different trend is observed for the BSE discharge. In the absence of equilibrium flow, the ES l
+
+and EM simulations develop turbulent structures with significantly different radial coherence: λint 
+
+increases from 9 .41 ρs in the ES l case to 17 .31 ρs in the EM case, i.e. by almost a factor of 2. Introducing the equilibrium flow modifies the radial correlation less abruptly than in the type-I ELM turbulence. In the ES l simulation, λint remains almost unchanged, decreasing only from 9.41 ρs to 9 .35 ρs, whereas in the EM simulation it decreases from 17 .31 ρs to 15 .31 ρs. Therefore, in the BSE case the main separation of the radial-correlation lengths is associated with EM effects rather than with the equilibrium flow. 14 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 10                 
+
+> 5
+> 0510
+> Ezonal
+> r [kV/m]
+> w/o Er, ES w/o Er, EM w/ Er, ES w/ Er, EM
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 3
+> 2
+> 1
+> 0123
+> zonal
+> E [rad/s]
+> 1e6 15
+> 10
+> 5
+> 0510
+> Ezonal
+> r [kV/m]
+> w/o Er, ES w/o Er, EM w/ Er, ES w/ Er, EM
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 3
+> 2
+> 1
+> 0123
+> zonal
+> E [rad/s]
+> 1e6
+
+(a) Type-I ELM (b) BSE 
+
+Figure 12. Turbulence-generated zonal radial electric field and zonal E × B shearing rate for (a) the type-I ELM and (b) the BSE. The ES l and EM simulations without and with the equilibrium flow are compared. The zonal quantities contain only the turbulence-generated axisymmetric contribution and are distinct from the equilibrium field. Grey regions denote the numerical radial buffers. 
+
+These results quantitatively demonstrate a non-trivial modification of the turbulence organization by the interplay between EM effects and the equilibrium E × B flow, with a response that depends on the edge turbulence regime. Finally, to investigate the modification of turbulence self-regulation by zonal flows [39], and their role in the saturation of the two turbulence regimes, the zonal radial electric field and zonal shearing rate are shown in figure 12. They are defined as 
+
+EZF  
+
+> r
+
+= − ∂ϕ 0
+
+∂x , vZF  
+
+> E
+
+= − EZF 
+
+> r
+
+Cxy 
+
+, ωZF  
+
+> E
+
+= − ∂v ZF 
+
+> E
+
+∂x , (11) where ϕ0(t, x ) = ⟨ϕ(t, x, k y = 0 , z )⟩z is the flux-surface-averaged zonal potential, ⟨· · · ⟩ z is the Jacobian-weighted parallel average (see appendix C), and Cxy is a GENE geometrical factor (see appendix B). In addition, table 5 reports reduced metrics characterizing the zonal-shear amplitude and temporal autocorrelation, which are relevant to its effectiveness in regulating turbulence [40, 41]. Defining 
+
+ωE (x) = ωZF  
+
+> E
+
+(t, x ) t , ω′ 
+
+> E
+
+(t, x ) = ωZF  
+
+> E
+
+(t, x ) − ωE (x), (12) the local temporal autocorrelation is 
+
+CE (x, τ ) = 
+
+X
+
+> t
+
+ω′ 
+
+> E
+
+(t, x )ω′ 
+
+> E
+
+(t + τ, x )
+
+X
+
+> t
+
+[ω′ 
+
+> E
+
+(t, x )] 2 . (13) The global RMS zonal shearing rate, coherence time, and shearing Kubo number reported in table 5 are defined as 
+
+ωZF ,rms =
+
+h
+
+[ωZF  
+
+> E
+
+(t, x )] 2 
+
+> tx
+
+i1/2
+
+, (14) 
+
+CE (τ ) = ⟨CE (x, τ )⟩x , (15) 
+
+τC = min {τ > 0 : CE (τ ) = e−1}, (16) 
+
+KZF = ωZF ,rms τC . (17) Here, the brackets ⟨· · · ⟩ x denote a buffer-excluded radial average. The reduced value KZF combines the total RMS zonal-shear amplitude with the coherence time of its fluctuating component and is used as a comparative persistence diagnostic. 15 IOP Publishing Journal vv (yyyy) aaaaaa Author et al          
+
+> Table 5. Diagnostics for nonlinear turbulence organization. λint is the integral radial correlation length of the ion heat-flux fluctuations in units of ρs,ωSI ZF ,rms is the global RMS zonal shearing rate, and shearing Kubo number
+> KZF =ωZF ,rms τCis the dimensionless zonal-shear persistence parameter.
+
+Edge profile Model E × B flow λint ωSI ZF ,rms KZF 
+
+Type-I ELM ES l without 22.43 3.00 × 10 5 2.63 Type-I ELM EM without 21.65 2.91 × 10 5 0.62 Type-I ELM ES l with 6.16 4.28 × 10 5 6.93 Type-I ELM EM with 8.52 2.63 × 10 5 0.65 BSE ES l without 9.41 9.61 × 10 5 7.10 BSE EM without 17.31 6.10 × 10 5 2.66 BSE ES l with 9.35 1.44 × 10 6 15.65 BSE EM with 15.31 1.26 × 10 6 29.21 For the type-I ELM discharge without equilibrium flow, the ES l and EM simulations develop significantly different radial structures of EZF  
+
+> r
+
+. In the EM case, the zonal field reaches large amplitudes in the radial region corresponding to the strongest KBM, although the RMS zonal shearing rates are similar: ωSI ZF ,rms = 3 .00 × 10 5 rad s −1 in the ES l simulation and 2.91 × 10 5 rad s −1 in the EM simulation. The main difference concerns the temporal coherence: 
+
+KZF decreases from 2 .63 in the ES l case to 0 .62 in the EM case. This reduced persistence accompanies the strong increase in the effective diffusivities produced by electromagnetic effects. Introducing the equilibrium flow into the type-I ELM ES l simulation reduces the amplitude of 
+
+EZF  
+
+> r
+
+, consistently with the reduction of the turbulence that drives the zonal potential. Nevertheless, the corresponding RMS zonal shearing rate increases from 3 .00 × 10 5 to 4 .28 × 10 5 rad s −1, while 
+
+KZF increases from 2 .63 to 6 .93. This response is consistent with a positive feedback between the equilibrium flow and the turbulence-generated zonal shear in the ES l regime. By contrast, in the EM turbulence regime driven by the KBM branch, the equilibrium flow has only a weak effect: 
+
+ωSI ZF ,rms changes from 2 .91 × 10 5 to 2 .63 × 10 5 rad s −1, and KZF remains close to 0 .6. The zonal shear therefore remains substantially less persistent than in the corresponding ES l simulation. In the BSE simulations, the zonal structures extend across the whole radial domain, in contrast to the stronger localization towards the steep-gradient region observed in the type-I ELM case. Without equilibrium flow, the ES l and EM simulations develop zonal flows with similar large-scale radial shapes but different shearing-rate patterns. Electromagnetic effects increase the radial size of the shearing structures while reducing their amplitude: ωSI ZF ,rms decreases from 9 .61 × 10 5 to 6.10 × 10 5 rad s −1, corresponding to a reduction of approximately 37%. At the same time, the temporal coherence decreases by approximately a factor of 1 .7, and KZF decreases by more than a factor of 2. These results indicate less persistent zonal-flow regulation in the EM simulation than in the corresponding ES l.Introducing the equilibrium flow into the BSE ES l simulation again reduces the amplitude of the zonal Er structures while increasing the associated shearing rate from 9 .61 × 10 5 to 1.44 × 10 6 rad s −1. The persistence measure increases from KZF = 7 .10 to 15 .65, again indicating a positive feedback between the equilibrium flow and turbulence self-regulation in the ES l regime. A different response is obtained in the BSE EM simulation. Relative to the corresponding case without equilibrium flow, the RMS zonal shearing rate approximately doubles, while its temporal coherence also increases. Consequently, KZF rises by approximately one order of magnitude. The resulting picture therefore suggests that the interplay between finite −β effects and the equilibrium 
+
+E × B flow strongly modifies the nonlinear self-regulation mechanisms in the BSE turbulence regime. A direct attribution of these changes to a specific zonal-flow generation or damping mechanism is not possible from the present diagnostics alone. In particular, demonstrating electromagnetic depletion or enhancement of zonal flows would require a direct balance of Reynolds and Maxwell stresses, together with the neoclassical, parallel-streaming, and trapping contributions to the zonal-flow evolution equation. Such an analysis is left for future work. Finally, the total axisymmetric radial electric field resulting from the simulations with equilibrium flow is shown in figure 13. Because the equilibrium field is stationary, its time average is 
+
+Etot  
+
+> r
+
+(ρtor , t ) t = Eext  
+
+> r
+
+(ρtor ) + EZF  
+
+> r
+
+(ρtor , t ) t . (18) For the type-I ELM discharge, ⟨Etot  
+
+> r
+
+⟩t is only weakly modified relative to the equilibrium field in the ES l simulation. In the EM simulation, the stronger turbulence-generated zonal field reduces the amplitude of the Er over part of the domain and therefore locally opposes it. The resulting total 16 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.88 0.90 0.92 0.94 0.96          
+
+> tor
+> 10
+> 010 20
+> Etot
+> r t [kV/m]
+> 0.88 0.90 0.92 0.94 0.96
+> tor
+> 10
+> 010 20 30
+> imposed Er, 0 Etot
+> rt, ES limit Etot
+> rt, EM
+
+(a) Type-I ELM (b) BSE          
+
+> Figure 13. Time-averaged total axisymmetric radial electric field for (a) the type-I ELM and (b) the BSE. Solid curves show the sum of the equilibrium Erand the time-averaged turbulence-generated zonal field for the ES land EM simulations. Dashed curves show the equilibrium Eext
+> r=fEEFB
+> r. Grey regions denote the numerical radial buffers.
+
+field is also radially shifted and does not develop the same clear well within the considered domain. For the BSE discharge, the zonal contribution produces a weaker modification of the large-scale equilibrium Er profile but introduces additional staircase-like radial structures that differ between the ES l and EM simulations. Therefore, the time-averaged zonal field locally reinforces or opposes the equilibrium Er and introduces additional radial structure into the total axisymmetric Er .
+
+6 Discussion and conclusions 
+
+The turbulent transport mechanisms in the edge of JET plasmas with the Be wall and W divertor, featuring different ELM dynamics and pedestal structures, have been investigated by means of global linear and nonlinear gyrokinetic simulations. Through a direct comparison, we have identified the different roles played by finite −β effects and the equilibrium E × B flow, which may contribute to the experimentally observed differences between the two regimes. At low-n, turbulence in the type-I ELM regime is driven by a KBM branch destabilized at the nominal plasma β, whereas the same spectral range in the BSE case is dominated by hybrid ITG–TEM modes destabilized and modified by finite −β effects. These results are consistent with the established role of pressure-gradient-driven ballooning transport in conventional type-I ELM pedestals [11, 1] and identify a different transport mechanism in the BSE edge. The resulting linear picture is also consistent with previous local simulations of pedestal-top turbulence, which showed that the BSE profiles remain below the KBM threshold because of their lower pressure and 
+
+β [18, 19]. The difference persists at intermediate ion–electron scales, 70 < n < 120, where TEM and intermediate-scale ETG branches are found in the type-I ELM case, whereas modes compatible with ETGs and exhibiting mixed parity appear in the BSE case. In contrast to previous gyrokinetic studies of JET pedestals [15, 16], MTMs are not found to be dominant. In both discharges, EM effects modify the growth rates and frequencies, transport fingerprints, and radial mode structures, supporting their relevance beyond the destabilization of the KBM branch. Consistently with the linear picture, EM effects produce different nonlinear turbulence regimes in the two discharges. In the type-I ELM case, a strong transport enhancement associated with KBM-driven turbulence is obtained, with a finite magnetic-flutter contribution to the electron heat transport. In the BSE regime, EM effects instead produce a moderate transport increase without activating another dominant transport channel. The relevance of EM effects is consistent with previous studies of edge turbulence [31, 32], since both discharges reach bβTe = βe(qR/L Te )2 > 1 in the steep-gradient region. The effectiveness of the equilibrium E × B flow as a turbulence-suppression mechanism [23, 33] is found to depend on the EM character of the turbulence, while generally modifying the radial diffusivity profiles. In the weakly electromagnetic BSE regime, similarly to the ES l case, a sufficiently large equilibrium E × B flow strongly suppresses the ion-scale turbulence, leaving only a weak residual contribution associated mainly 17 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+with the intermediate-scale ETG branch. In the type-I ELM case, by contrast, a clear separation appears between the EM and ES l simulations: the KBM-driven turbulence is only weakly stabilized and maintains strong transport across the pedestal, with χi ≃ χe. This change in the transport response when the KBM branch is accessed supports pressure-gradient-driven electromagnetic turbulence as a candidate mechanism for regulating the type-I ELM pedestal. Concerning the saturation physics, the analysis of the interplay between zonal-flow self-regulation and the equilibrium E × B flow reveals complex dynamics [39, 40]. In the type-I ELM regime, the zonal-flow response is more sensitive to the KBM-compatible turbulence than to the equilibrium flow, highlighting the relevance of turbulence self-regulation to saturation. A more complex picture emerges for the BSE regime, where the simultaneous presence of EM effects and equilibrium E × B flow produces a spatio-temporal reorganization of the zonal flows that increases their combined amplitude and persistence. Further analysis of the physical origin of these differences, including Reynolds- and Maxwell-stress and nonlinear free-energy-transfer diagnostics, is required. Compared with the previous local analysis at the BSE pedestal top [19], a different balance between EM and equilibrium-flow stabilization is found. This raises questions concerning the applicability of the local approximation in the steep-gradient region, although the difference cannot be attributed uniquely to radial non-locality because the local and global simulations also differ in their equilibrium flow implementation, species content, sources, and boundary conditions. The absolute turbulent heat power obtained for the BSE EM simulation with fE = 0 .5 is of the same order as the estimated available power. Although this does not constitute a quantitative power-balance validation, it supports the physical relevance of the simulated transport levels. For the type-I ELM discharge, the profiles represent the high-gradient state immediately before an ELM crash; the strong simulated transport is therefore interpreted as the response of a highly unstable pre-ELM pedestal. The simulation results are thus physically relevant for interpreting the observed pedestal structures. In the type-I ELM regime, the dominant KBM-driven turbulence is not readily stabilized by the equilibrium E × B flow and produces χi ≃ χe across the fully developed pedestal. It may therefore contribute to limiting both the Ti and Te pedestal profiles before the type-I ELM is triggered. At the same time, the pre-ELM pedestal approaches the peeling–ballooning stability boundary, providing the conventional mechanism for the type-I ELM crash [10, 3]. In the BSE regime, a different picture emerges: the retained ion-scale turbulence remains below the KBM threshold and is efficiently stabilized by the equilibrium E × B flow. Since the retained ion and electron heat-transport channels are reduced by similar relative factors, their response alone does not explain pi/p e > 1. Additional electron heat transport from the unresolved electron-scale ETG turbulence [19] could limit pe and would therefore be consistent with sustaining 
+
+pi/p e > 1. This condition is favored by the simultaneous reduction in density, which lowers β, and the increase in Ti without a correspondingly strong normalized ion-temperature gradient. The strong sensitivity to the equilibrium E × B flow also implies that, if the BSE pedestal were regulated only by the two-species ion-scale mechanisms retained here, the ion-scale transport would not provide a sufficient limit to continued profile growth. This raises the question of which additional mechanisms saturate the pedestal evolution and whether they are connected to the small-ELM dynamics, whose onset is not explained by the ideal peeling–ballooning and local ideal-ballooning stability analyses of the nominal BSE profiles [6]. One possible contribution arises from kinetic impurities, which are not negligible in the BSE plasma and were previously found to modify the local linear spectrum [18, 19]. A second contribution may arise from complete electron-scale coverage and ion–electron cross-scale coupling, which could modify the saturation physics and provide additional transport channels that survive the nominal equilibrium E × B flow. ETG turbulence has indeed been found to produce significant electron heat transport in JET-ILW pedestals and in the previous local analysis of the BSE pedestal top [17, 19]. Global multispecies and multiscale simulations are therefore required to address these open questions. In conclusion, the present global analysis identifies two distinct turbulent transport regimes in the JET edge. The pre-type-I ELM pedestal develops KBM-driven electromagnetic turbulence that remains comparatively resilient to the equilibrium E × B flow, whereas the BSE edge remains below the KBM threshold and is dominated by finite −β-modified drift-wave turbulence that is strongly regulated by the equilibrium flow. These results show that finite −β effects remain relevant below KBM onset and that the effectiveness of equilibrium-flow stabilization depends on the underlying turbulence regime. These elements should be retained in reduced models of edge transport, together with the radial variation and localization of the turbulent response. 18 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+Acknowledgments 
+
+The first author would like to thank C. Angioni, G. Dif-Pradalier, X. Garbet, G. Lo-Cascio, and participants to TTF US–EU 2026 for discussions. Simulations have been performed on Pitagora EUROfusion HPC hosted at Cineca. This work has been carried out within the framework of the EUROfusion Consortium, funded by the European Union via the Euratom Research and Training Programme (Grant Agreement No 101052200 - EUROfusion). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Commission. Neither the European Union nor the European Commission can be held responsible for them. The first author also acknowledges the use of the Chat-AI service provided by the Gesellschaft f¨ ur wissenschaftliche Datenverarbeitung mbH G¨ ottingen (GWDG), through which OpenAI’s ChatGPT model was used for coding and text draft assistance. 
+
+Data availability 
+
+The data supporting the findings of this study are available from the corresponding author upon reasonable request. 
+
+A Pedestal fits and profile definitions 
+
+The pedestal profiles are characterized using the five-parameter modified-hyperbolic-tangent function mtanh( ρtor ) = h1 − h0
+
+2
+
+ (1 + sx )ex − e−x
+
+ex + e−x + 1 
+
+
+
++ h0, (19) where 
+
+x = p − ρtor 
+
+w/ 2 . (20) Here h1 is the pedestal height, h0 is the outer-profile offset, p is the modified-hyperbolic-tangent centre parameter, w is the fitted pedestal width, and s is related to the inner-profile slope. Since the fits are performed using ρtor as the radial coordinate, the widths are expressed in ∆ ρtor . The interval [ p − w/ 2, p + w/ 2] is used to indicate the radial region associated with the fitted pedestal width. The pedestal position is defined as the location of the maximum absolute gradient of the fitted profile 
+
+ρped tor = arg max 
+
+> ρtor
+
+d(mtanh) dρtor 
+
+. (21) The pedestal-top position ρtop tor is defined as the radial position corresponding to the pedestal height 
+
+h1 obtained from the fit, following the definition adopted for the JET pedestal database [42]. The fitted values of h1, w, ρped tor , and ρtop tor are reported in table 1. 
+
+B GENE code extension and numerical setup 
+
+B.1 Reconstruction of the equilibrium radial electric field 
+
+The equilibrium radial electric field is reconstructed from the radial projection of the force-balance equation for the main-ion species, 
+
+n0iqi (E0 + V i × B0) − ∇ p0i = 0 . (22) The straight-field-line coordinate system is (Ψ , θ, φ ), where Ψ is the poloidal magnetic flux, θ is the poloidal angle, and φ is the toroidal angle. The field-aligned GENE coordinates are defined as 
+
+x = Cx(Ψ) + x0, y = Cy
+
+ σIp qθ − φ , z = θ, (23) and the equilibrium magnetic field can be written as 
+
+B0 = ∇Ψ × ∇  σIp qθ − φ = C(x)∇x × ∇ y, (24) where 
+
+C(x) = Cxy (x) = 1
+
+Cy
+
+ dCx
+
+dΨ 
+
+−1
+
+, C−1 
+
+> xy
+
+= Cy
+
+dCx
+
+dΨ . (25) The equilibrium electric field and the main-ion pressure gradient are 
+
+E0 = −∇ Φ0(Ψ) , ∇p0i = ∂p 0i
+
+∂Ψ ∇Ψ. (26) 19 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+Expanding the magnetic field and main-ion velocity in their poloidal and toroidal components gives 
+
+B0 = σIp |Bθ |eθ + σBt |Bφ|eφ, V i = σVp |V θi |eθ + σΩ|V φi |eφ. (27) The resulting radial force-balance equation is 
+
+− ∂Φ0
+
+∂Ψ = 1
+
+n0iqi
+
+∂p 0i
+
+∂Ψ −
+
+
+
+σVp σBt |V θi | |B · ∇ φ||B · ∇ θ| − σΩσIp |V φi |
+
+
+
+. (28) Transforming the radial derivative from Ψ to the GENE coordinate x yields 
+
+Er = −∂xΦ0(x) = ∂xp0i(x)
+
+n0iqi
+
+−
+
+ dx
+
+dΨ 
+
+−1 
+
+σVp σBt |V θi | |B · ∇ φ||B · ∇ θ| − σΩσIp |V φi |
+
+
+
+. (29) The contravariant velocity components V θi = V i · ∇ θ and V φi = V i · ∇ φ correspond to the poloidal and toroidal angular frequencies, respectively. The sign convention is such that positive toroidal rotation corresponds to clockwise rotation when viewed from above, while positive poloidal rotation corresponds to counter-clockwise rotation in the poloidal plane. In the implementation used here, the complete force-balance field is decomposed as 
+
+EFB  
+
+> r
+
+= Ediam  
+
+> r
+
++ EΩφ 
+
+> r
+
++ Evθ 
+
+> r
+
+, (30) where the three contributions in dimensional units are 
+
+Ediam  
+
+> r
+
+= − ωni + ωTi
+
+Cxy 
+
+TiTi, prof 
+
+Zi
+
+10 3Tref 
+
+Lref 
+
+, (31) 
+
+EΩφ 
+
+> r
+
+= Cy Bref Lref Ωφi , (32) 
+
+Evθ 
+
+> r
+
+= − σBφ Cy Bref Lref 
+
+|F |⟨R2⟩FS 
+
+Uθi . (33) Here, ωni and ωTi are the logarithmic gradients, Ti and Ti, prof are the reference and radially varying main-ion temperature factors in GENE, Zi is the main-ion charge, Cy and Cxy are the GENE coordinate factors, F = RB φ is the diamagnetic function, R2 
+
+> FS
+
+is the flux-surface-averaged squared major radius, Ω φi is the toroidal angular rotation frequency, and Uθi 
+
+is the neoclassical poloidal-flow quantity calculated with NCLASS [22]. Equations (31)–(33) are the expressions used to calculate the three contributions shown in figure 3. The radial electric field is normalized in GENE according to 
+
+bEFB  
+
+> r
+
+= EFB 
+
+> r
+
+Lref 
+
+10 3Tref 
+
+= −∂bx bΦ0. (34) The field imposed in a given simulation is 
+
+Eext  
+
+> r
+
+(ρtor ) = fE EFB  
+
+> r
+
+(ρtor ), (35) where the values of fE are listed in table 2. 
+
+B.2 Explicit inclusion of equilibrium E × B advection 
+
+The equilibrium electrostatic potential Φ 0(x) is included in the gyrocentre equations as an additional term in the fluctuating generalized potential 
+
+ξ1 = ϕ1 − v∥
+
+c A1∥. (36) The full gyrocentre distribution function is then separated into a stationary local Maxwellian equilibrium F0σ and a time-dependent perturbed contribution F1σ ,
+
+Fσ = F0σ + F1σ , F1σ
+
+F0σ
+
+∼ ϵδ ≪ 1. (37) After applying this δf splitting, additional terms in the gyrokinetic Vlasov equation describing the advection by the equilibrium E × B velocity are thus obtained, in dimensional GENE coordinates, 
+
+c
+
+C(x)
+
+B0
+
+B∗∥
+
+∂xΦ0(x)
+
+
+
+∂y F1σ − qσ
+
+cm σ
+
+∂y A1∥∂v∥ F0σ
+
+
+
+. (38) 20 IOP Publishing Journal vv (yyyy) aaaaaa Author et al                
+
+> Table 6. Production run numerical parameters of the global nonlinear simulations. All simulations use 0.86 ≤ρtor ≤0.98, 10% lower and upper radial buffers, and the nonzero toroidal mode number range 5 ≤n≤235. Here nkyis the number of retained non-negative binormal Fourier modes, and cK,T and cK,n are the heat- and particle-source coefficients, respectively.
+
+Edge profile Model Flow nx nky nz nv∥ nμ (cK,T , c K,n )Type-I ELM ES l without 512 48 64 48 24 (0 .10 , 0.05) Type-I ELM ES l with 512 48 64 48 24 (0 .10 , 0.05) Type-I ELM EM without 512 48 64 48 24 (0 .10 , 0.05) Type-I ELM EM with 512 48 64 48 24 (0 .10 , 0.05) BSE ES l without 512 48 64 48 24 (0 .05 , 0.05) BSE ES l with 512 48 64 48 24 (0 .05 , 0.05) BSE EM without 512 48 64 48 24 (0 .05 , 0.05) BSE EM with 512 48 64 48 24 (0 .05 , 0.05) Using the standard GENE normalization, these terms become 1
+
+bC
+
+bB0
+
+bB∗∥
+
+∂bx bΦ0
+
+
+
+∂by bF1σ − bqσ
+
+bmσ bvT σ (x0) ∂by bA1∥∂bv∥
+
+bF0σ
+
+
+
+. (39) The first term in brackets represents the binormal advection of the perturbed distribution function by the equilibrium E × B velocity. The second is the associated electromagnetic contribution involving A1∥. The complete radial profile of ∂xΦ0 is retained in the global simulations. In the present implementation, the gyroaverage of the equilibrium potential is neglected, so that Φ 0,rather than Φ 0, enters the equilibrium-flow terms. The extension to a gyroaveraged equilibrium 
+
+E × B flow and its impact will be addressed in future work. 
+
+B.3 Numerical setup 
+
+The global nonlinear simulations cover the radial domain 0 .86 ≤ ρtor ≤ 0.98, with buffer regions occupying 10% of the domain at each boundary. The retained nonzero toroidal mode number range is 5 ≤ n ≤ 235. The production-run phase-space resolutions and Krook-source coefficients are summarized in table 6. The additional BSE EM sensitivity run with fE = 0 .8 uses the same numerical resolution and Krook-source coefficients as the BSE EM run with fE = 0 .5. In GENE normalized units, the radial box sizes are lx = 86 .58 ρs and 84 .08 ρs for the type-I ELM and BSE cases, respectively, giving ∆ x = lx/n x ≃ 0.169 ρs and 0 .164 ρs.The block-structured velocity grid uses 8 blocks radially. Within each block, the reference quantities defining ( v∥, μ ) are rescaled so that an equivalent local flux-tube velocity-space domain and resolution are retained despite the radial variation of temperature. The GENE parameter 
+
+vsp std , which controls the velocity-domain extent, was varied over 3 .5, and 5 .0; the production simulations use vsp std = 5 .0 to ensure sufficiently large velocity-space domains. The resulting resolution ( nv∥ , n μ) = (48 , 24) is comparable to a well-resolved flux-tube velocity grid in each radial block. Additional sensitivity tests varied the minimum retained toroidal mode number between 
+
+nmin = 5 and 10, the Krook-source strengths, and the radial-buffer widths. For the type-I ELM simulations, the source coefficients were initially ( cK,T , c K,n ) = (0 .05 , 0.05); the heat-source coefficient was increased to the production value (0 .10 , 0.05) to limit excessive relaxation of the input profiles. These tests were used to select the production parameters reported in table 6. 
+
+C Diagnostics: effective diffusivities, transport fingerprints, and mode parity 
+
+C.1 Parallel average 
+
+For a field F(ρtor , z ), the Jacobian-weighted parallel average is defined as 
+
+⟨F⟩ z =
+
+X
+
+> z
+
+J (ρtor , z )F(ρtor , z )
+
+X
+
+> z
+
+J (ρtor , z ) , (40) where J is the Jacobian of the GENE field-aligned coordinate system. 21 IOP Publishing Journal vv (yyyy) aaaaaa Author et al  
+
+> Table 7. Properties used in the identification of microinstabilities. The real-frequency sign is positive or negative for propagation in the ion- or electron-diamagnetic direction, respectively. The transport fingerprint ratios are adapted from ref. [16].
+
+Mode Scale Main drive sgn( ω) χi/χ e De/χ e
+
+KBM ky ρi ∼ 0.1 L−1 
+
+> p
+
+, β e > 0 ∼ 1 ∼ 2/3MTM ky ρi ∼ 0.1 L−1 
+
+> Te
+
+, β e < 0 ∼ 0 ∼ 0ITG 0.1 < k y ρi ≲ 1 L−1 
+
+> Ti
+
+> 0 ≳ 1 −0.2–1 TEM ky ρi ≳ 0.1 L−1 
+
+> Te
+
+, L −1 
+
+> ne
+
+< 0 O(1) −0.2–1 ETG ky ρi ≳ 1 L−1 
+
+> Te
+
+< 0 ∼ 0 ∼ 0
+
+C.2 Effective diffusivities 
+
+The nonlinear turbulent particle and heat transport is characterized using effective diffusivity coefficients. Defining the logarithmic density and temperature gradients as 
+
+ωn,s = − d ln ns
+
+dr , ωT,s = − d ln Ts
+
+dr , (41) the effective particle and heat diffusivities are 
+
+Dcs(t, r ) = Γcs(t, r )
+
+ns(t, r )ωn,s (t, r ) ⟨grr ⟩FS 
+
+, χcs(t, r ) = Qcs(t, r )
+
+ns(t, r )Ts(t, r )ωT,s (t, r ) ⟨grr ⟩FS 
+
+, (42) where grr = |∇ r|2 and c ∈ { ES , EM } denotes the electrostatic and explicitly electromagnetic flux contributions. At a fixed denominator, the total coefficients are 
+
+Dtot  
+
+> s
+
+= DES  
+
+> s
+
++ DEM  
+
+> s
+
+, χtot  
+
+> s
+
+= χES  
+
+> s
+
++ χEM  
+
+> s
+
+. (43) These quantities are effective coefficients and do not provide a decomposition into diffusive and convective transport. In particular, Dtot  
+
+> e
+
+does not distinguish particle diffusion from a convective pinch. For a radially varying quantity A(r), the buffer-excluded radial average is defined as 
+
+⟨A⟩r = 1
+
+r2 − r1
+
+Z r2
+
+> r1
+
+A(r) d r, (44) where r1 and r2 delimit the physical domain after removing the radial buffers. 
+
+C.3 Linear transport fingerprints 
+
+The transport fingerprints extend the mode-identification method introduced in reference [16] to the radially global simulations. For each toroidal mode number n, the effective coefficients are calculated from the corresponding total linear particle and heat fluxes, 
+
+Ds(r, n ) = Γtot  
+
+> s
+
+(r, n )
+
+ns(r)ωn,s (r) , χs(r, n ) = Qtot  
+
+> s
+
+(r, n )
+
+ns(r)Ts(r)ωT,s (r) . (45) The reduced transport fingerprints are formed from separately averaged coefficients, 
+
+Rχ(n) = ⟨χi(r, n )⟩r
+
+⟨χe(r, n )⟩r
+
+, RD (n) = ⟨De(r, n )⟩r
+
+⟨χe(r, n )⟩r
+
+. (46) The fingerprints listed in table 7 are used as qualitative mode-characterization criteria. In the steep-gradient edge, the unstable modes can combine properties of different standard branches; the classification as hybrid ITG–TEM or KBM therefore also uses the mode frequency, finite −β
+
+response, parity, and radial localization. 
+
+C.4 Mode parity 
+
+For a complex field F(ρtor , z ; n), the parity diagnostic is defined as 
+
+PF (ρtor , n ) = 
+
+Z
+
+F(ρtor , z ; n) d z
+
+Z
+
+|F (ρtor , z ; n)| dz. (47) 22 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.875 0.900 0.925 0.950 0.975     
+
+> tor
+> 20 40 60 80 100 120
+> Toroidal mode number  n
+> 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+> ( e/ i)|  |/max|  |0.875 0.900 0.925 0.950 0.975
+> tor
+> 20 40 60 80 100 120
+> Toroidal mode number  n
+> 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+> ( e/ i)|  |/max|  |
+
+(a) Type-I ELM (b) BSE 
+
+Figure 14. Radially resolved linear electron-to-ion heat-transport fingerprints in the ( ρtor , n ) plane for (a) the type-I ELM discharge and (b) the BSE discharge. The pointwise ratio is weighted by ˆϕ1 eigenfunction envelope. 0.875 0.900 0.925 0.950 0.975     
+
+> tor
+> 20 40 60 80 100 120
+> Toroidal mode number  n
+> 0.4
+> 0.2
+> 0.0 0.2 0.4
+> (De/ e)|  |/max|  |0.875 0.900 0.925 0.950 0.975
+> tor
+> 20 40 60 80 100 120
+> Toroidal mode number  n
+> 0.4
+> 0.2
+> 0.0 0.2 0.4
+> (De/ e)|  |/max|  |
+
+(a) Type-I ELM (b) BSE 
+
+Figure 15. Radially resolved particle-to-electron-heat transport fingerprints in the ( ρtor , n ) plane for (a) the type-I ELM discharge and (b) the BSE discharge. The ratio is weighted by ˆϕ1 eigenfunction envelope. The effective particle diffusivity does not distinguish diffusive from convective transport. 
+
+Thus, PF → 1 indicates an even structure, while PF → 0 indicates an odd structure. The reduced radial parity is 
+
+⟨P F ⟩ρtor (n) = 
+
+Z
+
+WF (ρtor , n )PF (ρtor , n ) d ρtor 
+
+Z
+
+WF (ρtor , n ) d ρtor 
+
+, (48) where 
+
+WF (ρtor , n ) = 
+
+Z 
+
+|F (ρtor , z ; n)|2 dz
+
+1/2
+
+. (49) The weighting by the radial field envelope prevents regions with negligible mode amplitude from dominating the reduced parity. For a conventional ballooning-parity mode, ˆϕ1 is approximately even and ˆA1∥ approximately odd, whereas the opposite ordering is characteristic of tearing parity. In steep-gradient regions, however, higher-order and hybrid eigenstates can exhibit mixed parity [36]; parity is therefore used together with the others mode-identification diagnostics. 
+
+D Radial–spectral decomposition of nonlinear ion heat transport 
+
+The nonlinear ion heat transport is decomposed in the ( ρtor , n ) plane to identify changes in the dominant toroidal scales, radial localization, and radial extent of the transport produced by electromagnetic effects and the equilibrium flow. Without equilibrium E × B flow, the type-I ELM ES l transport is distributed over approximately 20 ≲ n ≲ 120 and extends radially from the inner edge region to the pedestal. Introducing the nominal equilibrium flow strongly reduces the transport amplitude and shifts the dominant contribution towards approximately 20 ≲ n ≲ 80 and ρtor ≳ 0.92. Electromagnetic effects produce a strong increase in the transport and broaden its radial distribution. In the EM 23 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 0.875 0.900 0.925 0.950 0.975             
+
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 1.0
+> 0.5
+> 0.0 0.5 1.0
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 0.2
+> 0.1
+> 0.0 0.1 0.2
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 10
+> 5
+> 0510
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 6
+> 4
+> 2
+> 0246
+> Qi( , n) [MW]
+
+(a) ES l, without E × B (b) ES l, with E × B (c) EM, without E × B (d) EM, with E × B
+
+Figure 16. Time-averaged nonlinear ion heat transport Qi(ρtor , n ) for the type-I ELM pedestal. The panels compare the ES l and EM simulations without and with the nominal equilibrium E × B flow. Grey regions denote the numerical radial buffers. Each panel uses an independent colour scale. 0.875 0.900 0.925 0.950 0.975             
+
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 1.0
+> 0.5
+> 0.0 0.5 1.0
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 0.4
+> 0.2
+> 0.0 0.2 0.4
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 1.5
+> 1.0
+> 0.5
+> 0.0 0.5 1.0 1.5
+> Qi( , n) [MW] 0.875 0.900 0.925 0.950 0.975
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 0.4
+> 0.2
+> 0.0 0.2 0.4
+> Qi( , n) [MW]
+
+(a) ES l, without E × B (b) ES l, with 0 .5 · E × B (c) EM, without E × B (d) EM, with 0 .5 · E × B0.875 0.900 0.925 0.950 0.975 
+
+> tor
+> 50 100 150 200
+> Toroidal mode number  n
+> 0.002
+> 0.001
+> 0.000 0.001 0.002
+> Qi( , n) [MW]
+
+(e) EM, with 0 .8 · E × B
+
+Figure 17. Time-averaged nonlinear ion heat transport Qi(ρtor , n ) for the BSE edge. The panels compare the ES l
+
+and EM simulations without equilibrium flow, with fE = 0 .5, and, in panel (e), with fE = 0 .8. Grey regions denote the numerical radial buffers. Each panel uses an independent colour scale. 
+
+simulation without flow, the dominant transport is carried by approximately 20 ≲ n ≲ 100 over a broad radial region, with the strongest contribution around n ≃ 35–60 and ρtor ≃ 0.92–0 .96. When the equilibrium flow is included, substantial transport remains over the same pedestal region, consistently with the resilience of the KBM-compatible electromagnetic turbulence identified from the effective diffusivities. In the BSE simulations without equilibrium E × B flow, the dominant ion heat transport is carried by approximately 20 ≲ n ≲ 80 and extends over a broad radial region from the outer core to the pedestal. Electromagnetic effects moderately increase the transport and modify its radial and spectral distribution without producing the low-n ballooning-dominated state found in the type-I ELM pedestal. Introducing the reduced equilibrium flow, fE = 0 .5, strongly decreases the low- and intermediate-n contributions in both the ES l and EM simulations and radially reorganizes the residual transport. At fE = 0 .8, the large-scale hybrid ITG–TEM contribution is almost completely suppressed, and only weak transport associated mainly with n ≳ 50 remains around 
+
+ρtor ≃ 0.93–0 .97, consistently with the radial localization of the intermediate-scale ETG branch found in the linear analysis. 
+
+References 
+
+[1] Hajime Urano. Pedestal structure in h-mode plasmas. Nuclear Fusion , 54(11):116001, 2014-11. [2] R. J. Groebner and S. Saarelma. Elements of h-mode pedestal structure. Plasma Physics and Controlled Fusion , 65(7):073001, 2023-05. [3] P. B. Snyder, N. Aiba, M. Beurskens, R. J. Groebner, L. D. Horton, A. E. Hubbard, J. W. Hughes, G. T. A. Huysmans, Y. Kamada, A. Kirk, C. Konz, A. W. Leonard, J. L¨ onnroth, C. F. Maggi, R. Maingi, T. H. Osborne, N. Oyama, A. Pankin, S. Saarelma, G. Saibene, J. L. Terry, H. Urano, and H. R. Wilson. Pedestal stability comparison and ITER pedestal prediction. Nuclear Fusion , 49(8):085035, 2009-07. [4] M.E. Fenstermacher, L.R. Baylor, E. de la Luna, M.G. Dunne, G.T.A. Huijsmans, A. Kirk, F.M. Laggner, T.H. Osborne, C. Paz-Soldan, S. Saarelma, P.B. Snyder, E. Viezzer, 24 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+M. Becoulet, K.H. Burrell, A. Cathey, X. Chen, M. Hoelzl, J.W. Hughes, R. Maingi, A.O. Nelson, H. Urano, E. Wolfrum, X.Q. Xu, A. Diallo, L. Frassinetti, S. Futatani, L. Gil, R. Groebner, T. Happel, S.H. Kim, J. King, B. Labit, P.T. Lang, Y.Q. Liu, Z.X. Liu, R. Lunsford, G.Y. Park, U. Sheikh, W. Suttrop, B. Vanovac, R.S. Wilcox, A. Wingen, and T. Zhang. Progress in pedestal and edge physics: Chapter 3 of the special issue: on the path to tokamak burning plasma operation. Nuclear Fusion , 65(5):053001, 2025-04. [5] J. Garcia, E. De La Luna, M. Sertoli, F. J. Casson, S. Mazzi, ˇZ. ˇStancar, G. Szepesi, D. Frigione, L. Garzotti, F. Rimini, D. Van Eester, P. Lomas, C. Sozzi, N. Aiba, M. Dicorato, A. Mariani, R. Coelho, L. Frassinetti, G. T. A. Huijsmans, F. Liu, and JET Contributors. New h-mode regimes with small ELMs and high thermal confinement in the joint european torus. Physics of Plasmas , 29(3):032505, 2022-03-01. [6] E. De La Luna, J. Garcia, M. Sertoli, P. Lomas, S. Mazzi, ˇZ. ˇStancar, M. Dunne, N. Aiba, S. Silburn, M. Faitsch, G. Szepesi, F. Auriemma, I. Balboa, L. Frassinetti, L. Garzotti, S. Menmuir, D. Refy, F. Rimini, E.R. Solano, C. Sozzi, M. Vecsei, and JET Contributors. Exploring the physics of a high-performance h-mode scenario with small ELMs at low collisionality in JET with be/w wall. Nuclear Fusion , 64(9):096014, 2024-09-01. [7] L Garzotti, D Frigione, P Lomas, F Rimini, D Van Eester, S Aleiferis, E Alessi, F Auriemma, I S Carvalho, P Carvalho, A Chomiczewska, E De La Luna, D R Ferreira, A Field, M Fontana, L Frassinetti, S Gabriellini, Z Ghani, E Giovannozzi, C Giroud, W Gromelski, I Ivanova-Stanik, V Kiptily, K Kirov, M Lennholm, C Lowry, C F Maggi, J Mailloux, S Menmuir, R B Morales, S Nowak, V Parail, A Patel, A Pau, C Perez von Thun, L Piron, G Pucella, C Reux, O Sauter, E R Solano, C Sozzi, ˇZ ˇStancar, C Stuart, H Sun, G Telesca, D Tskhakaya, M Valoviˇ c, N Wendler, V K Zotta, and JET Contributors. Development of high-current baseline scenario for high deuterium–tritium fusion performance at jet. Plasma Physics and Controlled Fusion , 67(7):075011, jun 2025. [8] L Garzotti, D Frigione, P Lomas, F Rimini, D Van Eester, V K Zotta, S Aleiferis, E Alessi, F Auriemma, R B Morales, I S Carvalho, P Carvalho, A Chomiczewska, R Cicioni, E De La Luna, D R Ferreira, A Field, M Fontana, L Frassinetti, S Gabriellini, Z Ghani, E Giovannozzi, C Giroud, W Gromelski, N Grzybicka, I Ivanova Stanik, V Kiptily, K Kirov, M Lennholm, C Leoni, J Lombardo, C Lowry, C F Maggi, J Mailloux, S Menmuir, S Nowak, V Parail, A Patel, A Pau, E Peluso, C Perez von Thun, L Piron, G Pucella, C Reux, S Saarelma, O Sauter, E Solano, C Sozzi, ˇZ. ˇStancar, C Stuart, H Sun, G Telesca, D Tskhakaya, M Valoviˇ c, N Wendler, JET Contributors, and the EUROfusion Tokamak Exploitation Team. Development of a high-current, high fusion performance scenario on jet: physics insights and operational challenges. Plasma Physics and Controlled Fusion ,68(8):085036, aug 2026. [9] ITER Physics Expert Group on Confinement, Transport, ITER Physics Expert Group on Confinement Modelling, Database, and ITER Physics Basis Editors. Chapter 2: Plasma confinement and transport. Nuclear Fusion , 39(12):2175, 1999-12. [10] P. B. Snyder, H. R. Wilson, J. R. Ferron, L. L. Lao, A. W. Leonard, T. H. Osborne, A. D. Turnbull, D. Mossessian, M. Murakami, and X. Q. Xu. Edge localized modes and the pedestal: A model based on coupled peeling–ballooning modes. Physics of Plasmas , 9(5):2037–2043, 2002-05-01. [11] P. B. Snyder, R. J. Groebner, A. W. Leonard, T. H. Osborne, and H. R. Wilson. Development and validation of a predictive model for the pedestal height. Physics of Plasmas , 16(5):056118, 2009-05-01. [12] P.B. Snyder, R.J. Groebner, J.W. Hughes, T.H. Osborne, M. Beurskens, A.W. Leonard, H.R. Wilson, and X.Q. Xu. A first-principles predictive model of the pedestal height and width: development, testing and ITER optimization with the EPED model. Nuclear Fusion ,51(10):103016, 2011-10-01. [13] A. J. Brizard and T. S. Hahm. Foundations of nonlinear gyrokinetic theory. Reviews of Modern Physics , 79(2):421–468, 2007-04-02. [14] X. Garbet, Y. Idomura, L. Villard, and T. H. Watanabe. Gyrokinetic simulations of turbulent transport. Nuclear Fusion , 50(4):043002, 2010-03. 25 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+[15] D. R. Hatch, M. Kotschenreuther, S. Mahajan, P. Valanju, and X. Liu. A gyrokinetic perspective on the JET-ILW pedestal. Nuclear Fusion , 57(3):036020, 2017-01. [16] M. Kotschenreuther, X. Liu, D. R. Hatch, S. Mahajan, L. Zheng, A. Diallo, R. Groebner, the DIII-D. TEAM, J. C. Hillesheim, C. F. Maggi, C. Giroud, F. Koechl, V. Parail, S. Saarelma, E. R. Solano, A. Chankin, and JET Contributors. Gyrokinetic analysis and simulation of pedestals to identify the culprits for energy losses using ‘fingerprints’. Nuclear Fusion ,59(9):096001, 2019-07. [17] B. Chapman-Oplopoiou, D. R. Hatch, A. R. Field, L. Frassinetti, J. C. Hillesheim, L. Horvath, C. F. Maggi, J. F. Parisi, C. M. Roach, S. Saarelma, J. Walker, and JET Contributors. The role of ETG modes in JET–ILW pedestals with varying levels of power and fuelling. Nuclear Fusion , 62(8):086028, 2022-06. [18] M. Dicorato, M. Muraglia, Y. Camenen, J. Garcia, X. Garbet, D. Frigione, L. Garzotti, P. Lomas, F. Rimini, C. Sozzi, and D. Van Eester. Gyrokinetic stability analysis of JET pedestal top plasmas with small-ELMs. Journal of Physics: Conference Series ,2397(1):012007, 2022-12. [19] M. Dicorato, M. Muraglia, Y. Camenen, J. Garcia, X. Garbet, D. R. Hatch, G. Merlo, E. de la Luna, ˇZ ˇStancar, L. Garzotti, V. K. Zotta, F. Rimini, D. Frigione, JET Contributors, and EUROfusion Tokamak Exploitation Team. Turbulent transport mechanisms and their impact on the pedestal top of JET plasmas with small-ELMs. Plasma Physics and Controlled Fusion ,66(12):125002, 2024-10. [20] B. F. McMillan, X. Lapillonne, S. Brunner, L. Villard, S. Jolliet, A. Bottino, T. G¨ orler, and F. Jenko. System size effects on gyrokinetic turbulence. Physical Review Letters ,105(15):155001, 2010-10-04. [21] T. G¨ orler, X. Lapillonne, S. Brunner, T. Dannert, F. Jenko, F. Merz, and D. Told. The global version of the gyrokinetic turbulence code GENE. Journal of Computational Physics ,230(18):7053–7071, 2011-08-01. [22] W. A. Houlberg, K. C. Shaing, S. P. Hirshman, and M. C. Zarnstorff. Bootstrap current and neoclassical transport in tokamaks of arbitrary collisionality and aspect ratio. Physics of Plasmas , 4(9):3230–3242, 1997-09-01. [23] T. S. Hahm and K. H. Burrell. Flow shear induced fluctuation suppression in finite aspect ratio shaped tokamak plasma. Physics of Plasmas , 2(5):1648–1651, 1995-05-01. [24] F. Jenko, W. Dorland, M. Kotschenreuther, and B. N. Rogers. Electron temperature gradient driven turbulence. Physics of Plasmas , 7(5):1904–1910, 2000-05-01. [25] K. Germaschewski, B. Allen, T. Dannert, M. Hrywniak, J. Donaghy, G. Merlo, S. Ethier, E. D’Azevedo, F. Jenko, and A. Bhattacharjee. Toward exascale whole-device modeling of fusion devices: Porting the gene gyrokinetic microturbulence code to gpu. Physics of Plasmas ,28(6):062501, 06 2021. [26] M. A. Beer, S. C. Cowley, and G. W. Hammett. Field-aligned coordinates for nonlinear simulations of tokamak turbulence. Physics of Plasmas , 2(7):2687–2700, 1995-07-01. [27] Katsumi Ida. Non-local transport nature revealed by the research in transient phenomena of toroidal plasma. Reviews of Modern Plasma Physics , 6(1):2, 2022-01-27. [28] D. Jarema, H. J. Bungartz, T. G¨ orler, F. Jenko, T. Neckel, and D. Told. Block-structured grids for eulerian gyrokinetic simulations. Computer Physics Communications , 198:105–117, 2016-01-01. [29] Paul Crandall. Collisional and electromagnetic physics in gyrokinetic models. [30] Leonhard Andrew Leppin. Turbulence simulations of the high confinement mode pedestal in tokamak fusion experiments. [31] Bruce D. Scott. Drift wave versus interchange turbulence in tokamak geometry: Linear versus nonlinear mode structure. Physics of Plasmas , 12(6):062314, 2005-06-01. 26 IOP Publishing Journal vv (yyyy) aaaaaa Author et al 
+
+[32] B. D. Scott, A. Kendl, and T. Ribeiro. Nonlinear dynamics in the tokamak edge. 
+
+Contributions to Plasma Physics , 50(3):228–241, 2010. eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1002/ctpp.201010039. [33] K. H. Burrell. Role of sheared E × B flow in self-organized, improved confinement states in magnetized plasmas. Physics of Plasmas , 27(6):060501, 2020-06-01. [34] Bruce Scott. Turbulence and Instabilities in Magnetised Plasmas, Volume 1: Fluid drift turbulence . IOP Publishing, 2021-03-01. [35] Bruce Scott. Turbulence and Instabilities in Magnetised Plasmas, Volume 2: Gyrokinetic theory and gyrofluid turbulence . IOP Publishing, 2021-11-01. [36] M. J. Pueschel, D. R. Hatch, D. R. Ernst, W. Guttenfelder, P. W. Terry, J. Citrin, and J. W. Connor. On microinstabilities and turbulence in steep-gradient regions of fusion devices. 
+
+Plasma Physics and Controlled Fusion , 61(3):034002, 2019-02. [37] Chen Geng, David Dickinson, and Howard Wilson. The physics of a small-scale tearing mode in collisionless slab plasmas. Plasma Physics and Controlled Fusion , 62(8):085009, 2020-07. [38] Zeyu Li, P. H. Diamond, Xi Chen, F. Khabanov, Xueqiao Xu, R. J. Hong, V. S. Chan, C. M. Muscatello, L. Zeng, G. Y. Yu, T. Rhodes, G. R. McKee, Zheng Yan, and M. E. Austin. Multi-scale interaction mechanism for edge-localized-mode suppression in the tokamak edge. 
+
+Nature Communications , 16(1):11526, 2025-11-21. [39] P H Diamond, S-I Itoh, K Itoh, and T S Hahm. Zonal flows in plasma—a review. Plasma Physics and Controlled Fusion , 47(5):R35–R161, 2005-05-01. [40] Eun-jin Kim and P. H. Diamond. Random shearing by zonal flows and transport reduction. 
+
+Physics of Plasmas , 11(12):L77–L80, 2004-12-01. [41] Rameswar Singh and P. H. Diamond. How nonlinear spectral back transfer limits the temporal coherency of zonal modes?, 2026-06-03. [42] L. Frassinetti, S. Saarelma, G. Verdoolaege, M. Groth, J.C. Hillesheim, P. Bilkova, P. Bohm, M. Dunne, R. Fridstr¨ om, E. Giovannozzi, F. Imbeaux, B. Labit, E. De La Luna, C. Maggi, M. Owsiak, R. Scannell, and JET contributors. Pedestal structure, stability and scalings in JET-ILW: the EUROfusion JET-ILW pedestal database. Nuclear Fusion , 61(1):016001, 2021-01-01. 27

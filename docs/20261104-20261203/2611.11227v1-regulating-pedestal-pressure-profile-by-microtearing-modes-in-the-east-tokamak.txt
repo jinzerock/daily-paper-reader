@@ -1,0 +1,511 @@
+Regulating pedestal pressure profile by microtearing modes in the EAST tokamak
+J. Shi,1, 2 Y. Sun,1, ∗K. Fan,3 T. Shi,1 S. Wang,2, 4 H. Zhao,1 Q. Zang,1 Z. Zhou,1, 2 H. Yang,1 X.
+Wu,1 J. Liu,1, 2 H. Nan,1, 2 Q. Ma,1 H. Sheng,1 J. An,1, 2 J. Xu,1, 5 S. Gu,1 H. Wang,1 and K. He1
+1Institute of Plasma Physics, Hefei Institutes of Physical Science,
+Chinese Academy of Sciences, Hefei 230031, China
+2University of Science and Technology of China, Hefei 230026, China
+3School of Physics and Astronomy, Institute of Natural Sciences,
+and MOE-LSC, Shanghai JiaoTong University, Shanghai 200240, China
+4Southwestern Institute of Physics, PO Box 432, Chengdu 610041, China
+5Key laboratory of materials Modification by Beams of the Ministry of Education,
+School of Physics, Dalian University of Technology, Dalian 116024, China
+(Dated: November 10, 2026)
+The pedestal pressure profile plays a critical role in determining the overall confinement of tokamak
+fusion plasmas.
+This letter reports the first evidence on regulating pedestal pressure profile by
+microtearing modes (MTMs) via limiting the pedestal gradient, which was thought to be limited
+by kinetic ballooning modes over the last decades. This is observed in an ITER-baseline-like target
+plasma in the EAST tokamak. MTMs arrest the recovery of pedestal electron temperature (and
+hence pressure) by clamping its gradient at a critical value while leaving the density profile essentially
+unaffected. Global fluid and local gyrokinetic simulations confirm the excitation of MTMs when
+the pedestal electron temperature gradient exceeds a threshold value in this experiment.
+This
+finding reveals MTMs as an alternative electromagnetic micro-instability that imposes an additional
+constraint in determining the pedestal structure in tokamaks.
+Forming pedestal-like pressure profile with steep gra-
+dient near the edge in high-confinement mode (H-mode)
+scenarios [1] is crucial for enhancing the global plasma
+confinement and fusion gain in a tokamak reactor [2].
+This motivated intensive studies on the mechanism in
+determining pedestal structure in the past decades. In
+contrast to the studies on core turbulence transport
+induced by drift-wave micro-instabilities, the transport
+in the pedestal region linked to electromagnetic micro-
+instabilities was much less understood. Kinetic balloon-
+ing modes (KBMs) were thought for a long time to be the
+key micro-instability that clamps the pedestal pressure
+gradient rigidly setting pedestal width, until the excita-
+tion of peeling ballooning modes causing collapse that
+limits the pedestal height, which explains the periodic
+edge localized mode (ELM) events in H-mode plasmas
+[3, 4]. However, magnetic perturbations observed dur-
+ing pedestal recovery stage before the next ELM crash
+in the type-I ELMy H-mode in some tokamaks [5–8]
+have been identified as microtearing modes (MTMs) [9–
+11].
+MTMs may dominate electron heat transport in
+the pedestal [12–14], while KBMs may be in the second
+stability regime as plasma beta (normalized plasma pres-
+sure) increases in large tokamaks such as JET [15, 16].
+Therefore, MTMs may be an alternative micro-instability
+that sets a critical pedestal gradient, which remains to be
+verified experimentally. In this Letter, we report the di-
+rect evidence that MTMs, identified by combined experi-
+ment and simulation, regulate the pedestal electron pres-
+sure through a critical-gradient mechanism in the EAST
+tokamak.
+This experiment was carried out in type-I ELMy H-
+mode for the ITER-baseline scenario in EAST. In this
+experiment, the toroidal magnetic field is BT ≃1.6 T, the
+safety factor at the surface with 95% of the normalized
+poloidal magnetic flux is q95 ∼3.7, the normalized beta is
+βN ∼1.6, and the normalized electron collisionality near
+the pedestal top is ν∗,ped ∼0.7. Fig. 1 shows one exam-
+ple in the discharge #80652. An n = 4 Resonant Mag-
+netic Perturbation (RMP) was applied at around t =4s.
+Here, n is the toroidal mode number. It is shown that
+the recovery of pedestal electron temperature is clearly
+arrested by discrete low-n modes during the inter-ELM
+phase in the P1 phase (no RMP). Magnetic fluctuations
+measured by Mirnov coils show the appearance of dis-
+crete modes with toroidal mode numbers n = 1–4 at
+approximately 20, 40, 60 and 80 kHz, propagating in the
+electron diamagnetic direction (EDD) (positive n value
+here). Here, the n = 2 and n = 3 harmonics are the dom-
+inant ones. The excitation of these modes coincides with
+the pedestal-top electron temperature Te,ped exceeding a
+certain value, and the Te,ped saturates quickly after the
+appearance of these modes. Here, Te,ped is measured by
+ECE [17] at the normalized radius ρt ≃0.91. Once the
+RMP shortens the ELM period in P3, magnetic perturba-
+tions are reduced to a weak n = 2 harmonic with greatly
+reduced amplitude and frequency (∼30 kHz). All co-
+herent modes disappeared after ELM suppression. This
+comparison helps to identify that the excitation of these
+modes requires a threshold Te,ped. The mode frequency
+here keeps almost constant suggesting the saturation of
+pedestal electron pressure gradient (shown later), which
+is different from the washboard mode previously observed
+on JET [5]. It indicates that these low-n modes cause the
+saturation of pedestal electron temperature and pressure,
+arXiv:2611.11227v1  [physics.plasm-ph]  8 Nov 2026
+
+
+2
+FIG. 1.
+Temporal evolution of (a) divertor Dα emission
+(solid) and RMP coil current IRMP (dashed), with three
+shaded bands marking phases P1-P3; (b) cross-power spec-
+trum of the magnetic fluctuations, together with (c1, c2)
+toroidal mode number, (d1, d2) pedestal-top Te,ped (solid)
+and its time derivative ∂tTe,ped (dashed) in the two zoomed
+windows P1 and P3 in the EAST discharge #80652. For com-
+parison, the recovery of Te,ped at P2 (blue) and P3 (black) is
+also overlaid in (d1) by aligning the onset time.
+i.e., they regulate the pedestal pressure profile.
+Statistics of pedestal evolution identify the electron
+temperature gradient as the mode drive and establish
+the “active constraint”, i.e. the two-way constraint be-
+tween the critical gradient and the mode. Figs. 2(a) and
+(b) show the statistical results of pedestal recovery in
+multiple ELM cycles in another discharge with similar
+inter-ELM magnetic fluctuation behavior. Here, the nor-
+malized ELM-cycle time is defined as τELM(%) = 100%×
+t−tcrash(i−1)
+tcrash(i)−tcrash(i−1) for the ith ELM cycle. Solid curves are
+fitted to y(τ) = y0+A
+(
+1 −e−τ/τc)
+. The density pedestal
+height and gradient saturate within τELM ∼10% of the
+cycle, which is much earlier than the modes’ onset. They
+remain almost unchanged, indicating that the particle
+channel is essentially unaffected after the appearance
+of these modes. The electron temperature channel, by
+contrast, exhibits a fully self-consistent sequence. Once
+the temperature gradient reaches the critical value, the
+mode is excited almost instantaneously, on a timescale
+far shorter than the transport timescale. This means that
+the modes are driven by the electron temperature gra-
+dient. The saturation of pedestal electron temperature
+and hence the pressure gradient after the appearance of
+the modes is consistent with the constant mode frequen-
+cies discussed earlier. The convergence of different ELM
+FIG. 2.
+Statistics of pedestal evolution for multiple
+ELM cycles on (a) normalized Te,ped/Te0 (black squares) and
+ne,ped/ne0 (purple circles), and (b) their radial gradients by
+aligning their onset time for pedestal recovery, together with
+radial profiles on pedestal (c) electron temperature and (d)
+density (solid) and their gradients (dashed) for three different
+stages within one ELM cycle at τELM = 8% (blue), 39% (red)
+and 70% (green) in the EAST discharge #155884.
+Radial
+profiles of the cross phase ϕ (blue circles) and coherence γ2
+(red stars) between (e) ˜Te and ˙˜Bθ, (f) ˜ne and ˙˜Bθ at t ≃6.36s.
+The horizontal dashed line marks the coherence noise level,
+and the green band indicates the mode localization region.
+cycles to the same saturated gradient is the hallmark
+of a critical-gradient constraint.
+This means that the
+pedestal electron pressure gradient is indeed clamped by
+these modes.
+The pedestal electron temperature and density profiles
+in Figs. 2(c) and (d), taken at τELM = 8%, 39% and 70%,
+confirm this sequence. Here, the electron temperature is
+measured by Thomson scattering (TS) diagnostics [18]
+and the density is measured by reflectometry [19]. The
+density profiles are averaged over a ±2.5 ms time window.
+Between the first two time slices, prior to the mode onset,
+the Te gradient steepens markedly, while the ne gradient
+changes little apart from a radial shift of its peak, which
+further identifies the pedestal electon temperature as the
+free-energy source of the instability. Between the second
+and third instants, across the mode-active phase, both
+gradient profiles remain nearly unchanged while only the
+pedestal top Te still rises slowly, which is the profile stiff-
+ness expected of a clamped critical gradient. This mor-
+phology differs from previous pedestal reports, where the
+pressure profile widens along a nearly fixed boundary [20–
+
+
+3
+22]. Here, the clamped Te profile remains essentially fixed
+while the density pedestal keeps expanding inward at an
+early stage.
+The measured tearing parity and the match of the
+mode frequency to the electron diamagnetic drift provide
+experimental confidence that the modes are MTMs. As
+shown in Figs. 2(e) and (f), the coherence of both temper-
+ature perturbation ˜Te and density perturbation ˜ne with
+the magnetic perturbation ˙˜Bθ peaks inside the pedestal
+gradient region (green band), well above the noise level,
+demonstrating that the modes are localized at the loca-
+tion where the electron temperature gradient is steep-
+est. Across the same region, both cross phases exhibit a
+pronounced jump of ∆ϕ ∼π, indicating a signature of
+tearing parity. Taking the n = 3 harmonic as an exam-
+ple, the observed n = 3 mode frequency by the magnetic
+probes (green band) is very close to the perpendicular
+rotation frequency 3f⊥,e = 3 (fE + f∗,e) at the q = 11/3
+resonant surface, as shown in Fig. 3(a). The frequency
+match occurs near both the q = 11/3 resonant surface
+and the maximum of the Ω∗,e profile. Similar matching
+is observed for other harmonics. This is consistent with
+the location alignment requirement for MTM excitation
+found in previous simulations [13, 23, 24].
+Global fluid simulations confirm the MTM identifi-
+cation and reveal the threshold behavior that makes
+the critical-gradient constraint self-limiting.
+We per-
+form global fluid simulations with the four-field model of
+[25] in the BOUT++ framework [26, 27], which captures
+the key MTM physics. The electron parallel momentum
+equation,
+nemeα′′ ∂
+∂tVe∥= ene
+(
+∇∥ϕ + ∂
+∂tA∥
+)
+−∇∥pe −αne∇∥Te
+−(ene)2ηVe∥+ CT αα′ne
+Cννei
+∂
+∂t
+(
+∇∥Te
+)
+(1)
+retains the time-dependent thermal force (last term),
+which provides the ˜Te– ˜ψ phase shift required for the
+∇Te drive of tearing-parity modes, i.e., the essential col-
+lisional MTM physics [11, 28]. Other coeﬀicients are set
+to α = 0.8, α′ = 0.54, α′′ = 1.24 [11]. CT and Cν are
+scaling coeﬀicients, νei is the electron-ion collision fre-
+quency. Scanning the thermal-force coeﬀicient CT (nom-
+inally unity) in Fig. 3(b), both n = 2 and n = 3 are
+stabilized as CT →0 and destabilized with increasing
+drive, identifying ∂t(∇∥Te) as the drive. The scan ex-
+hibits a clear threshold behavior near the experimental
+gradient: the growth rates remain small up to CT ≃1
+and rise sharply beyond, indicating that the instability
+is highly sensitive to the thermal-force drive around the
+experimental value. This threshold makes the constraint
+self-limiting: any further increase of pedestal Te gradient
+beyond the critical value sharply strengthens the MTM
+drive, and the resulting electron heat flux, at experimen-
+tally relevant levels [12, 13], flattens the local gradient
+FIG. 3.
+Experimental and simulated identification of the
+inter-ELM fluctuations as MTMs. (a) Pedestal-region profiles
+for discharge #80655: the n = 3 electron perpendicular rota-
+tion frequency 3f⊥,e (green solid), the safety factor q (black
+dotted), and the distribution of the m/n = 11/3 Fourier com-
+ponent | ˜ψn=3
+m=11| (red solid). The vertical black (green) dashed
+line marks the q = 11/3 resonant surface (the peak of Ω∗,e),
+and the green band denotes the measured n = 3 magnetic
+fluctuation frequency.
+(b) Linear growth rate γ/ωA versus
+the temperature gradient coeﬀicient CT for n = 2 (blue trian-
+gles) and n = 3 (red circles); the vertical dashed line marks
+the experimental value of CT .
+(c) and (d) Poloidal mode
+structures of the n = 3 ˜ϕ and ˜ψ in the R–Z plane, where the
+black dashed lines trace the q = 11/3 resonant surface.
+back toward the critical value.
+The simulated mode structures support this identifica-
+tion: the dominant poloidal Fourier component | ˜ψn=3
+m=11|
+(red curve in Fig. 3(a)) is radially localized between the
+Ω∗,e maximum and the q = 11/3 resonant surface, con-
+sistent with slab MTM alignment theory [13, 23]. The
+same holds for the n = 2 component (not shown). ˜ϕ and
+˜ψ display the odd and even tearing parity mode struc-
+ture (Figs. 3(c) and (d)), and ˜ψ exhibits a non-ballooning
+structure concentrated towards the top and bottom of
+the tokamak [16, 29].
+Together with the electron-
+diamagnetic propagation, an ion-scale wavelength and
+∇Te-driven clamping, these results identify the inter-
+ELM fluctuations as MTMs.
+Gyrokinetic simulations show that the MTM is unsta-
+ble in the regime ωMT M ∼ω∗,e ∼νei, which is com-
+monly satisfied in modern tokamak pedestals. Using the
+gyrokinetic code CGYRO [30, 31], the simulated growth
+rate spectrum peaks at kθρs ≃0.05, between the two
+measured peaks of the poloidal wavenumber spectrum
+S(kθρs) at ≃0.03 and ≃0.06, with the unstable band
+overlapping both, as shown in Fig. 4(a). This reproduces
+
+
+4
+FIG. 4.
+(a) Poloidal wavenumber spectrum S(kθρs) =
+∑
+f S(kθ, f) of the mode (black circles), estimated from a pair
+of poloidally separated low-field-side Mirnov probes near the
+midplane during t = 3959–3964 ms of discharge #80652, com-
+pared with the CGYRO linear growth rate γ (red squares) as
+a function of kθρs at ρ = 0.95.
+(b) CGYRO growth rate
+at kθρs = 0.06 versus collisiona frequency νe/(cs/a); the red
+(blue) vertical dashed line marks the experimental collision-
+ality (the collisionality at which the simulated real frequency
+matches the measured mode frequency).
+the measured ion-scale spectral range. Its collisionality
+dependence is non-monotonic [Fig. 4(b)], a hallmark of
+MTMs [10, 23], with the experimental collisionality lying
+close to the growth rate maximum. In the fluid simula-
+tion, where the fluid closure is derived in the strongly
+collisional regime, collisionality is instead found to be
+stabilizing, a trend opposite to that of classical tearing
+modes. At the experimental parameters, the mode fre-
+quency, electron diamagnetic frequency and collision fre-
+quency are all of the same order, ωMT M ∼ω∗,e ∼νei,
+which is the characteristic ordering of collisional slab-
+branch MTMs.
+This recovery picture complements, rather than con-
+tradicts, the EPED model [3].
+A gyrokinetic check
+indicates that KBMs are second-stable in the MTM-
+active mid-pedestal region due to large α and locally
+flattened magnetic shear ˆs, consistent with recent find-
+ings [32]. MTMs therefore provide an additional gradient
+constraint on the pedestal pressure profile, while KBMs
+and drift-type instabilities may remain important in the
+pedestal top and foot.
+The detailed pedestal stability
+analysis will be presented in a forthcoming work.
+In summary, the regulation of the pedestal pressure
+profile by MTMs in the EAST tokamak is presented.
+Supported by global fluid and local gyrokinetic simula-
+tions, this first evidence that MTMs regulate the pedestal
+pressure profile through a critical-gradient mechanism in
+ITER-baseline-like plasmas is potentially important for
+understanding pedestal formation. MTMs arrest the re-
+covery of the electron temperature pedestal height by
+clamping its gradient at a critical value, while leaving
+the density profile essentially unaffected. The process is
+self-limiting from both sides. Above the critical gradi-
+ent, the sharply enhanced thermal-force drive produces
+strong MTM turbulence whose electron heat flux is ex-
+pected to flatten the local gradient back toward the crit-
+ical value; below it, the weakened modes hardly affect
+the pedestal recovery, as exemplified by the RMP phase,
+where mitigated ELMs prevent the gradient from reach-
+ing the strong-excitation level, so that the surviving weak
+n = 2 harmonic has negligible influence on the Te recov-
+ery. These low-n modes rotate in the electron diamag-
+netic direction at frequencies close to the electron dia-
+magnetic frequency, exhibit a radial tearing-parity struc-
+ture, and carry significant electron heat transport, domi-
+nating the inter-ELM pedestal evolution. They also help
+explain the different recovery timescales of the density
+and temperature pedestals after an ELM crash. There-
+fore, electromagnetic instabilities play a defining role in
+the H-mode pedestal: not only do KBMs limit pedestal
+evolution, but MTMs also impose an additional con-
+straint on determining pedestal structure in tokamaks,
+providing a physics basis for predictive pedestal mod-
+els in ITER-baseline scenarios. However, self-consistent
+modeling of the nonlinear MTM evolution and the re-
+sulting pedestal profile saturation remains challenging.
+A more comprehensive assessment of the pedestal insta-
+bilities and the associated transport is needed, toward
+a quantitative understanding of the inter-ELM pedestal
+dynamics.
+This work was supported by the National MCF
+Energy R&D Program of China under Grants No.
+2024YFE03010000, and the Strategic Priority Research
+Program of Chinese Academy of Sciences under Grant
+No. XDB0790100.
+∗ywsun@ipp.ac.cn
+[1] F. Wagner et al., Development of an edge transport bar-
+rier at the h-mode transition of asdex, Phys. Rev. Lett.
+53, 1453 (1984).
+[2] R. Groebner et al., Improved understanding of physics
+processes in pedestal structure, leading to improved pre-
+dictive capability for iter, Nuclear Fusion 53, 093024
+(2013).
+[3] P. B. Snyder, R. J. Groebner, A. W. Leonard, T. H.
+
+
+5
+Osborne, and H. R. Wilson, Development and validation
+of a predictive model for the pedestal height, Physics of
+Plasmas 16, 056118 (2009).
+[4] P. B. Snyder, R. J. Groebner, J. W. Hughes, T. H. Os-
+borne, M. Beurskens, A. W. Leonard, H. R. Wilson,
+and X. Q. Xu, A first-principles predictive model of the
+pedestal height and width: development, testing and iter
+optimization with the eped model, Nuclear Fusion 51,
+10.1088/0029-5515/51/10/103016 (2011).
+[5] C. P. Perez et al., Washboard modes as elm-related
+events in jet, Plasma Physics and Controlled Fusion 46,
+61 (2003).
+[6] P. Manz, J. E. Boom, E. Wolfrum, G. Birkenmeier,
+I. G. J. Classen, N. C. Luhmann, U. Stroth, and the
+ASDEX Upgrade Team, Velocimetry analysis of type-i
+edge localized mode precursors in asdex upgrade, Plasma
+Physics and Controlled Fusion 56, 035010 (2014).
+[7] A. Nelson, F. Laggner, A. Diallo, D. Smith, Z. Xing,
+R. Shousha, and E. Kolemen, Time-dependent experi-
+mental identification of inter-elm microtearing modes in
+the tokamak edge on diii-d, Nuclear Fusion 61, 116038
+(2021).
+[8] J. Chen, D. L. Brower, W. X. Ding, Z. Yan, M. Curie,
+M. Kotschenreuther, T. Osborne, E. Strait, D. R. Hatch,
+M. R. Halfmoon, S. M. Mahajan, and X. Jian, Pedestal
+magnetic turbulence measurements in elmy h-mode diii-
+d plasmas by faraday-effect polarimetry, Physics of Plas-
+mas 28, 022506 (2021).
+[9] R. D. Hazeltine, D. Dobrott, and T. S. Wang, Kinetic
+theory of tearing instability, The Physics of Fluids 18,
+1778 (1975).
+[10] J. F. Drake and Y. C. Lee, Kinetic theory of tearing
+instabilities, The Physics of Fluids 20, 1341 (1977).
+[11] A. B. Hassam, Fluid theory of tearing instabilities, The
+Physics of Fluids 23, 2493 (1980).
+[12] H. Doerk, F. Jenko, M. J. Pueschel, and D. R. Hatch, Gy-
+rokinetic microtearing turbulence, Phys. Rev. Lett. 106,
+155003 (2011).
+[13] D. Hatch et al., Microtearing modes as the source of mag-
+netic fluctuations in the jet pedestal, Nuclear Fusion 61,
+036015 (2021).
+[14] J. Chen,
+X. Jian,
+D. Brower,
+S. Haskey,
+Z. Yan,
+R. Groebner, H. Wang, T. Rhodes, F. Laggner, W. Ding,
+K. Barada, and S. Banerjee, Micro-tearing mode domi-
+nated electron heat transport in diii-d h-mode pedestal,
+Nuclear Fusion 63, 066019 (2023).
+[15] S. Saarelma, M. Beurskens, D. Dickinson, L. Frassinetti,
+M. Leyland, C. Roach, and E.-J. Contributors, Mhd and
+gyro-kinetic stability of jet pedestals, Nuclear Fusion 53,
+123012 (2013).
+[16] D. Hatch, M. Kotschenreuther, S. Mahajan, P. Valanju,
+F. Jenko, D. Told, T. Görler, and S. Saarelma, Microtear-
+ing turbulence limiting the jet-ilw pedestal, Nuclear Fu-
+sion 56, 104003 (2016).
+[17] H. Zhao, A. Ti, T. Zhou, Z. Zhu, Y. Liu, B. Ling,
+Q. Zang, J. Huang, and X. Gong, Current status of ece
+system on east tokamak, EPJ Web Conf. 277, 03007
+(2023).
+[18] Q. Zang, T. Wang, Y. Liang, Y. Sun, H. Chen, S. Xiao,
+X. Han, A. Hu, C. Hsieh, H. Zhou, J. Zhao, T. Zhang,
+X. Gong, L. Hu, F. Liu, C. Hu, X. Gao, and B. Wan,
+Characteristics of edge pedestals in LHW and NBI heated
+h-mode plasmas on EAST, Nuclear Fusion 56, 106003
+(2016).
+[19] H. Qu, T. Zhang, S. Zhang, F. Wen, Y. Wang, D. Kong,
+X. Han, Y. Yang, Y. Gao, C. Huang, J. Cai, and X. Gao,
+Q-band x-mode reflectometry and density profile recon-
+struction, Plasma Science and Technology 17, 985 (2015).
+[20] D. Dickinson, C. M. Roach, S. Saarelma, R. Scannell,
+A. Kirk, and H. R. Wilson, Kinetic instabilities that limit
+β in the edge of a tokamak plasma: A picture of an h-
+mode pedestal, Phys. Rev. Lett. 108, 135002 (2012).
+[21] R. Groebner,
+P. Snyder,
+T. Osborne,
+A. Leonard,
+T. Rhodes, L. Zeng, E. Unterberg, Z. Yan, G. McKee,
+C. Lasnier, J. Boedo, and J. Watkins, Limits to the h-
+mode pedestal pressure gradient in diii-d, Nuclear Fusion
+50, 064002 (2010).
+[22] A. Burckhart, E. Wolfrum, R. Fischer, K. Lackner,
+H. Zohm, and the ASDEX Upgrade Team, Inter-elm be-
+haviour of the electron density and temperature pedestal
+in asdex upgrade, Plasma Physics and Controlled Fusion
+52, 105010 (2010).
+[23] J. L. Larakers, M. Curie, D. R. Hatch, R. D. Hazeltine,
+and S. M. Mahajan, Global theory of microtearing modes
+in the tokamak pedestal, Phys. Rev. Lett. 126, 225001
+(2021).
+[24] M. T. Curie et al., A survey of pedestal magnetic fluc-
+tuations using gyrokinetics and a global reduced model
+for microtearing stability, Physics of Plasmas 29, 042503
+(2022).
+[25] K. Fan, X. Q. Xu, B. Zhu, C. Dong, T. Xia, and Z. Li,
+Theoretical and global simulation analysis of collisional
+microtearing modes, Physics of Plasmas 31, 052102
+(2024).
+[26] B. Dudson, M. Umansky, X. Xu, P. Snyder, and H. Wil-
+son, Bout++: A framework for parallel plasma fluid sim-
+ulations, Computer Physics Communications 180, 1467
+(2009).
+[27] X. Q. Xu, B. Dudson, P. B. Snyder, M. V. Umansky, and
+H. Wilson, Nonlinear simulations of peeling-ballooning
+modes with anomalous electron viscosity and their role
+in edge localized mode crashes, Phys. Rev. Lett. 105,
+175005 (2010).
+[28] A. B. Hassam, Higher‐order chapman–enskog theory for
+electrons, The Physics of Fluids 23, 38 (1980).
+[29] E.
+Hassan,
+D.
+Hatch,
+M.
+Halfmoon,
+M.
+Curie,
+M. Kotschenreuther, S. Mahajan, G. Merlo, R. Groeb-
+ner, A. Nelson, and A. Diallo, Identifying the microtear-
+ing modes in the pedestal of diii-d h-modes using gyroki-
+netic simulations, Nuclear Fusion 62, 026008 (2021).
+[30] J. Candy, E. Belli, and R. Bravenec, A high-accuracy eu-
+lerian gyrokinetic solver for collisional plasmas, Journal
+of Computational Physics 324, 73 (2016).
+[31] X. Jian, C. Holland, J. Candy, E. Belli, V. Chan, A. M.
+Garofalo, and S. Ding, Role of microtearing turbulence
+in diii-d high bootstrap current fraction plasmas, Phys.
+Rev. Lett. 123, 225002 (2019).
+[32] D. R. Hatch, L. A. Leppin, M. T. Kotschenreuther,
+S. Houshmandyar, S. M. Mahajan, J. Schmidt, and P.-Y.
+Li, Microtearing thresholds and second-stable ballooning
+in the diii-d pedestal: Reduced modeling and core-edge
+implications, Physics of Plasmas 33, 072512 (2026).
