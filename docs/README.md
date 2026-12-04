@@ -48,17 +48,17 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-11-04 ~ 2026-12-03</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-04</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">共 5 篇</strong>
+    <strong class="dpr-home-dashboard-count">共 0 篇</strong>
   </div>
   <dl class="dpr-home-dashboard-stats">
     <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>1 次</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
-    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>5</dd></div>
+    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>0</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-03 12:26:09 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-04 10:11:27 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,9 +69,7 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>本期速览 5 篇聚变等离子体论文，焦点集中在托卡马克台基压强与边界输运调控。</p>
-<p>最值得看的是 EAST 上用微撕裂模调控台基压强剖面（10.0 分），以及 JET 小 ELM 与 I 型 ELM 边界输运的全球回旋动理学对比（9.0 分）。</p>
-<p>普通读者可先读这两篇的摘要与结论图，抓住“模扰动如何改变边界剖面”这一主线，再按兴趣扩展到准连续排热中的动理学气球模与 X 点动力学。</p>
+<p>今日无新推荐，系统未产出可展示论文。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -93,12 +91,12 @@
       <span class="dpr-home-dashboard-kicker">今日累计</span>
       <h3 class="dpr-home-dashboard-title">速读推荐</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">5 篇</strong>
+    <strong class="dpr-home-dashboard-count">0 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Regulating pedestal pressure profile by microtearing modes in the EAST tokamak">Regulating pedestal pressure profile by microtearing modes in the EAST tokamak</span></li><li><span class="dpr-home-dashboard-paper-title" title="Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas">Kinetic-Ballooning and Resistive X-Point Dynamics in Quasicontinuous Exhaust Tokamak Plasmas</span></li><li><span class="dpr-home-dashboard-paper-title" title="Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations">Edge transport mechanisms in small-ELM and type-I ELM regimes at JET using global gyrokinetic simulations</span></li></ul>
+<p class="dpr-home-dashboard-empty">今日暂无推荐。</p>
   </div>
-  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">tokamak-phys <strong>5</strong></span></div>
+
 </section>
 </div>
 
