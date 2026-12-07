@@ -1,0 +1,4789 @@
+Under consideration for publication in J. Plasma Phys.
+1
+The unique class of quadratic nonlinear
+invariants of local gyrokinetics
+T. Adkins1,2,3†
+1School of Physics & Astronomy, The University of Edinburgh, Edinburgh, EH9 3FD, UK
+2School of Mathematics, The University of Edinburgh, Edinburgh, EH9 3FD, UK
+3Princeton Plasma Physics Laboratory, Princeton, New Jersey, 08540, USA
+(compiled on 3 December 2026)
+The presence of nonlinearly conserved quantities places strong constraints on the be-
+haviour of physical systems. For the low-frequency dynamics of strongly magnetised
+plasmas described by gyrokinetics, the complete set of such invariants has not yet
+been identified. Allowing for electromagnetic fluctuations, any number of kinetic species,
+general magnetic geometry, and toroidal rotation in axisymmetric systems, we prove that
+a quadratic quantity is conserved by the nonlinearity of local gyrokinetics if, and only if, it
+belongs to a single class parametrised by two arbitrary weights. The free energy is then
+the only member of this class whose budget, in any toroidal magnetic field, consists
+solely of injection by the turbulent fluxes and collisional dissipation. When parallel
+streaming is negligible, a two-parameter family of two-dimensional invariants survives
+where the geodesic curvature vanishes, generalising a known nonlinear-stability invariant
+[Phys. Plasmas 22, 042305 (2015)] to electromagnetic, multi-species gyrokinetics. Since
+the class is complete, these results delimit the constraints that quadratic invariants can
+impose on gyrokinetic turbulence, providing a systematic basis for theories of its growth,
+nonlinear saturation, and stability.
+1. Introduction
+Quantities that are conserved by the nonlinear dynamics of a system play a central
+role in our understanding of turbulence. Since the nonlinearity can only redistribute such
+nonlinear invariants among scales, neither creating nor destroying them, any account of
+how turbulence transfers them from the scales at which they are injected to those at which
+they are dissipated must respect their conservation. In three-dimensional hydrodynamic
+turbulence, the conservation of energy by the nonlinearity is the basis of the arguments
+of Kolmogorov (1941), which posit a local cascade that carries a constant flux of energy
+from the injection (outer) scale, through the inertial range, to the dissipation scale. In
+two dimensions, the simultaneous conservation of energy and enstrophy instead forces
+energy to be transferred to large scales and enstrophy to small ones, giving rise to a
+dual cascade (Fjørtoft 1953; Kraichnan 1967; Batchelor 1969). Magnetohydrodynamics
+(MHD) conserves, in addition to the energy, the magnetic helicity (Woltjer 1958), which
+can undergo an inverse cascade that has been invoked to explain the growth of large-
+scale magnetic fields (Frisch et al. 1975; Pouquet et al. 1976), and whose approximate
+conservation in the presence of small resistivity determines the state to which a turbulent
+magnetised plasma relaxes (Taylor 1974).
+Such considerations carry over to gyrokinetics, a description of low-frequency fluc-
+tuations in strongly magnetised plasmas that is often applied in the context of both
+† Email:tadkins@ed.ac.uk
+arXiv:2612.00179v2  [physics.plasm-ph]  2 Dec 2026
+
+
+2
+magnetic-confinement devices and astrophysical environments, such as the solar wind
+(Frieman & Chen 1982; Howes et al. 2006; Abel et al. 2013; Catto 2019). Here, the
+nonlinear invariant on which most theoretical work has been built is the free energy
+(Krommes & Hu 1994; Sugama et al. 1996; Howes et al. 2006; Schekochihin et al. 2009;
+Abel et al. 2013). Like that of any nonlinear invariant, its evolution is determined entirely
+by the linear physics: it is injected by the turbulent fluxes and dissipated by collisions,
+which, in a statistically steady state, must balance one another, connected by the so-called
+entropy cascade (Schekochihin et al. 2008, 2009; Tatsuno et al. 2009; Bañón Navarro et al.
+2011). This budget has been used to determine how turbulent energy is converted into
+heat in astrophysical plasmas (Howes et al. 2006; Schekochihin et al. 2009; Kawazura
+et al. 2019; Adkins et al. 2025), to construct scaling theories of turbulent transport in
+magnetic-confinement devices (see, e.g., Barnes et al. 2011; Adkins et al. 2023; Ivanov
+et al. 2025a; Nies et al. 2026), and to bound the growth rates of all possible instabilities
+of a given equilibrium (Helander & Plunk 2021, 2022; Plunk & Helander 2022). The
+free energy is not, however, the only nonlinear invariant of gyrokinetics to have been
+identified: others include an infinite family of invariants of two-dimensional fluctuations in
+a straight magnetic field (Schekochihin et al. 2009; Plunk et al. 2010) and an invariant of
+quasi-two-dimensional ion-temperature-gradient turbulence that can be used to establish
+nonlinear stability (Plunk 2015; Costello & Plunk 2025b). Each of these has been found
+individually, in a particular limit or for a particular model. It is therefore not known
+whether they exhaust the possibilities, how they are related to one another, or why it is
+the free energy, rather than any other invariant, whose budget has the simple structure
+that has made it so useful.
+In this paper, we answer these questions for the quadratic nonlinear invariants of
+local gyrokinetics, treating fully electromagnetic fluctuations with any number of kinetic
+species, in general magnetic geometry, and in the presence of toroidal rotation in ax-
+isymmetric systems. We show that a quadratic quantity is conserved by the gyrokinetic
+nonlinearity if, and only if, it belongs to a single class, parametrised by two arbitrary
+weights, of which every invariant discussed above is a particular member. Being conserved
+by the nonlinearity does not, however, make an invariant useful: this utility is instead
+determined by its budget under the linear dynamics, which we derive for the whole class.
+Demanding that this budget contain only injection and dissipation, we show that, in any
+toroidal magnetic field, the free energy is the unique member of the class to satisfy this,
+as a consequence of the parallel streaming of particles along the field and their drifts
+due to the gradient in the magnetic-field strength. Where the parallel streaming can be
+neglected, a two-parameter family of two-dimensional invariants survives, but only where
+the geodesic curvature vanishes; this family contains the invariant of Plunk (2015) and
+Costello & Plunk (2025b), now generalised to fully electromagnetic gyrokinetics with
+any number of kinetic species. We also discuss two further members of the class — the
+gyrokinetic field invariant (Ivanov et al. 2025b) and the gyrokinetic helicity (Chandran
+et al. 2026) — whose budgets contain conversion terms, and so are not conserved in
+general, but which nonetheless have useful applications.
+The remainder of this paper is organised as follows. In §2, we introduce the gyrokinetic
+system of equations and the local flux-tube limit, before stating the class of quadratic
+nonlinear invariants and demonstrating that membership of it is sufficient for conser-
+vation; the proof of necessity is given in §A. In §3, we ask which members of the class
+have budgets consisting solely of injection and dissipation, showing that, in any toroidal
+magnetic field, the free energy is the only such member (§3.1). We then discuss two-
+dimensional invariants (§3.2), the gyrokinetic field invariant, and the gyrokinetic helicity
+(§3.3). Finally, we summarise our results and discuss their implications in §4.
+
+
+3
+2. A general class of quadratic nonlinear invariants
+In this section, we outline the gyrokinetic system of equations (§2.1) — whose spe-
+cific structure will be central in what follows — before introducing the local flux-tube
+limit (§2.2). We then state the unique class of quadratic nonlinear invariants of local
+gyrokinetics in §2.3, explicitly demonstrating the sufficiency of this condition.
+2.1. Gyrokinetic equations
+Throughout this paper, we will consider fluctuations in a magnetised plasma that
+satisfy the usual gyrokinetic ordering (Frieman & Chen 1982; Abel et al. 2013; Catto
+2019):
+k⊥ρs ∼k∥L ∼1,
+ω
+Ωs
+∼ρs
+L ≡ρ∗s ≪1,
+(2.1)
+where k⊥and k∥are characteristic wavenumbers perpendicular and parallel to b =
+B/|B|, respectively, ρs and Ωs are the Larmor radius and frequency of species s, ω is the
+inverse timescale associated with the fluctuations, and L is some characteristic length
+scale of variation of, e.g., the equilibrium density ns or temperature Ts of species s. The
+thermal speed is defined as vths =
+p
+2Ts/ms, with ρs = vths/|Ωs|. We assume that there
+exist well-defined flux surfaces labelled by ψ (taken to be either the poloidal or toroidal
+flux), allowing us to write the mean magnetic field in Clebsch form B = ∇α × ∇ψ,
+with α the field-line label. In what follows, we retain the effects of an equilibrium flow
+u. The resulting expressions are uniformly valid at u = 0 in both axisymmetric and
+non-axisymmetric toroidal systems; for non-zero u, their validity is restricted to the
+axisymmetric (tokamak) limit. In this latter case, the equilibrium flow is purely toroidal
+(Sugama & Horton 1998; Abel et al. 2013; Belli & Candy 2018):
+u = ΩζR2∇ζ,
+(2.2)
+where Ωζ = Ωζ(ψ) is the angular velocity, R the major radius, and ζ the toroidal angle.
+Under the ordering (2.1), the fluctuating distribution function δfs can be decomposed
+as
+δfs = −qsδϕ(r, t)
+Ts
+Fs(r, εs) + hs(Rs, εs, µs, t).
+(2.3)
+Here, Rs = r −b × w/Ωs = r −ρs(ϑ) is the guiding-centre position, r is the particle
+position, w = v −u is the peculiar velocity, ϑ is the gyroangle, εs = msw2/2 + qsϕ0 −
+msu2/2 is the particle energy in the rotating frame, µs = msw2
+⊥/2B is the magnetic
+moment, δϕ is the electrostatic potential in the rotating frame, and ϕ0 is the part of
+the equilibrium electrostatic potential that vanishes under flux-surface averaging (see,
+e.g., Abel et al. 2013). The equilibrium distribution function Fs is a Maxwellian with
+pseudo-density ¯ns and temperature Ts, viz.,
+Fs =
+¯ns
+π3/2v3
+ths
+exp
+
+−εs
+Ts
+
+,
+¯ns(ψ) = ns exp
+qsϕ0 −msu2/2
+Ts
+
+.
+(2.4)
+The gyroangle-independent part of the fluctuating particle distribution function hs
+evolves according to the gyrokinetic equation (Frieman & Chen 1982; Sugama & Horton
+
+
+4
+1998; Abel et al. 2013; Catto 2019):
+ ∂
+∂t + u · ∇
+ 
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
++ (w∥b + vds + ⟨vχ⟩Rs) · ∇hs
+(2.5)
++
+∂Fs
+∂ψ + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂ψ
+
+⟨vχ⟩Rs · ∇ψ =
+X
+s′
+⟨Css′[hs]⟩Rs ,
+where the parallel velocity is w∥= σ
+p
+2(εs −µsB −qsϕ0 + msu2/2)/ms and σ = ±1 its
+sign, and the derivative ∂u/∂ψ of the flow is taken at fixed position, so that it acts only
+on the rotation profile [cf. equation (144) of Abel et al. (2013)]. In (2.5), ⟨. . .⟩Rs denotes
+the standard gyroaverage at constant guiding-centre position Rs, Css′ is the (linearised)
+collision operator, and vds are the magnetic drifts:
+vds = b
+Ωs
+×
+
+w2
+∥b · ∇b + w2
+⊥
+2 ∇log B + u · ∇u + 2w∥b · ∇u + qs
+ms
+∇ϕ0
+
+.
+(2.6)
+The gyrokinetic potential χ = δϕ−w·δA/c, in which δA is the fluctuating magnetic vector
+potential, determines the gyrokinetic drift velocity vχ = (c/B)b × ∇χ, which gives rise
+to the nonlinear advection of hs, as well as to the linear drive associated with gradients
+of the equilibrium distribution function. Finally, the electromagnetic fields appearing in
+(2.5) are related to hs by the quasineutrality condition
+0 =
+X
+s
+qsδns =
+X
+s
+qs
+
+−qsδϕ
+Ts
+ns +
+Z
+d3w ⟨hs⟩r
+
+,
+(2.7)
+and Ampère’s law:
+∇× δB = 4π
+c δJ = 4π
+c
+X
+s
+qs
+Z
+d3w ⟨whs⟩r .
+(2.8)
+The latter of these is more commonly split into its parallel and perpendicular parts:
+∇2
+⊥δA∥= −4π
+c
+X
+s
+qs
+Z
+d3ww∥⟨hs⟩r ,
+(2.9)
+∇2
+⊥δB∥= −4π
+B ∇⊥∇⊥:
+X
+s
+ms
+Z
+d3w ⟨w⊥w⊥hs⟩r ,
+(2.10)
+with the latter an expression of fluctuation perpendicular pressure balance.
+2.2. Local flux-tube limit
+In what follows, we restrict our consideration to the local limit, in that the dynamics
+supported by (2.5) will evolve within the bounds of a ‘flux tube’: a field-line-following
+domain of perpendicular size that is infinitesimal in comparison to the length scales
+associated with the plasma equilibrium Fs and the equilibrium magnetic field B. Without
+loss of generality, we adopt a set of field-aligned coordinates (x, y, z), in which z is the
+coordinate along the magnetic field, while x ∝ψ and y ∝α are the radial and binormal
+coordinates, respectively, with suitable normalisations such that they have units of length
+and that B = B0∇x × ∇y, with B0 some normalising magnetic field. Perpendicular
+gradients associated with the equilibrium, such as those of the (pseudo-)density and
+temperature
+1
+Lns
+= −d log ¯ns
+dx
+,
+1
+LTs
+= −d log Ts
+dx
+,
+(2.11)
+
+
+5
+are assumed constant across the domain and equal to their values at the centre of the
+flux tube (Beer et al. 1995). Periodic boundary conditions are imposed in the plane
+perpendicular to the equilibrium magnetic field, allowing any fluctuating quantity to be
+expressed in terms of its Fourier amplitudes for the perpendicular wavenumber k⊥=
+kx∇x + ky∇y:
+hs(Rs, εs, µs, σ, t) =
+X
+k⊥
+eik⊥·Rshsk⊥(z, εs, µs, σ, t),
+(2.12)
+χ(r, t) =
+X
+k⊥
+eik⊥·rχk⊥(z, t).
+(2.13)
+Note that the perpendicular extent of the flux tube need only lie (asymptotically) between
+the scales used to define our small expansion parameter ρ∗s [see (2.1)], viz., intermediate
+between ρs and L. We are thus free to take this perpendicular extent sufficiently large
+that the spacing of the allowed wavenumbers appearing in (2.12) and (2.13) is negligible
+in comparison to the perpendicular scales of the fluctuations, and that k⊥can therefore
+be treated as a continuous variable. Equivalently, (2.12) and (2.13) may be regarded as
+an ensemble of modes in the ballooning representation (Connor et al. 1978), rather than
+as the Fourier series of a periodic simulation box (Beer et al. 1995; Ivanov et al. 2025b),
+with sums over k⊥being interpreted as integrals.
+In terms of these Fourier amplitudes, the gyroaverages appearing in both the gyroki-
+netic equation (2.5) and the field equations reduce to multiplication by Bessel functions.
+The gyroaveraged potential is
+⟨χ⟩Rs =
+X
+k⊥
+eik⊥·Rs ⟨χ⟩sk⊥,
+(2.14)
+where
+⟨χ⟩sk⊥= J0(as)
+
+δϕk⊥−w∥δA∥k⊥
+c
+
++ µs
+qs
+2J1(as)
+as
+δB∥k⊥,
+(2.15)
+with J0 and J1 the zeroth- and first-order Bessel functions of the first kind (Abramowitz
+& Stegun 1972) of argument as = k⊥w⊥/Ωs. Similarly, the field equations (2.7), (2.9),
+and (2.10) become
+X
+s
+q2
+sns
+Ts
+δϕk⊥=
+X
+s
+qs
+Z
+d3w J0(as)hsk⊥,
+(2.16)
+k2
+⊥δA∥k⊥= 4π
+c
+X
+s
+qs
+Z
+d3w w∥J0(as)hsk⊥,
+(2.17)
+δB∥k⊥= −4π
+X
+s
+Z
+d3w µs
+2J1(as)
+as
+hsk⊥.
+(2.18)
+Each field is thus determined by a single velocity moment of hsk⊥, taken against the same
+function of velocity that multiplies it in (2.15).
+2.3. Invariant objects
+The nonlinear term appearing in the gyrokinetic equation (2.5) is advection by the
+gyroaveraged gyrokinetic drift, viz.,
+⟨vχ⟩Rs · ∇= c
+B b ·
+ ∇⟨χ⟩Rs × ∇
+
+= c
+B0
+∂⟨χ⟩Rs
+∂x
+∂
+∂y −∂⟨χ⟩Rs
+∂y
+∂
+∂x
+
+,
+(2.19)
+
+
+6
+where the derivatives in the final expression are taken at constant z. All other terms
+— parallel streaming, the magnetic drifts, advection by the mean flow, the drive terms
+arising from equilibrium gradients, and collisions — are linear in the fluctuations. Any
+quantity built from the distribution function hs and the fields is defined to be a nonlinear
+invariant if it is conserved when the system evolves self-consistently under the action of
+(2.19) alone.
+From the final expression in (2.19), it is clear that the nonlinearity is advection by a
+velocity ⟨vχ⟩Rs that is divergence-free in each plane perpendicular to b. Furthermore,
+it contains no derivatives along the field or in velocity space. This means that at every
+point in the (z, w) phase space for each species, the integral over the perpendicular
+plane of any function of the advected quantity is a nonlinear invariant, as is its integral
+against an arbitrary function of (z, w). This gives rise to an infinite family of possible
+nonlinear invariants, much like the Casimir invariants of the Vlasov equation (Morrison
+1994; Helander 2017). Here, however, we are interested in invariants whose evolution
+under the full gyrokinetic equation (2.5) can be written in terms of physically meaningful
+sources and sinks. Quadratic quantities are a natural choice because the field equations
+(2.7), (2.9), and (2.10) are linear in the perturbed distribution hs: only for such quantities
+can the terms that couple hs to the fields be combined, through the field equations, into
+expressions involving the fields alone, so that their budgets close in terms of physically
+interpretable quantities. We therefore restrict our attention to quadratic quantities
+averaged over the whole of phase space, i.e., over velocity space and the entire volume of
+the flux tube. In §A, we show that such a quadratic quantity is a nonlinear invariant if,
+and only if, it is of the form1
+X =
+X
+s
+Z
+d3w
+ Ts
+2Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+ 
+ξs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+−η qs ⟨χ⟩Rs
+Ts
+Fs
+
+r
+
+x,y,z
+,
+(2.20)
+for weights ξs = ξs(z, w) and η = η(z), with the former being independent of gyroangle.
+In (2.20), the angle brackets ⟨. . .⟩x,y,z denote an average over the full spatial domain,
+with the average over z including a factor of the Jacobian, viz.,
+⟨. . .⟩z =
+Z
+dz
+(∇x × ∇y) · ∇z (. . . )
+  Z
+dz
+(∇x × ∇y) · ∇z
+
+.
+(2.21)
+This average over the full spatial domain can equivalently be written as a combination of
+a perpendicular spatial average ⟨. . .⟩⊥= ⟨. . .⟩x,y and the flux-surface average ⟨. . .⟩ψ (see,
+e.g., appendix A of Ivanov et al. 2025b). Note that in (2.20), d3w is the full velocity-space
+volume element, including the integral over gyroangle, with the gyroaverage ⟨. . .⟩r making
+it explicit that the velocity integral is taken at fixed particle position r. Since r and Rs
+differ only by a translation at fixed velocity, the gyroaverage may be omitted under the
+spatial average (see §C); henceforth, velocity integrals of functions of Rs appearing inside
+perpendicular averages are understood to be taken at fixed Rs, unless otherwise specified.
+The form of (2.20) is somewhat intuitive: it is built entirely out of the distribution
+1When more than one species is present, the class also contains correlations between different
+species at µs = 0 and equal w∥. These zero-Larmor-radius invariants are conserved because
+particles with zero Larmor radius do not average the fields over a gyro-orbit, so all species there
+are advected by the same velocity, that due to the potential χ = δϕ −w∥δA∥/c. Though these
+contributions are included in our derivation in §A, we choose not to consider them further in
+the main text because they are supported on a set of zero measure in velocity space; see §B for
+further discussion.
+
+
+7
+function hs and the gyroaveraged potential ⟨χ⟩Rs, the two ingredients of the nonlinear
+term (2.19). The first term in the square brackets in (2.20) is conserved because the
+velocity ⟨vχ⟩Rs is divergence-free in the perpendicular plane. Under the nonlinear term
+(2.19) alone, its rate of change is
+d
+dt
+X
+s
+*Z
+d3w ξs
+Ts
+2Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+2+
+x,y,z
+= −
+X
+s
+Z
+d3w ξs
+Ts
+Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+⟨vχ⟩Rs · ∇hs
+
+x,y,z
+= −
+X
+s
+*Z
+d3w ∇⊥·
+ 
+ξs
+Ts
+2Fs
+⟨vχ⟩Rs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+2!+
+x,y,z
+= 0,
+(2.22)
+where we have made use of the identity
+⟨vχ⟩Rs · ∇⟨χ⟩Rs = c
+B (b × ∇⟨χ⟩Rs) · ∇⟨χ⟩Rs = 0,
+(2.23)
+and the fact that ξs depends only on (z, w), while Ts and Fs are evaluated at the centre
+of the flux tube [any variation across the flux tube would be small in the gyrokinetic
+ordering (2.1)]. The integrand is therefore a total divergence, which vanishes under
+the perpendicular spatial average at every (z, w); since this holds before the velocity
+integration, ξs may be any generalised function of velocity (including, e.g., a delta
+function). The second term in the square brackets in (2.20) is conserved ultimately
+because the advecting velocity ⟨vχ⟩Rs does not advect its own stream function ⟨χ⟩Rs,
+i.e., (2.23). Under the nonlinear term (2.19) alone, its rate of change is
+−d
+dt
+X
+s
+qs
+Z
+d3w η
+2
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+⟨χ⟩Rs
+
+x,y,z
+=
+X
+s
+qs
+Z
+d3w η ⟨χ⟩Rs ⟨vχ⟩Rs · ∇hs
+
+x,y,z
+= −
+X
+s
+qs
+Z
+d3w ηhs ⟨vχ⟩Rs · ∇⟨χ⟩Rs
+
+x,y,z
+= 0,
+(2.24)
+where, in going from the second to the third line, we have integrated by parts in the
+perpendicular plane, with the resulting expression vanishing by (2.23). Going from the
+first to the second line of (2.24) is somewhat more involved. The time derivative acts both
+on hs −qs ⟨χ⟩Rs Fs/Ts, whose evolution is given directly by the gyrokinetic equation
+(2.5), and on ⟨χ⟩Rs, which is determined by the field equations. To relate these two
+contributions, consider two arbitrary perturbed distribution functions h(1)
+s
+and h(2)
+s , with
+their associated fields determined by (2.7) and (2.8). Noting that, under the perpendicular
+average, the gyroaverage satisfies the identity (see §C):
+Z
+d3w hs ⟨χ⟩Rs
+
+⊥
+=
+Z
+d3w ⟨hsχ⟩r
+
+⊥
+,
+(2.25)
+
+
+8
+we have
+X
+s
+qs
+Z
+d3w h(1)
+s
+⟨χ⟩(2)
+Rs
+
+⊥
+=
+*
+δϕ(2)
+ X
+s
+qs
+Z
+d3w
+D
+h(1)
+s
+E
+r
+!
+−1
+c δA(2) ·
+X
+s
+qs
+Z
+d3w
+D
+wh(1)
+s
+E
+r
++
+⊥
+=
+*X
+s
+q2
+sns
+Ts
+δϕ(1)δϕ(2) −1
+4π δA(2) · ∇× δB(1)
++
+⊥
+=
+*X
+s
+q2
+sns
+Ts
+δϕ(1)δϕ(2) −δB(1) · δB(2)
+4π
++
+⊥
+.
+(2.26)
+In going from the first line to the second, we have used (2.25) and the definition of χ;
+from the second to the third, quasineutrality (2.7) and Ampère’s law (2.8); and from
+the third to the fourth, we have integrated by parts in the perpendicular plane and used
+δB = ∇× δA. The final expression in (2.26) is symmetric under the interchange of the
+two arbitrary distributions, from which it follows that
+X
+s
+qs
+*Z
+d3w
+ 
+h(1)
+s
+−qs ⟨χ⟩(1)
+Rs
+Ts
+Fs
+!
+⟨χ⟩(2)
+Rs
++
+⊥
+=
+X
+s
+qs
+*Z
+d3w
+ 
+h(2)
+s
+−qs ⟨χ⟩(2)
+Rs
+Ts
+Fs
+!
+⟨χ⟩(1)
+Rs
++
+⊥
+.
+(2.27)
+To leading order in (2.1), only perpendicular derivatives appear in (2.26), so (2.27) holds
+at each z, and therefore also after multiplication by η(z) and averaging along the field.
+Taking h(1)
+s
+= ∂hs/∂t and h(2)
+s
+= hs, whose associated fields are, by the linearity of the
+field equations, the time derivatives of those associated with hs, (2.27) implies that the
+two contributions generated by the time derivative in the first line of (2.24) are equal.
+Their sum is therefore twice the contribution in which the time derivative acts on the
+bracketed quantity therein, which, under the evolution of the nonlinear term alone, gives
+the second line.
+Since both ξs and η are arbitrary, we have shown that being a member of the class
+of quadratic invariants (2.20) is a sufficient condition for being a nonlinear invariant of
+the gyrokinetic equation (2.5). The proof of necessity is lengthy and offers little physical
+insight, so we have relegated it to §A.
+3. Restricted invariants
+Although every member of the class (2.20) is a nonlinear invariant, this property alone
+does not make a given member useful: rather, its utility is determined by its ‘budget’, i.e.,
+its time derivative under the full gyrokinetic system of equations. Since the nonlinearity
+conserves such invariants by construction, their budgets are determined entirely by the
+linear physics, giving rise to terms that can generally be partitioned into three broad
+classes: injection by external sources, such as forcing or equilibrium gradients; dissipation
+by, e.g., viscosity, resistivity, or inter-particle collisions; and ‘conversion’ terms that redis-
+tribute the invariant between, e.g., the fields and the particles, without being inherently
+associated with either injection or dissipation. Whether a given invariant provides useful
+constraints on the turbulence depends on the structure of these terms. Ideally, its injection
+
+
+9
+should be expressible in terms of physically meaningful (thermodynamic) quantities, such
+as turbulent fluxes, while its dissipation should be sign-definite, so that the invariant
+is irreversibly removed, typically at small scales in phase space. Conversion terms are
+often problematic: unless they vanish, or have a definite sign that allows them to be
+interpreted as injection or dissipation, the invariant can be created or destroyed by the
+linear dynamics alone, limiting its usefulness as a constraint on the nonlinear dynamics.
+With these criteria in mind, we ask which members of the invariant class (2.20) satisfy
+them, either in general or in physically relevant limits.
+3.1. Free energy
+The most stringent version of these criteria is to demand that the budget contains no
+conversion terms at all, consisting solely of injection and dissipation terms. Any such
+invariant must then be conserved exactly, by both the linear and nonlinear dynamics,
+once all the sources and sinks have been removed. In §D, we derive the general budget for
+the invariant class (2.20). Removing all equilibrium gradients that could act as sources
+(those of the equilibrium distribution function and flow) together with collisions, we find
+that [cf. (D 11)]:
+dX
+dt =
+X
+s
+qs
+Z
+d3w (ξs + η) ⟨χ⟩Rs (w∥b + vds) · ∇hs
+
+x,y,z
++
+X
+s
+Z
+d3w Tsh2
+s
+2Fs
+w∥b · ∇ξs
+
+x,y,z
+.
+(3.1)
+Given that both of the terms in (3.1) are conversion terms, the natural question to ask is
+whether any member of the class is conserved absolutely: are there weights ξs and η for
+which the right-hand side of (3.1) vanishes for every possible distribution function? One
+such invariant is the well-known free energy (Schekochihin et al. 2009; Abel et al. 2013),
+W =
+X
+s
+Z
+d3w Tsδf 2
+s
+2Fs
+
+x,y,z
++
+|δB|2
+8π
+
+x,y,z
+,
+(3.2)
+which is the temperature-weighted sum of (minus) the mean entropy density of species
+s due to the fluctuations around equilibrium and the energy of the magnetic-field
+perturbations. Using (2.3), quasineutrality (2.7), and the identity (2.26), the free energy
+can alternatively be written in terms of hs as
+W =
+X
+s
+Z
+d3w Tsh2
+s
+2Fs
+
+x,y,z
+−
+*X
+s
+q2
+sns
+2Ts
+δϕ2 −|δB|2
+8π
++
+x,y,z
+=
+X
+s
+Z
+d3w Ts
+2Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+hs
+
+x,y,z
+.
+(3.3)
+It is clear from (3.3) that the free energy is the member of the invariant class (2.20) with
+weights ξs = −η = 1, for which both terms in (3.1) vanish identically. We now show that,
+in a toroidal magnetic field, the free energy (3.2) is in fact the only member of the class
+whose budget contains no conversion terms.
+3.1.1. Uniqueness of the free energy
+In order for the budget to contain no conversion terms, the right-hand side of (3.1)
+must vanish for every possible hs; we will exploit our freedom in choosing the latter.
+Particularly useful in this regard are ‘passive’ distribution functions, i.e., those that do
+
+
+10
+not generate any electromagnetic fields, viz., χ = 0. This is equivalent to the condition
+X
+s
+qs
+Z
+d3w ⟨χ⟩sk⊥hsk⊥= 0
+(3.4)
+for all values of the fields δϕk⊥, δA∥k⊥, and δB∥k⊥. Being a passive distribution therefore
+imposes three conditions: the velocity integrals of hsk⊥against the three functions qsJ0,
+qsw∥J0, and µs2J1/as, summed over species, must vanish [cf. (2.16), (2.17), and (2.18)].
+It follows that any function, smooth or otherwise, whose integral against every passive
+distribution vanishes must be a combination of these three functions, i.e., a gyroaveraged
+potential of the form (2.15) for some other set of fields. Conversely, since these functions
+are linearly independent, hs can be chosen to generate any desired combination of fields.
+We will make use of these properties in what follows.
+First, suppose that the hs in (3.1) is passive. Then ⟨χ⟩Rs = 0, and only the second
+term therein remains. Since the three conditions implied by (3.4) can always be satisfied
+by a suitable choice of hs within any region of phase space, however small, this term
+vanishes for every passive hs only if
+w∥b · ∇ξs = 0,
+(3.5)
+where the derivative is taken at fixed (εs, µs). This means that ξs must be constant
+along the unperturbed orbits and, for trapped particles, take the same value for both
+signs of σ at the bounce points. Now, consider some arbitrary distribution function hs,
+and add to it any passive distribution δhs. Adding such a passive contribution leaves
+⟨χ⟩Rs unchanged, while the second term of (3.1) vanishes identically by (3.5). Since the
+right-hand side of (3.1) must vanish for both hs and hs + δhs, we thus require
+X
+s
+qs
+Z
+d3w (ξs + η) ⟨χ⟩Rs (w∥b + vds) · ∇δhs
+
+x,y,z
+= 0
+(3.6)
+for every passive δhs. Integrating the parallel-streaming and magnetic-drift terms by
+parts and using (3.5), it follows from (3.4) that, at each k⊥and z,
+(ξs + η)
+ w∥b · ∇+ ik⊥· vds
+
+⟨χ⟩sk⊥+ w∥(b · ∇η) ⟨χ⟩sk⊥
+= J0(as)
+ 
+δϕ′
+k⊥−
+w∥δA′
+∥k⊥
+c
+!
++ µs
+qs
+2J1(as)
+as
+δB′
+∥k⊥,
+(3.7)
+for some fields δϕ′
+k⊥, δA′
+∥k⊥, and δB′
+∥k⊥, which may themselves depend on k⊥and z, but
+not on velocity or species.
+Since the field equations contain no parallel derivatives, and hs may be chosen freely
+along the field line, the fields at a given z and their parallel derivatives there can be
+chosen independently. Let us first choose a purely electrostatic field that vanishes at that
+z, but whose parallel derivative does not. Every term on the left-hand side of (3.7) then
+vanishes except that in which the parallel derivative acts on the potential, leaving
+(ξs + η)w∥J0(as) b · ∇δϕk⊥= J0(as)
+ 
+δϕ′
+k⊥−
+w∥δA′
+∥k⊥
+c
+!
++ µs
+qs
+2J1(as)
+as
+δB′
+∥k⊥.
+(3.8)
+Since the weights are independent of k⊥, dividing (3.8) by the factor multiplying
+w∥(ξs + η) and comparing the result at two wavenumbers of different magnitude, the
+linear independence of the functions of velocity on the right-hand side requires that
+δB′
+∥k⊥= 0, and that the remaining coefficients are the same at both wavenumbers,
+
+
+11
+leaving
+w∥(ξs + η) = c1 + c2w∥,
+(3.9)
+where c1 and c2 are independent of k⊥, velocity, and species. Repeating this argument
+with a purely parallel vector potential, the left-hand side of (3.7) becomes, using (3.9),
+−(ξs + η)
+w2
+∥
+c J0(as) b · ∇δA∥k⊥= −
+
+c1w∥+ c2w2
+∥
+ J0(as)
+c
+b · ∇δA∥k⊥,
+(3.10)
+whereas the right-hand side contains no term proportional to w2
+∥, and so c2 = 0. Recalling
+that ξs may be a generalised function, the general solution of (3.9) is then
+ξs + η = f(z)P
+ 1
+w∥
+
++ g(z, µs) δ(w∥),
+(3.11)
+where P denotes the principal value, and the functions f and g are to be determined.
+Finally, we consider the terms in (3.7) that involve the fields themselves, rather than
+simply their parallel derivatives. Choosing a purely electrostatic field that, together with
+its parallel derivative, is real at the given z, every term on the left-hand side of (3.7)
+is real except that due to the magnetic drifts, which is imaginary. Since all functions of
+velocity on the right-hand side are real, the drift term must be matched by the imaginary
+parts of the fields there, i.e.,
+(ξs + η) k⊥· vds J0(as)δϕk⊥= J0(as)
+ 
+δϕ′′
+k⊥−
+w∥δA′′
+∥k⊥
+c
+!
++ µs
+qs
+2J1(as)
+as
+δB′′
+∥k⊥
+(3.12)
+for some real fields δϕ′′
+k⊥, δA′′
+∥k⊥, and δB′′
+∥k⊥. Now, the magnetic drifts take the form [cf.
+(2.6)]
+k⊥· vds = c2w2
+∥+ c1w∥+ cµµs + c0,
+(3.13)
+where the four terms are due to the curvature, Coriolis, ∇B, and the combination of
+the centrifugal and E × B drifts, respectively, while the coefficients c0, c1, c2, and cµ
+are independent of velocity [and distinct from those appearing in (3.9)]. The product of
+(3.11) and (3.13) is then
+(ξs + η) k⊥· vds = f
+ c2w∥+ c1
+
++ (cµµs + c0)
+
+fP
+ 1
+w∥
+
++ g δ(w∥)
+
+.
+(3.14)
+We now compare (3.12) and (3.14), noting that the left-hand side of the former is that of
+the latter multiplied by J0(as)δϕk⊥. The first term on the right-hand side of (3.14) is a
+polynomial in w∥, while the second, involving both a principal value and a delta function,
+is singular at w∥= 0. Since the right-hand side of (3.12) contains no such singularities,
+this second term must vanish for all µs. At any point along the field line at which the
+∇B drift is non-zero, so that cµ̸ = 0, this requires f = g = 0. In a toroidal magnetic
+field, the ∇B drift is non-zero everywhere along the field line, except possibly at isolated
+points at which the field-line curvature is exactly balanced by the pressure gradient [see
+(3.22)], and so f and g vanish everywhere except possibly at these points, which do not
+contribute to the average over z in (2.20). We are thus left with ξs = −η. Since η depends
+only on z, ξs is then independent of velocity, and (3.5) requires it to be constant along
+the field, viz., ξs = −η = constant. The invariant (2.20) is therefore proportional to the
+free energy (3.2), as claimed.
+
+
+12
+3.1.2. Free-energy budget
+Having shown that the free energy is the only member of the class (2.20) whose budget
+is free of conversion terms, we now restore the equilibrium gradients and collision terms
+therein. Setting ξs = −η = 1, the free-energy budget becomes (see §E)
+dW
+dt =
+X
+s
+
+Ts
+ 1
+Lns
+−
+3
+2LTs
+
+Γs + Qs
+LTs
+
+−dΩζ
+dx Πζ
++
+X
+s
+*Z
+d3w Tshs
+Fs
+X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+.
+(3.15)
+Here, the equilibrium gradients are defined in (2.11), and the radial particle and heat
+(more precisely, energy) fluxes for each species are, respectively,
+Γs =
+Z
+d3w ⟨hsvχ⟩r · ∇x
+
+x,y,z
+,
+(3.16)
+Qs =
+Z
+d3w εs ⟨hsvχ⟩r · ∇x
+
+x,y,z
+.
+(3.17)
+The gradient of the angular velocity Ωζ of the toroidal flow (2.2) multiplies the radial
+flux of toroidal angular momentum
+Πζ =
+X
+s
+Z
+d3w ms
+
+
+w ·
+ R2∇ζ
+
++ ΩζR2
+hsvχ
+
+r · ∇x
+
+x,y,z
+−
+
+(∇x) ·
+δBδB
+4π
++ 1
+c δJδA
+
+·
+ R2∇ζ
+
+x,y,z
+,
+(3.18)
+which consists of the angular momentum carried by the particles, through both their
+peculiar velocity and the mean flow, and of the Maxwell stress together with the
+electromagnetic momentum carried by the current [cf. equation (222) of Abel et al.
+(2013)]. The final term in (3.15) is the collisional dissipation, which is non-positive by
+Boltzmann’s H-theorem (Boltzmann 1896), a property that holds also for the linearised
+collision operator (Helander & Sigmar 2005; Abel et al. 2013). In a stellarator, or a
+non-rotating tokamak, Ωζ = 0, and the momentum-flux term in (3.15) is absent.
+The budget (3.15) has precisely the structure identified at the start of §3. Each injection
+term is the product of a turbulent flux and the equilibrium gradient that drives it, while
+the only sink is collisional and sign-definite; nothing else can inject or dissipate free
+energy. In a statistically steady state, the time-averaged injection must therefore be
+balanced by collisional dissipation, however small the collision frequency. Since collisions
+typically act only at fine scales in velocity space, the free energy injected at large scales
+must be transferred there by the turbulence, through the nonlinear phase mixing of
+the distribution function by the fluctuating fields: the phase-space, or ‘entropy’, cascade
+(Schekochihin et al. 2008, 2009; Tatsuno et al. 2009; Plunk et al. 2010; Bañón Navarro
+et al. 2011). In magnetised astrophysical plasmas, where the turbulence is often driven at
+scales far above the ion Larmor radius, this cascade determines how the turbulent energy
+is ultimately converted into heat, and how that heat is partitioned between species (Howes
+et al. 2006; Schekochihin et al. 2009; Told et al. 2015; Kawazura et al. 2019; Nastac et al.
+2024; Adkins et al. 2025). In magnetic-confinement fusion, by contrast, the injection terms
+in (3.15) are the turbulent fluxes themselves, multiplied by the equilibrium gradients that
+drive them. In a statistically steady state, the fluxes must then balance the rate at which
+the turbulence transfers free energy to collisional scales, so that any account of how the
+
+
+13
+turbulence saturates also determines the transport it produces. This balance has been
+used to construct scaling theories of turbulent transport and its saturation (see, e.g.,
+Barnes et al. 2011; Adkins et al. 2022, 2023; Ivanov et al. 2025a; Nies et al. 2026; Adkins
+et al. 2026). The absence of conversion terms is also consequential for linear theory
+in this context. Since the free energy is conserved by the nonlinearity, and otherwise
+changes only through injection and collisional dissipation, the growth rate of any linear
+instability is determined by the ratio of the injection to the free energy itself. Maximising
+this ratio over all possible distribution functions therefore yields an upper bound on the
+growth rate that holds for every instability of a given equilibrium, irrespective of the
+details of the linear dynamics (Helander & Plunk 2021, 2022; Plunk & Helander 2022).
+Each of these applications rests on the same two features of (3.15): the free energy is
+conserved by both the linear and nonlinear dynamics once sources and sinks are removed,
+and its budget otherwise consists solely of injection by turbulent fluxes and sign-definite
+collisional dissipation. As shown in §3.1.1, the free energy is the only member of the class
+(2.20) with these features in any toroidal magnetic field.
+3.2. Two-dimensional invariants
+This uniqueness of the free energy rests on two features of the linear dynamics: the
+parallel streaming, which forces the weight ξs to be constant along the unperturbed orbits
+[see (3.5)] and allows the combination ξs + η to be at most a principal value in w∥[see
+(3.11)], and the ∇B drift, which then removes this remaining freedom. Whenever the
+parallel streaming can be neglected, the first of these constraints is lifted, and the class
+(2.20) may, in principle, contain more absolute invariants. This is the case for fluctuations
+that do not vary along a straight magnetic field (see, e.g., appendix F of Schekochihin
+et al. 2009, or Plunk et al. 2010), and, more generally, in the ‘quasi-two-dimensional’
+limit, in which the frequencies of the fluctuations, together with the magnetic-drift and
+diamagnetic frequencies, are large compared to the transit frequency of the particles
+(Terry et al. 1982; Plunk 2015; Zocco et al. 2018). In either case, the dynamics at different
+points along the field line decouple, and the dependence of the weights ξs and η on z
+becomes arbitrary. For simplicity, we neglect the equilibrium flow and collisions for now,
+returning to them at the end of this section. With these assumptions, the general budget
+for the invariant class reduces to [cf. (D 11)]
+dX
+dt =
+X
+s
+qs
+Z
+d3w hs [ξsv∗s −(ξs + η) vds] · ∇⟨χ⟩Rs
+
+x,y,z
+,
+(3.19)
+where we have integrated the terms involving the magnetic drifts by parts in the perpen-
+dicular plane, and written the term arising from gradients of the plasma equilibrium in
+terms of the diamagnetic velocity
+v∗s = cTs
+qsB
+∂log Fs
+∂x
+b × ∇x = −cTs
+qsB
+ 1
+Lns
++
+ εs
+Ts
+−3
+2
+
+1
+LTs
+
+b × ∇x.
+(3.20)
+We now ask for which weights the right-hand side of (3.19) vanishes for every possible
+distribution function hs, using an argument analogous to that of §3.1.1. By definition,
+adding to an arbitrary hs any passive δhs leaves ⟨χ⟩Rs unchanged, and so the change in
+(3.19), which is linear in δhs, must vanish for every passive δhs. By (3.4), the combination
+ik⊥·[ξsv∗s −(ξs +η)vds] ⟨χ⟩sk⊥must then be a gyroaveraged potential of the form (2.15)
+at each k⊥and z. Following steps analogous to those leading from (3.7) to (3.11), first
+with a purely electrostatic field and then with a purely parallel vector potential, this
+requires k⊥· [ξsv∗s −(ξs + η)vds] to be independent of velocity and species for every k⊥,
+
+
+14
+i.e.,
+ξsv∗s −(ξs + η) vds = λ(z)
+(3.21)
+for some vector λ perpendicular to the magnetic field that is independent of both velocity
+and species. Conversely, if (3.21) holds, λ may be taken outside both the velocity integral
+and the sum over species in (3.19), and the remaining integral can, using (2.26), be written
+as a total perpendicular divergence that vanishes under the perpendicular average. The
+condition (3.21) is therefore both necessary and sufficient for a member of the class (2.20)
+to be an absolute invariant of two-dimensional dynamics.2
+Which weights satisfy (3.21) depends on the directions of the two drifts. The diamag-
+netic velocity (3.20) is always in the binormal direction b × ∇x, while, in the absence of
+an equilibrium flow, the directions of the magnetic drifts (2.6) are set by the field-line
+curvature b · ∇b and the gradient of the field strength ∇⊥log B. These are related by
+perpendicular equilibrium force balance
+b · ∇b = ∇⊥log B + 4π
+B2
+dp
+dx∇x,
+(3.22)
+where p is the total equilibrium pressure. In a straight, uniform magnetic field without
+gradients of the plasma equilibrium, both drifts vanish, and (3.21) is satisfied by any
+weights: every member of the class (2.20) is then an absolute invariant. These are the
+infinite family of two-dimensional invariants of Schekochihin et al. (2009) and Plunk et al.
+(2010), the member with ξs = 0 being the electrostatic invariant of the latter (see also
+§3.3.1).
+With both magnetic drifts and gradients of the plasma equilibrium, the binormal
+component of (3.21) involves the diamagnetic velocity, while its radial component involves
+only the radial magnetic drift vds · ∇x. If the latter is non-zero, the two components
+cannot, in general, be satisfied simultaneously, and the class contains no two-dimensional
+invariants. However, since the pressure gradient in (3.22) is in the direction of ∇x, it
+does not contribute to the radial components of the curvature and ∇B drifts, which
+are therefore both proportional to the geodesic curvature [b × (b · ∇b)] · ∇x. The radial
+magnetic drift thus vanishes for all particles wherever the geodesic curvature does. This is
+the case, for example, at the outboard midplane of an up-down symmetric tokamak, where
+the drift-wave instabilities that drive turbulence are often localised (see, e.g., Romanelli
+1989; Biglari et al. 1989; Beer 1995; Plunk et al. 2014; Plunk 2015; Ivanov et al. 2025b),
+and everywhere in an isodynamic field (Helander 2014). Wherever this holds, both drifts
+are parallel to b × ∇x, irrespective of the plasma pressure, and (3.21) is satisfied by the
+two-parameter family of weights
+ξs =
+λ −η vds · (b × ∇x)
+(vds −v∗s) · (b × ∇x),
+(3.23)
+2One could alternatively require that only the magnetic-drift terms in (3.19) vanish, retaining
+injection by the density and temperature gradients, by analogy with the free energy in §3.1.2.
+The same argument then gives (ξs + η)vds = λ(z), which is satisfied by the free energy, now
+weighted arbitrarily along the field, and, wherever the curvature and ∇B drifts in (2.6) are
+parallel, by weights inversely proportional to the magnetic drift. This is the case wherever the
+geodesic curvature vanishes, for which ξs + η = λ/[vds · (b × ∇x)] for any λ(z) [cf. (3.23)], or
+where the contribution of the equilibrium pressure gradient to the curvature b·∇b is negligible,
+such as at low plasma beta, for which ξs + η = λΩs/(w2
+∥+ w2
+⊥/2). The injection of these
+additional invariants is, however, not expressible in terms of the fluxes (3.16) and (3.17), and
+their collisional dissipation is not sign-definite. They therefore share none of the useful properties
+of the free energy discussed in §3.1.2.
+
+
+15
+where λ and η are arbitrary functions of z, and the principal value is to be taken where
+the denominator vanishes. The member of this family with η = 0 was found by Plunk
+(2015) for drift-kinetic ions and Boltzmann electrons, and extended to include finite-
+Larmor-radius effects by Costello & Plunk (2025b). Equation (3.23) shows that it is in
+fact an invariant of the full electromagnetic system with any number of kinetic species.
+Like every member of (3.23), it differs from the free energy in an important respect:
+it is conserved exactly even though the density and temperature gradients that drive
+the turbulence are present, its injection by the gradients being exactly cancelled by its
+conversion through the magnetic drifts. Where it is sign-definite, it can therefore be used
+to establish nonlinear stability (Plunk 2015; Costello & Plunk 2025b). The member with
+λ = 0 and η = −1 reduces to the free energy (3.3) when the gradients of the plasma
+equilibrium vanish, and is thus its continuation to finite gradients. In their absence,
+(3.23) reduces to ξs + η = λ/[vds · (b × ∇x)], which, since the curvature and ∇B drifts
+are then parallel, satisfies (3.21) even where the geodesic curvature is non-zero; it is the
+combination of plasma equilibrium gradients and geodesic curvature that removes these
+invariants.
+As promised, we now return to the role of finite equilibrium flows and collisions. In a
+tokamak, non-zero toroidal rotation (2.2) modifies the above results in three ways. First,
+the magnetic drifts acquire the Coriolis, centrifugal, and equilibrium E×B contributions
+[see (2.6)]. Second, the drive by the flow shear adds to that by the density and temperature
+gradients [see (2.5)], so that the derivative of the equilibrium distribution function in
+(3.20) is replaced by its gyroaverage taken at fixed laboratory-frame velocity, and the
+diamagnetic velocity remains in the binormal direction. Third, the advection by the flow
+gives rise, through the terms proportional to η, to the Reynolds and Maxwell stresses
+[see (D 10)]. The first two of these leave (3.23) unchanged in form wherever the full
+drift, including the Coriolis, centrifugal, and equilibrium E × B contributions, has no
+radial component, because the argument leading to (3.23) relies only on the direction
+of the drifts, and not on their dependence on velocity. Unlike the radial magnetic drift,
+however, the radial components of these additional drifts are not proportional to the
+geodesic curvature, and so do not, in general, vanish with it. The Reynolds and Maxwell
+stresses, on the other hand, vanish for a rigid rotation (see §E), but not in the presence
+of flow shear. Since they are proportional to η, and are not of the form of the terms
+in (3.19) that are removed by (3.21), flow shear therefore removes every member with
+η̸ = 0, including the free energy (and, in a straight field, the electrostatic invariant).
+Finally, collisions add the term
+X
+s
+*Z
+d3w Ts
+Fs
+
+ξshs −(ξs + η) qs ⟨χ⟩Rs
+Ts
+Fs
+ X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+(3.24)
+to the right-hand side of (3.19), which is sign-definite only when ξs = −η is a positive
+constant, i.e., for the free energy. Every two-dimensional invariant is therefore broken
+by collisions, at a rate set by the fastest collision frequency in the system. Like the
+two-dimensional invariants of Schekochihin et al. (2009) and Plunk et al. (2010), they
+nonetheless remain conserved on timescales short compared to the collision time, and at
+scales in phase space larger than those at which collisions act.
+3.3. Other invariants
+Taken together, the results of §3.1 and §3.2 show how the physics of a toroidal magnetic
+field progressively restricts the class (2.20): the magnetic drifts and gradients of the
+plasma equilibrium restrict the infinite family of two-dimensional invariants to (3.23),
+
+
+16
+which exists only where the geodesic curvature vanishes, while restoring the parallel
+streaming leaves only the free energy. Every other member of the class therefore has
+a budget containing conversion terms, even in the absence of sources and sinks. As
+discussed at the start of §3, this need not make such an invariant useless, provided that
+its conversion terms have a structure that admits a clear physical interpretation, or vanish
+in some physically relevant limit. We briefly discuss two further members of the class,
+one satisfying each of these criteria, that have already been identified in the literature.
+3.3.1. Gyrokinetic field invariant
+The first of these is the member of the class (2.20) with ξs = 0 and η = 1, viz.,
+Y = −1
+2
+X
+s
+qs
+Z
+d3w
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+⟨χ⟩Rs
+
+x,y,z
+=
+X
+k⊥
+*
+−
+X
+s
+q2
+sns
+2Ts
+(1 −Γ0s) |δϕk⊥|2 +
+ 
+k2
+⊥
+8π +
+X
+s
+βsΓ0s
+8πρ2s
+!
+|δA∥k⊥|2
++
+ 
+1 +
+X
+s
+βsΓ1s
+!
+|δB∥k⊥|2
+8π
++ 1
+2
+X
+s
+qsnsΓ1s
+
+δϕk⊥
+δB∗
+∥k⊥
+B
++ δϕ∗
+k⊥
+δB∥k⊥
+B
+ +
+z
+,
+(3.25)
+where the second equality follows from using (2.15) and the identity (2.26), and carrying
+out the resulting velocity integrals. Here, βs = 8πnsTs/B2 is the plasma beta of species
+s, while Γ0s = I0(bs)e−bs and Γ1s = [I0(bs) −I1(bs)]e−bs, with bs = k2
+⊥ρ2
+s/2, and I0 and
+I1 the modified Bessel functions of the first kind (Abramowitz & Stegun 1972). This is
+the gyrokinetic field invariant of Ivanov et al. (2025b), who originally defined it as the
+difference between the member with ξs = 1 and η = 0 and the free energy (3.3). As is
+clear from the second line of (3.25), it depends only on the fields, and, up to the choice
+of the weight η(z), it is in fact the only member of the class to do so. In the electrostatic
+limit, the field invariant is negative-definite and, for two-dimensional fluctuations in a
+straight, uniform magnetic field, it reduces to the electrostatic invariant of Plunk et al.
+(2010).
+The gyrokinetic field invariant has budget (see §F)
+dY
+dt =
+X
+s
+qs
+Z
+d3w ⟨χ⟩Rs
+ w∥b + vds
+
+· ∇hs
+
+x,y,z
++ dΩζ
+dx Π⊥
+−
+X
+s
+qs
+*Z
+d3w ⟨χ⟩Rs
+X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+,
+(3.26)
+where
+Π⊥=
+X
+s
+Z
+d3w ms
+
+
+w⊥·
+ R2∇ζ
+
+hsvχ
+
+r · ∇x
+
+x,y,z
+−
+
+(∇x) ·
+δBδB
+4π
++ 1
+c δJδA
+
+·
+ R2∇ζ
+
+x,y,z
+(3.27)
+is the part of the toroidal angular-momentum flux (3.18) carried by the perpendicular
+velocity of the particles and by the electromagnetic stresses. Unlike the free-energy budget
+(3.15), (3.26) contains no injection by the density and temperature gradients. Although
+the field invariant can be injected by flow shear, its budget otherwise consists solely of
+conversion terms arising from the parallel streaming and the magnetic drifts, together
+
+
+17
+with collisions. The parallel streaming term represents the exchange between the particles
+and fields due to their parallel motion; for long-wavelength electrostatic fluctuations, it
+is the work done by the parallel electric field on the parallel current. The term due to
+the magnetic drifts is, in the absence of an equilibrium flow,
+X
+s
+qs
+Z
+d3w ⟨χ⟩Rs vds · ∇hs
+
+x,y,z
+=
+X
+s
+Z
+d3w ms
+
+w2
+∥b · ∇b + w2
+⊥
+2 ∇⊥log B
+
+· ⟨hsvχ⟩r
+
+x,y,z
+,
+(3.28)
+i.e., the flux of (twice) the parallel kinetic energy of the particles along the field-line
+curvature, and of their perpendicular kinetic energy along the gradient of the field
+strength [cf. equation (2.17) of Ivanov et al. 2025b]. The collisional term in (3.26) is
+not sign-definite. However, since the collision operator is self-adjoint, this term can be
+rewritten so that the collision operator acts on the smooth function Fs ⟨χ⟩Rs, rather
+than on the fluctuating distribution function hs. Its magnitude is therefore set by the
+collision frequency multiplied by the amplitudes of hs and of the fields, independently of
+the fine-scale velocity structure of hs. It thus vanishes as the collision frequency tends
+to zero, in contrast to the collisional dissipation of the free energy, which remains finite
+in this limit (Schekochihin et al. 2008, 2009; Tatsuno et al. 2009; Kanekar et al. 2015;
+Adkins & Schekochihin 2018; Nastac et al. 2024).
+Given that the magnetic drifts are absent from the free-energy budget (3.15), the
+gyrokinetic-field-invariant budget (3.26) provides complementary information about their
+role. For a single unstable mode, Ivanov et al. (2025b) used it to distinguish slab from
+curvature-driven instabilities, according to which of the two conversion terms dominates,
+and to define good and bad magnetic curvature through the sign of (3.28). Combined
+with the negative-definiteness of the field invariant for electrostatic fluctuations, this
+showed that a broad class of electrostatic curvature-driven instabilities must be localised
+to regions of bad curvature, and that any instability in regions of good curvature must
+therefore be electromagnetic. The same budget also constrains the nonlinear saturated
+state. In a statistically steady state without flow shear, the time average of (3.26) must
+vanish, so that the conversion of the field invariant by the magnetic drifts is balanced, on
+average, by that due to the parallel streaming, up to a collisional term that vanishes as
+the collision frequency tends to zero. This is a constraint on how the turbulence samples
+regions of good and bad curvature that does not involve the density and temperature
+gradients at all, and is complementary to the balance between injection and collisional
+dissipation in the free-energy budget (3.15). Before Ivanov et al. (2025b), the electrostatic
+limit of the field invariant had been used to study trapped-particle modes in stellarators
+(Helander et al. 2013) and, in combination with the free energy, to obtain improved
+energetic bounds on the growth rates of gyrokinetic instabilities (Plunk & Helander
+2023). Since every member of the class (2.20) is a nonlinear invariant, a combination of
+the form W + ∆Y , as used by Plunk & Helander (2023), is also one for any constant
+∆, irrespective of the number of kinetic species and of whether the fluctuations are
+electrostatic or electromagnetic. For 0 ⩽∆⩽1, it is, moreover, positive-definite, being
+a convex combination of the free energy and the (non-negative) member with ξs = 1
+and η = 0. The energetic bounds of Plunk & Helander (2023) can thus be extended to
+fully electromagnetic gyrokinetics with any number of kinetic species, which we leave to
+future work.
+
+
+18
+3.3.2. Gyrokinetic helicity
+Whereas the field invariant isolates the role of the magnetic drifts, we may conversely
+ask which invariants would survive in their absence. Recall that, in §3.1.1, the parallel
+streaming alone restricted the weights to satisfy (3.11), and that it was only the ∇B drift
+that then eliminated the principal-value part of these weights [see (3.14)]. In a straight,
+uniform magnetic field, there is no such drift, and this part survives. Setting f = 1 and
+g = 0 in (3.11),3 together with η = 0 [any other constant value of η would simply add a
+multiple of the free energy (3.3)], the corresponding member of the class (2.20) is
+H =
+X
+s
+*Z
+d3w Ts
+2Fs
+P
+ 1
+w∥
+ 
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+2+
+x,y,z
+.
+(3.29)
+This is the gyrokinetic helicity of Chandran et al. (2026). That it is conserved in a
+straight, uniform magnetic field, in the absence of gradients of the plasma equilibrium
+and collisions, follows straightforwardly from (3.1). The second term therein vanishes
+because w∥is constant along the unperturbed orbits, while the first, by (2.27), reduces
+to a total derivative in z, and therefore also vanishes.
+Chandran et al. (2026) showed that the helicity (3.29) can be split into a ‘magnetofluid’
+part, involving only the fields and the low-order moments of the distribution function,
+and a kinetic ‘phase-space’ part, the two exchanging helicity through the linear dynamics.
+The former reduces to familiar quantities encountered in a number of reduced models
+of Alfvénic plasma turbulence: the cross helicity of reduced magnetohydrodynamics
+(RMHD, Kadomtsev & Pogutse 1974; Strauss 1976) on scales above the ion Larmor
+radius, the magnetic helicity of electron reduced magnetohydrodynamics (ERMHD,
+Schekochihin et al. 2009; Boldyrev et al. 2013) on scales below it, and the generalised
+helicity of models that retain electron inertia (Zocco & Schekochihin 2011; Adkins
+et al. 2024, 2025). The gyrokinetic helicity is thus the fully kinetic generalisation of
+the invariants that, in these models, give rise to the helicity barrier (Meyrand et al.
+2021). When Alfvénic turbulence is sufficiently ‘imbalanced’ — energetically dominated
+by fluctuations propagating in one direction along the equilibrium magnetic field — the
+simultaneous conservation of the free energy (3.2) and (the magnetofluid part of) the
+helicity (3.29) can prevent the imbalanced portion of the energy flux from cascading
+past the ion Larmor scale (Meyrand et al. 2021; Adkins et al. 2024). The resulting
+accumulation of energy at larger scales can instead excite ion-heating processes, changing
+the partition of energy between species (Squire et al. 2022, 2023; Adkins et al. 2025;
+Zhang et al. 2025) in a way consistent with in-situ observations (Bowen et al. 2024;
+McIntyre et al. 2025; Panchal et al. 2025). In the fully kinetic system, however, the
+magnetofluid part of the helicity is not separately conserved. Chandran et al. (2026)
+showed that it is converted into the phase-space part by the compressive fluctuations at
+a rate that is significant only on scales comparable to the ion Larmor radius. The phase-
+space helicity is not subject to the constraint that gives rise to the barrier: it can instead
+be transferred to sub-Larmor scales by nonlinear perpendicular phase mixing of the ion
+distribution function, alongside the ion entropy cascade (Schekochihin et al. 2008, 2009),
+and ultimately dissipated by ion collisions. The gyrokinetic helicity thus provides a route
+by which the turbulence can circumvent the helicity barrier, potentially enhancing the
+3The weight g δ(w∥) in (3.11) gives rise to further invariants in this limit, supported on the
+surface w∥= 0, on which the particles do not stream along the field. Like the zero-Larmor-radius
+invariants of §B, these are confined to a set of zero measure in velocity space, and we do not
+consider them further.
+
+
+19
+turbulent heating beyond that expected from reduced models that lack this phase-space
+channel (Chandran et al. 2026).
+The gyrokinetic helicity is, however, extremely fragile. Although we used the ∇B drift
+to eliminate it in §3.1.1, almost any departure from a straight, uniform magnetic field is
+on its own sufficient to break the conservation thereof, as can be seen from its budget in
+general geometry, which is derived in §G. Most obviously, the magnetic drifts give rise
+to a conversion term [the third in (G 5)], in which, unlike that of the curvature drift, the
+contribution of the ∇B drift retains the singular weight P(1/w∥). Even in the absence
+of magnetic drifts, the parallel acceleration of the particles by the mirror, electrostatic,
+and centrifugal forces causes w∥to vary along the unperturbed orbits at fixed (εs, µs),
+so that the weight P(1/w∥) is not constant along them [see the fifth term in (G 5)]; for
+trapped particles, 1/w∥even changes sign at the bounce points. Perhaps most simply, the
+helicity is not conserved even in a straight magnetic field of constant strength, provided
+that it is sheared. The argument following (3.29) for its conservation relied on the first
+term of (3.1) reducing to a total derivative in z, which, by (2.27), requires the fields
+associated with b · ∇hs to be the parallel derivatives of those associated with hs. In a
+sheared field, however, the perpendicular wavenumber, and hence the arguments of the
+Bessel functions in (2.15), vary along the field, so that this is no longer the case [the
+antisymmetric combination in the fourth term of (G 5) does not vanish]. Alongside these
+conversion terms, the helicity is injected by the density, temperature, and flow gradients
+through fluxes weighted, in part, by P(1/w∥) [the first two terms in (G 5)], which are
+dominated by the slowest particles, while its collisional term is not sign-definite.
+The rates at which these conversion terms modify the helicity are set by the magnetic
+geometry. For example, the conversion due to the parallel acceleration occurs on the time
+taken for this acceleration to change the parallel velocity of a particle appreciably. Being
+proportional to w∥, this time is shortest for precisely the particles with small parallel
+velocities that are emphasised by the weight P(1/w∥), and so the helicity that they carry
+is never conserved in a field whose strength varies along it, however slowly. The helicity
+can therefore at best be approximately conserved, and only if all of these conversion terms
+act on timescales long compared to those on which the turbulence evolves. In a tokamak,
+however, this is rarely the case: the parallel correlation length of the turbulence is often
+comparable to the scale on which the magnetic geometry varies (e.g., the connection
+length; see Barnes et al. 2011; Nies et al. 2026; Adkins et al. 2026), while the magnetic-
+drift frequency is comparable to the frequencies of the drift-wave instabilities that drive
+the turbulence. In the solar wind, the conservation of the helicity is likewise broken by the
+large-scale gradients associated with the radial expansion of the wind, an effect that is
+likely to be particularly significant in the near-Sun environment, where the field geometry
+changes most rapidly. Whether the helicity constrains the turbulence there, and hence
+whether a helicity barrier can form, therefore depends on whether this conversion is slow
+compared to the nonlinear evolution of the turbulence.
+4. Summary and discussion
+In this paper, we have identified the complete class of quadratic nonlinear invariants
+of local gyrokinetics. The nonlinearity in the gyrokinetic equation (2.5) is advection by a
+velocity that is divergence-free in the plane perpendicular to the magnetic field, and that
+does not advect its own stream function, the gyroaveraged potential ⟨χ⟩Rs. As a result,
+any quadratic quantity built from weighted combinations of the distribution function
+hs and the gyroaveraged potential ⟨χ⟩Rs in the manner of (2.20) is conserved by the
+nonlinearity (§2.3). In §A, we showed that the converse is also true: every quadratic
+
+
+20
+quantity averaged over the whole of phase space that is conserved by the nonlinearity
+is a member of this class. This necessity and sufficiency holds for fully electromagnetic
+gyrokinetics with any number of kinetic species, in general magnetic geometry, and in
+the presence of toroidal rotation (for axisymmetric geometries).
+Being conserved by the nonlinearity does not, however, make an invariant useful; its
+usefulness is instead determined by its time derivative, or ‘budget’, under the remaining
+linear terms. Demanding that this budget contain no conversion terms — those that
+merely redistribute the invariant without being inherently associated with either injection
+or dissipation — we showed that the free energy (3.2) is the only member of the
+class to satisfy this in any toroidal magnetic field (§3.1.1). Notably, because the class
+(2.20) is complete, this result is exhaustive: the free energy is not merely a convenient
+choice of invariant for a toroidal plasma, but the only quadratic invariant of local
+gyrokinetics whose budget consists solely of injection by the turbulent fluxes and sign-
+definite collisional dissipation. Any further quadratic constraint on the turbulence must
+therefore come from members of the class whose budgets contain conversion terms, and
+which are thus conserved only approximately, or in particular limits. This uniqueness
+can be understood as a consequence of the presence of both parallel streaming and the
+∇B drift. Since particles stream along the magnetic field, an invariant must weight each
+particle in the same way at every point along its orbit, and the exchange between the
+particles and the fields due to the streaming must cancel; apart from the free energy,
+this is possible only for an invariant that weights each particle by the time it takes to
+stream along the field [see (3.11)]. The ∇B drift, however, acts even on particles that
+do not move along the field, precisely those particles that such a weighting emphasises,
+and so rules out any such invariant, leaving only the free energy. Whenever the parallel
+streaming can be neglected, the constraint that it imposes is lifted, giving rise to the
+two-dimensional invariants discussed in §3.2. In a toroidal magnetic field with gradients
+of the plasma equilibrium, these survive only where the geodesic curvature vanishes,
+such as at the outboard midplane of an up-down symmetric tokamak or everywhere
+in an isodynamic field, where they form the two-parameter family (3.23). This family
+contains the invariant of Plunk (2015) and Costello & Plunk (2025b), now generalised to
+fully electromagnetic gyrokinetics with any number of kinetic species. Finally, in §3.3, we
+discussed two further potentially useful members of the class whose budgets nonetheless
+contain conversion terms. The first is the gyrokinetic field invariant (3.25) of Ivanov
+et al. (2025b), the only member of the class that depends on the fields alone, and whose
+budget contains no injection by the density and temperature gradients. The second is
+the gyrokinetic helicity (3.29) of Chandran et al. (2026), which is conserved in a straight,
+uniform magnetic field, but whose conservation is broken by almost any departure from
+it (e.g., magnetic shear).
+For turbulence in magnetic-confinement devices, our results provide a concrete foun-
+dation for the many approaches that rely upon the free-energy budget. As discussed in
+§3.1.2, the balance between the injection of free energy by the turbulent fluxes and its
+collisional dissipation has been used to construct scaling theories of turbulent transport
+and its saturation (see, e.g., Barnes et al. 2011; Adkins et al. 2023; Ivanov et al. 2025a;
+Nies et al. 2026; Adkins et al. 2026). Our results show that, in a toroidal magnetic field,
+this is the only exact balance of its kind, with no other quadratic invariant able to
+supply a second, independent relation between the turbulent fluxes and their dissipation.
+The general budget, derived in §D, provides a systematic way of identifying members
+of the class that are conserved approximately. For a given magnetic geometry and type
+of turbulence, one can ask which choice of weights appearing in (2.20) minimises the
+conversion terms relative to the rate at which the turbulence evolves, and hence which
+
+
+21
+member of the class is closest to being conserved. The two-dimensional invariants (3.23)
+are one example of this, being conserved wherever the turbulence is localised to regions of
+vanishing geodesic curvature and is sufficiently quasi-two-dimensional. This suggests that
+arguments based on the joint conservation of several invariants, such as the dual cascades
+of two-dimensional gyrokinetic turbulence (Plunk et al. 2010), could be generalised to
+toroidal geometry. Even members whose conservation is broken outright can constrain the
+saturated state through their time-averaged budgets, as we discussed for the gyrokinetic
+field invariant in §3.3.1.
+The completeness of the class also has implications for energetic bounds and nonlinear
+stability. Since the free energy changes only through injection and collisional dissipation,
+maximising the ratio of the former to the free energy itself yields an upper bound on the
+growth rate of every instability of a given equilibrium (Helander & Plunk 2021, 2022;
+Plunk & Helander 2022). These bounds have since been sharpened using generalised
+forms of the free energy, extended to include bounce-averaged electrons, further tightened,
+and compared with the growth rates of normal modes across a wide range of magnetic
+geometries (Plunk & Helander 2023; Costello & Plunk 2025a; Podavini et al. 2025;
+Costello & Plunk 2025c). Each of these relies on a quadratic quantity whose evolution
+is unaffected by the nonlinearity, which must therefore be a member of the class (2.20).
+Optimising over the full class thus yields the tightest bound that can be obtained in
+this way. The same reasoning applies to proofs of nonlinear stability. The nonlinear
+contribution to the evolution of a quadratic quantity is cubic in the fluctuations, and so
+changes sign with them, while the linear contribution does not; a quadratic functional
+that is non-increasing for fluctuations of arbitrary amplitude must therefore be conserved
+by the nonlinearity, and hence be a member of the class. The existence of a quadratic
+proof of nonlinear stability is thereby reduced to a linear problem: whether any positive-
+definite member of (2.20) has a budget that is non-positive for every distribution function.
+Conversely, if no such member exists, no quadratic functional can establish nonlinear
+stability, and any such proof must be sought amongst non-quadratic quantities. Solving
+this problem for particular magnetic geometries, with any number of kinetic species and
+including electromagnetic effects, would determine whether the stability results of Plunk
+(2015) and Costello & Plunk (2025b) can be extended beyond the regions of vanishing
+geodesic curvature to which they are currently restricted.
+To conclude, the free energy holds a special place in gyrokinetic theory not merely by
+convention, but because the geometry of a toroidal magnetic field singles it out as the only
+quadratic invariant whose budget is free of conversion terms. Every other member of the
+class (2.20) is either restricted to particular regions of the magnetic field or physical limits,
+as for the two-dimensional invariants, or has a budget containing conversion terms, as for
+the gyrokinetic field invariant and the gyrokinetic helicity, its usefulness then depending
+on the structure and rate of this conversion. The classification presented here, together
+with the budget of the invariant class [see (D 11)], provides a systematic starting point for
+identifying which of these invariants constrain gyrokinetic turbulence in a given physical
+system, and for exploiting them in theories of its growth and nonlinear saturation.
+Acknowledgements
+The authors would like to thank P. J. Costello, P. Helander, and G. G. Plunk for
+helpful discussions and suggestions at various stages of this project. Generative-AI tools,
+principally Claude Opus 5.5 and Fable 5.1, were used to verify the algebra reported in this
+paper, alongside checking for errors in typesetting; we otherwise take full responsibility
+for its contents.
+
+
+22
+Funding
+The work of T.A. was supported in part by the Laboratory Directed Research and
+Development (LDRD) Program at the Princeton Plasma Physics Laboratory for the
+U.S. Department of Energy under Contract No. DE-AC02-09CH11466. The United States
+Government retains a non-exclusive, paid-up, irrevocable, world-wide license to publish
+or reproduce the published form of this manuscript, or allow others to do so, for United
+States Government purposes.
+Declaration of interests
+The authors report no conflicts of interest.
+Data availability
+Data sharing is not applicable to this article as no new data were created or analysed.
+
+
+23
+Appendix A. Proof of necessity condition of (2.20)
+Working in terms of the modified distribution function
+gs = hs −qs ⟨χ⟩Rs
+Ts
+Fs,
+(A 1)
+our starting point is the quadratic quantity
+X =
+X
+s
+Z
+d3w Ts
+2Fs
+gsˆgs
+
+x,y,z
+=
+X
+k⊥
+X
+s
+Z
+d3w Ts
+2Fs
+g∗
+sk⊥ˆgsk⊥
+
+z
+,
+(A 2)
+where ‘∗’ denotes the complex conjugate, and ˆgs is the ‘dual distribution’ to gs. The
+perpendicular translational invariance implied by the local limit (see §2.2) means that ˆgs
+can, without loss of generality, be written in Fourier space as
+ˆgsk⊥= qsFs
+Ts
+X
+s′
+qs′
+Z
+d3w′ Kss′(z, z′, k⊥, w, w′)gs′k⊥(z′, w′)
+
+z′
+(A 3)
+for some kernel Kss′. This kernel need not be an ordinary function: it may contain delta
+functions, principal values, and their derivatives, and we make no assumptions about its
+smoothness. From the form of (A 2), it is straightforward to show that this kernel may,
+without loss of generality, be taken to satisfy the conjugate and symmetry properties
+Kss′(z, z′, k⊥, w, w′) = Kss′(z, z′, −k⊥, w, w′)∗,
+(A 4)
+Kss′(z, z′, k⊥, w, w′) = Ks′s(z′, z, −k⊥, w′, w),
+(A 5)
+respectively. Similarly, the field equations (2.16), (2.17), and (2.18) are linear in hsk⊥,
+and therefore in gsk⊥. The gyroaveraged potential due to some distribution function gs
+can therefore be written as
+⟨χ⟩sk⊥(z, w) =
+X
+s′
+qs′
+Z
+d3w′ Lss′(z, k⊥, w, w′)gs′k⊥(z, w′),
+(A 6)
+where the left-hand side is defined as in (2.15). The exact form of the field kernel Lss′
+appearing in (A 6) can be derived from the field equations; the following proof relies
+only on a number of its properties which follow directly from the structure of the field
+equations themselves, and so we choose not to state its form here. One such property is
+the symmetry
+Lss′(z, k⊥, w, w′) = Ls′s(z, k⊥, w′, w),
+(A 7)
+which follows from (2.27) [written in Fourier space with (A 6) substituted, and noting
+that the two distribution functions are arbitrary].
+Note that where required, we will work in terms of the velocity coordinates w =
+(w∥, µs), with associated integral element and delta function:
+d3w = 2πB
+ms
+dµsdw∥,
+δ(w −w′) = ms
+2πB δ(w∥−w′
+∥)δ(µs −µ′
+s).
+(A 8)
+Here, the integral over gyroangle has been carried out, as is appropriate for integrands
+that are independent of gyroangle at fixed Rs, which is the case for all integrals considered
+here. The reason for this change from the coordinates w = (εs, µs, σ) in which the
+gyrokinetic equation (2.5) was written is that we will consider the structure of the kernel
+Kss′ on the surfaces w∥= 0 and µs = 0, both of which are more easily expressed
+in w = (w∥, µs) coordinates; in particular, the associated distribution functions are
+continuous across w∥= 0 for µs > 0. However, our final result (2.20) is expressed in terms
+
+
+24
+of a general set of coordinates w, and therefore is independent of this choice. Indeed,
+the difference in the gyrokinetic equation due to this change of coordinates occurs in the
+parallel-streaming term, which is a linear term not treated in what follows.
+Throughout the remainder of this appendix, we prove that (A 2) will be nonlinearly
+conserved by the gyrokinetic system of equations (2.5), (2.7), (2.9), and (2.10) only if the
+dual distribution function ˆgs is given by
+ˆgs = ξsgs −η qs ⟨χ⟩Rs
+Ts
+Fs + δ2(w⊥)
+X
+s′̸=s
+r
+TsTs′
+msms′
+s
+Fs/Ts
+Fs′/Ts′ κss′ gs′
+w⊥=0,
+(A 9)
+for dimensionless weights ξs = ξs(z, w), η = η(z), and κss′ = κss′(z, w∥), with ξs
+independent of gyroangle and κss′ symmetric in its species labels. These weights need not
+be ordinary functions; in particular, ξs may contain principal values or delta functions in
+velocity. The final term in (A 9), present only when there is more than one species, gives
+rise to a set of zero-Larmor-radius invariants: it couples different species only at µs = 0,
+where their gyroaveraged potentials coincide. Further discussion of the nature of these
+invariants, and our reasons for not considering them in the main text, are given in §B.
+The proof proceeds as follows. In §A.1, we use the fact that the nonlinear term must
+conserve (A 2) separately within each triad of interacting wavenumbers to derive an
+identity that the kernel Kss′ should satisfy. In §A.2, we use this identity to show that
+Kss′ is local in z and contains no derivatives along the field line. Finally, in §A.3, we
+use it again to determine the dependence of Kss′ on velocity, species, and wavenumber,
+showing that it consists of a delta function on the diagonal w = w′, a multiple of the
+field kernel Lss′, and the zero-Larmor-radius term, which together give (A 9).
+A.1. Triad condition
+Under the action of the nonlinear term (2.19) alone, the rate of change of (A 2) is
+dX
+dt =
+X
+s
+Z
+d3w Ts
+2Fs
+∂gs
+∂t ˆgs + gs
+∂ˆgs
+∂t
+
+x,y,z
+=
+X
+s
+Z
+d3w Ts
+Fs
+ˆgs
+∂gs
+∂t
+
+x,y,z
+= −
+X
+s
+Z
+d3w Ts
+Fs
+ˆgs ⟨vχ⟩Rs · ∇gs
+
+x,y,z
+.
+(A 10)
+In going from the first line to the second, we have used the symmetry of (A 2) under
+the interchange of gs and ˆgs, while from the second to the third, we have used the
+gyrokinetic equation (2.5) written in terms of gs, together with (2.23). In Fourier space,
+(A 10) becomes
+dX
+dt = −
+X
+s
+X
+k⊥
+Z
+d3w Ts
+Fs
+ˆgsk⊥
+c
+B b ·
+ ∇⟨χ⟩Rs × ∇gs
+
+−k⊥
+
+z
+=
+X
+s
+X
+k⊥+k⊥′+k⊥′′=0
+ c
+B b · (k⊥
+′ × k⊥
+′′)
+Z
+d3w Ts
+Fs
+ˆgsk⊥⟨χ⟩sk⊥′ gsk⊥′′
+
+z
+.
+(A 11)
+Grouping the terms by their triads {k⊥, k⊥
+′, k⊥
+′′}, it can also be written as
+dX
+dt =
+X
+{k⊥,k⊥′,k⊥′′}
+
+N(k⊥, k⊥
+′, k⊥
+′′) + N ∗(k⊥, k⊥
+′, k⊥
+′′)
+
+,
+(A 12)
+
+
+25
+where
+N(k⊥, k⊥
+′, k⊥
+′′)
+=
+X
+cyclic
+X
+s
+ c
+B b · (k⊥× k⊥
+′)
+Z
+d3w Ts
+Fs
+ˆgsk⊥
+ ⟨χ⟩sk⊥′ gsk⊥′′ −⟨χ⟩sk⊥′′ gsk⊥′
+z
+, (A 13)
+and the sum is over cyclic permutations of wavenumbers, which leave the scalar triple
+product b · (k⊥× k⊥
+′) unchanged when k⊥+ k⊥
+′ + k⊥
+′′ = 0. We thus require that N = 0
+for all k⊥, k⊥
+′, and k⊥
+′′ in order for (A 2) to be conserved by the nonlinear term.4
+A.2. Locality in z
+We now prove that Kss′ is local in z and contains no derivatives along the field line,
+viz.,
+Kss′(z, z′, k⊥, w, w′) = Kss′(z, k⊥, w, w′)δ(z −z′).
+(A 14)
+Physically, this follows from the fact that the nonlinearity (2.19) acts on each perpendic-
+ular plane independently: it contains no derivatives along the field, and, since the field
+equations are local in z, the advecting velocity ⟨vχ⟩Rs at a given z is determined entirely
+by the distribution functions at that same z. Distributions at different z are therefore
+advected by velocities that can be prescribed independently of one another, and so no
+correlation between them can be preserved in general. The following subsections make
+this argument precise using (A 13).
+A.2.1. A property of passive distributions
+As discussed in §3.1, a distribution function is passive if it generates no fields, satisfying
+(3.4); since gs = hs whenever ⟨χ⟩Rs = 0, this definition applies equally to gs. There, we
+showed that any function whose integral against every passive distribution vanishes must
+be a gyroaveraged potential of the form (2.15), and that a distribution function can be
+chosen to generate any desired combination of δϕk⊥, δA∥k⊥, and δB∥k⊥. In particular, it
+can be chosen to generate only one of them, a fact that we will now exploit.
+Consider a triad of wavenumbers k⊥+ k⊥
+′ + k⊥
+′′ = 0 with the magnitudes k′
+⊥and k′′
+⊥
+distinct, together with test distributions gsk⊥′ and gsk⊥′′ at k⊥
+′ and k⊥
+′′, i.e., smooth
+distribution functions that we are free to choose. Suppose that some function of velocity
+ˆgsk⊥, smooth or otherwise, satisfies
+X
+s
+Z
+d3w Ts
+Fs
+ˆgsk⊥⟨χ⟩sk⊥′ gsk⊥′′ = 0
+(A 15)
+for every gsk⊥′ and every passive gsk⊥′′; then ˆgsk⊥must be identically zero. To see this,
+note that, by (3.4), the factor multiplying gsk⊥′′ in (A 15) must be of the form
+Ts
+Fs
+ˆgsk⊥⟨χ⟩sk⊥′ = qs
+
+c1J′′
+0 −c2J′′
+0
+w∥
+c + c3
+µs
+qs
+2J′′
+1
+a′′s
+
+,
+(A 16)
+4To see this, consider a distribution function containing only the three modes of a single triad,
+together with their complex conjugates, with k⊥and k⊥
+′ chosen to be non-collinear but otherwise
+generic. No other triad can then be formed from these modes, so (A 12) reduces to N + N ∗= 0,
+i.e., the real part of N must vanish. Since ˆgsk⊥depends only on gs′k⊥[see (A 3)], N is linear
+in each of gsk⊥, gsk⊥′, and gsk⊥′′. Multiplying gsk⊥by an arbitrary phase therefore multiplies
+N by the same phase, and so its imaginary part must also vanish independently. Note that, in
+arriving at this result, we have used no properties of the kernel Kss′ other than (A 3), (A 4),
+and (A 5).
+
+
+26
+where the primes here indicate the wavenumbers at which the arguments of the Bessel
+functions are evaluated, and c1, c2, and c3 are species- and velocity-independent con-
+stants, which depend linearly on the fields generated by gsk⊥′. Now, if gsk⊥′ is chosen to
+generate only an electrostatic potential, then ci = Aiδϕk⊥′; if it is chosen to generate only
+a parallel magnetic vector potential, then ci = BiδA∥k⊥′; and if it is chosen to generate
+only a parallel magnetic field perturbation, then ci = CiδB∥k⊥′, for some constants Ai,
+Bi, and Ci. Dividing by the field amplitudes, (A 16) then implies that, for these three
+choices,
+Ts
+Fs
+ˆgsk⊥J′
+0 = qs
+
+A1J′′
+0 −A2J′′
+0
+w∥
+c + A3
+µs
+qs
+2J′′
+1
+a′′s
+
+,
+(A 17)
+−Ts
+Fs
+ˆgsk⊥J′
+0
+w∥
+c = qs
+
+B1J′′
+0 −B2J′′
+0
+w∥
+c + B3
+µs
+qs
+2J′′
+1
+a′′s
+
+,
+(A 18)
+Ts
+Fs
+ˆgsk⊥
+µs
+qs
+2J′
+1
+a′s
+= qs
+
+C1J′′
+0 −C2J′′
+0
+w∥
+c + C3
+µs
+qs
+2J′′
+1
+a′′s
+
+.
+(A 19)
+Multiplying (A 17) by −w∥/c, subtracting the result from (A 18), and collecting powers
+of w∥, we then have that
+w2
+∥:
+A2J′′
+0 = 0,
+(A 20)
+w1
+∥:
+(A1 −B2)J′′
+0 + A3
+µs
+qs
+2J′′
+1
+a′′s
+= 0,
+(A 21)
+w0
+∥:
+B1J′′
+0 + B3
+µs
+qs
+2J′′
+1
+a′′s
+= 0.
+(A 22)
+Since J0 and (µs/qs)2J1/as are linearly independent functions of µs, it follows that
+A2 = B1 = B3 = A3 = 0, and A1 = B2. Then,
+Ts
+Fs
+ˆgsk⊥J′
+0 = qsA1J′′
+0.
+(A 23)
+The right-hand sides of (A 23) and (A 19) are both smooth functions of velocity. Since J0
+and (µs/qs)2J1/as never vanish simultaneously (J0 is unity at µs = 0, and J0 and J1 have
+distinct zeros at non-zero argument), ˆgsk⊥must itself be a smooth function of velocity.
+Given that k′
+⊥and k′′
+⊥are distinct, we may therefore evaluate (A 23) at a value of µs for
+which J′
+0 vanishes but J′′
+0 is non-zero, from which it follows that A1 = 0, and therefore
+ˆgsk⊥= 0 by continuity. Thus, there exists no non-zero function of velocity, multiplied
+by the gyroaveraged potential of an arbitrary distribution at one wavenumber, that is
+orthogonal to every passive distribution at another wavenumber of a different magnitude.
+We will use this result in §A.2.2 to show that the kernel vanishes for distinct z and z′.
+A.2.2. Reduction to a single argument in z
+Consider two disjoint intervals in z, which we denote ¯z1 and ¯z2, and a triad in which
+gsk⊥′ and gsk⊥′′ are supported (i.e., non-zero only) in ¯z1, while gsk⊥is supported in ¯z2.
+In the two terms of (A 13) containing ˆgsk⊥′ or ˆgsk⊥′′, the associated parentheses consist
+of products of gsk⊥or ⟨χ⟩sk⊥, which are supported in ¯z2, with distribution functions or
+potentials at k⊥
+′ or k⊥
+′′, which are supported in ¯z1. Since the field kernel appearing in
+(A 6) is local in z, these products must vanish identically, and the triad reduces to the
+
+
+27
+single term containing ˆgsk⊥:
+X
+s
+ c
+B b · (k⊥× k⊥
+′)
+Z
+d3w Ts
+Fs
+ˆgsk⊥
+ ⟨χ⟩sk⊥′ gsk⊥′′ −⟨χ⟩sk⊥′′ gsk⊥′
+z
+= 0.
+(A 24)
+Note that, while gsk⊥is supported only in ¯z2, ˆgsk⊥need not be, owing to the dependence
+of Kss′ on both z and z′; the integrand of (A 24) is nonetheless supported only in ¯z1, as
+gsk⊥′ and gsk⊥′′ only have support there.
+Given that we are constructing a proof that must hold for all distribution functions,
+we are at liberty to choose the magnitudes k′
+⊥and k′′
+⊥to be distinct, and gsk⊥′′ to be
+passive, such that the second term in the parentheses of (A 24) vanishes. Multiplying
+gsk⊥′′ by an arbitrary smooth function of z supported in ¯z1, which leaves it passive since
+the field equations are local in z, multiplies the integrand by the same function, and so
+the remaining term in the integrand of (A 24) must vanish at each z in ¯z1. Dropping the
+non-zero prefactor (c/B)b · (k⊥× k⊥
+′), we thus have
+X
+s
+Z
+d3w Ts
+Fs
+ˆgsk⊥⟨χ⟩sk⊥′ gsk⊥′′ = 0
+(A 25)
+for every gsk⊥′ and every passive gsk⊥′′. This is (A 15), and so, by the result of §A.2.1,
+ˆgsk⊥= 0 in ¯z1. From (A 3), this means that
+Z
+d3w′ Kss′(z, z′, k⊥, w, w′)gs′k⊥(z′, w′)
+
+z′ = 0
+(A 26)
+for all z in ¯z1 and all gs′k⊥supported in ¯z2, and so the kernel vanishes whenever z and
+z′ lie in disjoint intervals. It can therefore consist only of a delta function and a finite
+number of its derivatives (Hörmander 1990)
+Kss′(z, z′, k⊥, w, w′) =
+J
+X
+j=0
+K(j)
+ss′(z, k⊥, w, w′)∂j
+zδ(z −z′),
+(A 27)
+for some finite J, which we take to be the highest order for which K(J)
+ss′ is non-zero.
+A.2.3. Vanishing parallel derivatives
+We now prove that the only term that can be retained in (A 27) is that with j = 0.
+Consider the triad formed by the three distribution functions
+gsk⊥eic1z/z0,
+gsk⊥′eic2z/z0,
+gsk⊥′′eic3z/z0,
+(A 28)
+where z0 is a real, non-zero parameter, c1, c2, and c3 are real constants satisfying
+c1 + c2 + c3 = 0 [all of the phases appearing in the triad (A 28) must cancel], and
+the test distributions gsk⊥, gsk⊥′, and gsk⊥′′ are otherwise arbitrary smooth functions of
+z. Substituting (A 27) into (A 3), each parallel derivative acts either on the phase or on
+the test distribution, the former producing a factor proportional to 1/z0. The triad (A 13)
+therefore becomes a polynomial in 1/z0 of degree J, whose leading coefficient arises only
+from K(J)
+ss′ with all J derivatives acting on the phase. Let
+ˆg(J)
+sk⊥(z, w) = qsFs
+Ts
+X
+s′
+qs′
+Z
+d3w′ K(J)
+ss′ (z, k⊥, w, w′)gs′k⊥(z, w′)
+(A 29)
+denote the dual of gsk⊥computed with this contribution alone, and similarly for ˆg(J)
+sk⊥′
+and ˆg(J)
+sk⊥′′. Since the triad must vanish for all z0, its coefficient of z−J
+0
+must vanish.
+
+
+28
+Furthermore, multiplying gsk⊥by an arbitrary smooth function of z multiplies the
+integrand of this coefficient by the same function, and so the integrand must vanish
+at each z. Dropping common non-zero prefactors, the resulting condition becomes
+cJ
+1 I1 + cJ
+2 I2 + cJ
+3 I3 = 0,
+(A 30)
+where
+I1 =
+X
+s
+Z
+d3w Ts
+Fs
+ˆg(J)
+sk⊥
+ ⟨χ⟩sk⊥′ gsk⊥′′ −⟨χ⟩sk⊥′′ gsk⊥′
+,
+I2 =
+X
+s
+Z
+d3w Ts
+Fs
+ˆg(J)
+sk⊥′
+ ⟨χ⟩sk⊥′′ gsk⊥−⟨χ⟩sk⊥gsk⊥′′
+,
+I3 =
+X
+s
+Z
+d3w Ts
+Fs
+ˆg(J)
+sk⊥′′
+ ⟨χ⟩sk⊥gsk⊥′ −⟨χ⟩sk⊥′ gsk⊥
+
+.
+(A 31)
+Substituting c1 = −(c2 + c3) into (A 30), it is straightforward to show that I1 = I2 =
+I3 = 0 for J ⩾2 and I1 = I2 = I3 for J = 1. We thus consider the case of J = 1; the
+argument for J ⩾2 is identical, since there I1 = I2 = I3 = 0 directly. We are again free
+to choose the test distributions appearing in (A 28), and take the magnitude k′′
+⊥to be
+distinct from both k⊥and k′
+⊥. We first assume that gsk⊥′ and gsk⊥′′ are passive, such
+that I1 = 0. Then, using I1 = I2, we have that
+X
+s
+Z
+d3w Ts
+Fs
+ˆg(J)
+sk⊥′ ⟨χ⟩sk⊥gsk⊥′′ = 0
+(A 32)
+for every gsk⊥and every passive gsk⊥′′. This is (A 15) with the roles of k⊥and k⊥
+′
+interchanged, and so, by the result of §A.2.1, we have that ˆg(J)
+sk⊥′ = 0. Since ˆg(J)
+sk⊥′ depends
+only on gsk⊥′, this holds for any passive distribution function, irrespective of gsk⊥and
+gsk⊥′′. We have thus shown that the dual of any passive distribution function vanishes
+for J > 0. Finally, we take gsk⊥′′ to be passive, with gsk⊥and gsk⊥′ arbitrary. Then
+ˆg(J)
+sk⊥′′ = 0, so I3 = 0, and, using I1 = I3,
+X
+s
+Z
+d3w Ts
+Fs
+ˆg(J)
+sk⊥⟨χ⟩sk⊥′ gsk⊥′′ = 0
+(A 33)
+for every gsk⊥′ and every passive gsk⊥′′. This is precisely (A 15), and so again ˆg(J)
+sk⊥= 0.
+Since gsk⊥is arbitrary, this requires K(J)
+ss′ = 0, which contradicts the definition of J as
+the highest order for which K(J)
+ss′ is non-zero unless J = 0 [where (A 30) is just the triad
+(A 13), and gives no further information]. Only the leading-order term of the summation
+in (A 27) therefore survives. Substituting this into (A 3), the delta function removes the
+average over z′, up to a factor depending only on z that we can absorb into the definition
+of Kss′. The dual distribution at a given z thus depends only on the distribution function
+at that same z, with no parallel derivatives, viz.,
+ˆgsk⊥(z, w) = qsFs
+Ts
+X
+s′
+qs′
+Z
+d3w′ Kss′(z, k⊥, w, w′)gs′k⊥(z, w′).
+(A 34)
+A.3. Specific form of the kernel
+Given that both Lss′ and Kss′ are local in z, we henceforth suppress the z argument
+for brevity. Using both (A 6) and (A 34), consider a single contribution to the first term
+
+
+29
+of the triad (A 13):
+X
+s
+ c
+B b · (k⊥× k⊥
+′)
+Z
+d3w Ts
+Fs
+ˆgsk⊥⟨χ⟩sk⊥′ gsk⊥′′
+
+z
+=
+X
+s
+*
+c
+B b · (k⊥× k⊥
+′)
+Z
+d3w Ts
+Fs
+ X
+s′′
+qs′′
+Z
+d3w′′ Lss′′(k′
+⊥, w, w′′)gs′′k⊥′(w′′)
+!
+·
+ 
+qsFs
+Ts
+X
+s′
+qs′
+Z
+d3w′ Kss′(k⊥, w, w′)gs′k⊥(w′)
+!
+gsk⊥′′(w)
++
+z
+=
+*
+c
+B b · (k⊥× k⊥
+′)
+X
+s
+X
+s′
+X
+s′′
+qsqs′qs′′
+Z
+d3w
+Z
+d3w′
+Z
+d3w′′
+· Ks′′s(k⊥, w′′, w)Ls′′s′(k′
+⊥, w′′, w′)gsk⊥(w)gs′k⊥′(w′)gs′′k⊥′′(w′′)
++
+z
+,
+(A 35)
+where, in the final equality, we have relabelled s →s′′, s′ →s, and s′′ →s′, and similarly
+for the velocities. The wavenumber prefactor, sums over charges, velocity integrals, and
+distributions are common to all possible permutations generated by the cyclic sum
+appearing in (A 13). This means that, given it must vanish pointwise in z and for every
+wavenumber triad, we have:
+0 = Ks′′s(k⊥, w′′, w)Ls′′s′(k′
+⊥, w′′, w′) −Ks′s(k⊥, w′, w)Ls′s′′(k′′
+⊥, w′, w′′)
++ Kss′(k⊥
+′, w, w′)Lss′′(k′′
+⊥, w, w′′) −Ks′′s′(k⊥
+′, w′′, w′)Ls′′s(k⊥, w′′, w)
++ Ks′s′′(k⊥
+′′, w′, w′′)Ls′s(k⊥, w′, w) −Kss′′(k⊥
+′′, w, w′′)Lss′(k′
+⊥, w, w′).
+(A 36)
+We will now use the identity (A 36) to determine the behaviour of the kernel Kss′ and, in
+particular, where it is allowed to be singular. It will be notationally convenient to write
+the argument of the Bessel functions as as = k⊥ρs [see (2.15)], where here ρs = w⊥/Ωs
+is the Larmor radius of a particle of species s with perpendicular velocity w⊥[this allows
+for notation such as ρ′
+s′ = w′
+⊥/Ωs′]. Note that we use this velocity-dependent definition
+only within the following subsections; elsewhere, ρs denotes the thermal Larmor radius,
+as stated in §2.1.
+A.3.1. Smoothness away from w∥= w′
+∥
+Returning to the triad identity (A 13), we choose the test distributions gsk⊥and gsk⊥′ to
+be passive, and gsk⊥′′ to be arbitrary. Then ⟨χ⟩sk⊥= ⟨χ⟩sk⊥′ = 0, so the term containing
+ˆgsk⊥′′ vanishes, as does one half of each of the other two terms. Since the triad must
+vanish at each z, we have that
+X
+s
+Z
+d3w Ts
+Fs
+(ˆgsk⊥′gsk⊥−ˆgsk⊥gsk⊥′) ⟨χ⟩sk⊥′′ = 0,
+(A 37)
+where we have divided by the non-zero prefactor b · (k⊥× k⊥
+′). Substituting (A 34) for
+both dual distribution functions, and relabelling s ↔s′ and w ↔w′ in the second term,
+this becomes
+X
+s
+X
+s′
+qsqs′
+Z
+d3w
+Z
+d3w′ gsk⊥(w)gs′k⊥′(w′)
+(A 38)
+·
+
+Kss′(k⊥
+′, w, w′) ⟨χ⟩sk⊥′′ (w) −Ks′s(k⊥, w′, w) ⟨χ⟩s′k⊥′′ (w′)
+
+= 0
+
+
+30
+for every passive gsk⊥and gs′k⊥′. This is equivalent to the condition considered in §A.2.1,
+but now imposed on two distributions at once. Any distribution at any wavenumber
+k⊥can be written as a passive distribution plus a combination of three distributions
+that generate only δϕk⊥, only δA∥k⊥, and only δB∥k⊥, respectively. Substituting such
+a decomposition into (A 38) for both distribution functions, the term in which both
+are passive vanishes, and every remaining term is proportional to a field generated by
+either gsk⊥or gs′k⊥′. Each such field is a velocity integral of the distribution against a
+combination of the three functions of velocity appearing in (2.15). The square bracket
+in (A 38) must therefore be a sum of terms, each of which is either one of these three
+functions of w at k⊥multiplied by some function of w′, or some function of w multiplied
+by one of the three functions of w′ at k⊥
+′. In every such product, one factor is a known
+smooth function [i.e., one of the functions in (2.15)], while the other may be singular.
+We henceforth call any finite sum of products of this kind ‘separable’.
+We are free to choose gsk⊥′′ to generate only one of the three fields appearing in (2.15).
+Substituting the potentials resulting from each of these three choices into the square
+bracket in (A 38) and dividing by the field amplitudes, we find that, from δϕ,
+Kss′(k⊥
+′, w, w′)J0(k′′
+⊥ρs) −Ks′s(k⊥, w′, w)J0(k′′
+⊥ρ′
+s′) = (. . . );
+(A 39)
+from δA∥,
+−Kss′(k⊥
+′, w, w′)w∥J0(k′′
+⊥ρs) + Ks′s(k⊥, w′, w)w′
+∥J0(k′′
+⊥ρ′
+s′) = (. . . );
+(A 40)
+and from δB∥,
+Kss′(k⊥
+′, w, w′)µs
+qs
+2J1(k′′
+⊥ρs)
+k′′
+⊥ρs
+−Ks′s(k⊥, w′, w)µ′
+s′
+qs′
+2J1(k′′
+⊥ρ′
+s′)
+k′′
+⊥ρ′
+s′
+= (. . . ),
+(A 41)
+where we have absorbed any constants (independent of velocity or species) into the
+separable sums appearing on the right-hand sides of these expressions, denoted here by
+‘. . . ’. Adding w′
+∥times (A 39) to (A 40), and subtracting J0(k′′
+⊥ρ′
+s′) times (A 41) from
+(µ′
+s′/qs′)2J1(k′′
+⊥ρ′
+s′)/k′′
+⊥ρ′
+s′ times (A 39), eliminates Ks′s(k⊥, w′, w), giving
+(w∥−w′
+∥)J0(k′′
+⊥ρs)Kss′(k⊥
+′, w, w′) = (. . . ),
+(A 42)
+and
+
+J0(k′′
+⊥ρs)µ′
+s′
+qs′
+2J1(k′′
+⊥ρ′
+s′)
+k′′
+⊥ρ′
+s′
+−J0(k′′
+⊥ρ′
+s′)µs
+qs
+2J1(k′′
+⊥ρs)
+k′′
+⊥ρs
+
+Kss′(k⊥
+′, w, w′) = (. . . ),
+(A 43)
+respectively. In (A 42), the known functions of w in the separable terms are the three
+functions in (2.15) at k⊥, while the known functions of w′ are the five functions
+J0(k′
+⊥ρ′
+s′),
+w′
+∥J0(k′
+⊥ρ′
+s′),
+w′2
+∥J0(k′
+⊥ρ′
+s′),
+µ′
+s′
+qs′
+2J1(k′
+⊥ρ′
+s′)
+k′
+⊥ρ′
+s′
+,
+w′
+∥
+µ′
+s′
+qs′
+2J1(k′
+⊥ρ′
+s′)
+k′
+⊥ρ′
+s′
+,
+(A 44)
+which depend on the magnitude k′
+⊥, but not on k⊥or k⊥
+′′. If the kernel were an ordinary
+function, the separable terms would be smooth, meaning that (A 42) and (A 43) would
+immediately imply that the kernel is smooth wherever either prefactor is non-zero. Here,
+however, the separable terms may themselves be singular, and so more work is required
+to constrain the form of the kernel, as follows.
+Hold the wavenumber k⊥
+′ fixed and vary the other two wavenumbers of the triad,
+which, since k⊥+ k⊥
+′ + k⊥
+′′ = 0, must change together. This leaves Kss′(k⊥
+′, w, w′)
+unchanged in (A 42), while varying both the prefactor J0(k′′
+⊥ρs) and the known functions
+
+
+31
+of w on the right-hand side, which depend on k′′
+⊥and k⊥, respectively. We also fix the
+two species s and s′, and integrate (A 42) over w′ against any smooth function S(w′)
+whose integrals against each of the five functions (A 44) vanish. The separable terms
+whose dependence on w′ is one of these five functions, and whose dependence on w is
+therefore unknown, then vanish, leaving
+J0(k′′
+⊥ρs)I(w) = c1J0(k⊥ρs) + c2w∥J0(k⊥ρs) + c3
+µs
+qs
+2J1(k⊥ρs)
+k⊥ρs
+,
+(A 45)
+where
+I(w) =
+Z
+d3w′ (w∥−w′
+∥)Kss′(k⊥
+′, w, w′)S(w′)
+(A 46)
+is the same for every triad containing k⊥
+′. The coefficients c1, c2, and c3, which arise from
+integrating the remaining separable terms against S(w′), are independent of velocity,
+but may depend on the wavenumbers k⊥and k⊥
+′′. Since k⊥
+′′ may be any vector not
+parallel to k⊥
+′, its magnitude k′′
+⊥can take any positive value and, for each such value,
+k⊥= |k⊥
+′ + k⊥
+′′| varies over some interval. We now use this freedom three times to show
+that I = 0. First, consider two triads in which the two values of k′′
+⊥are chosen such that
+the corresponding Bessel functions J0(k′′
+⊥ρs) have no common zeros, which holds unless
+the ratio of these values is a ratio of two zeros of J0. At any velocity, at least one of
+these two Bessel functions is non-zero, and dividing (A 45) by it shows that I must be a
+smooth function of velocity. Next, consider a triad with k⊥= k′′
+⊥, which exists whenever
+k′′
+⊥> k′
+⊥/2. Then (A 45) becomes
+
+I(w) −c1 −c2w∥
+
+J0(k′′
+⊥ρs) = c3
+µs
+qs
+2J1(k′′
+⊥ρs)
+k′′
+⊥ρs
+.
+(A 47)
+At a value of µs where J0(k′′
+⊥ρs) vanishes, J1(k′′
+⊥ρs) does not, and so c3 = 0. Then
+I = c1 + c2w∥away from the zeros of J0(k′′
+⊥ρs), and therefore everywhere, since I is
+a smooth function. Finally, consider another triad where k⊥and k′′
+⊥are distinct, and
+for which the constants in (A 45) take some other values c′
+1, c′
+2, and c′
+3. Substituting
+I = c1 + c2w∥and collecting powers of w∥, we have that
+w1
+∥:
+c2J0(k′′
+⊥ρs) = c′
+2J0(k⊥ρs),
+(A 48)
+w0
+∥:
+c1J0(k′′
+⊥ρs) = c′
+1J0(k⊥ρs) + c′
+3
+µs
+qs
+2J1(k⊥ρs)
+k⊥ρs
+.
+(A 49)
+The three Bessel-function terms appearing in (A 48) and (A 49) are linearly independent
+functions of µs, and we therefore conclude that c1 = c2 = 0, and so I = 0.
+Since I vanishes for every such S(w′), and the five functions (A 44) are linearly
+independent, (w∥−w′
+∥)Kss′(k⊥
+′, w, w′) must, as a function of w′, be a combination
+of these five functions, with coefficients that are (possibly singular) functions of w. The
+same is true with the roles of the two velocities exchanged. By (A 5), Kss′(k⊥
+′, w, w′) =
+Ks′s(−k⊥
+′, w′, w), and repeating the argument above for the latter kernel shows that
+(w∥−w′
+∥)Kss′(k⊥
+′, w, w′) is also, as a function of w, a combination of the same five
+functions evaluated for species s. These two statements are consistent only if each
+coefficient in the first is itself a combination of the same five functions of w, as can
+be seen by integrating over w′ against a smooth function that isolates any one of these
+coefficients. Thus, (w∥−w′
+∥)Kss′(k⊥
+′, w, w′) is a finite sum of products of known smooth
+functions of w and w′, with constant coefficients. Since k⊥
+′ is arbitrary, we may relabel
+
+
+32
+it as k⊥, and so
+Mss′(k⊥, w, w′) = (w∥−w′
+∥)Kss′(k⊥, w, w′)
+(A 50)
+is a smooth function, even though Kss′ itself need not be. This is the key result of
+this section: the kernel Kss′ is a smooth function away from w∥= w′
+∥. Any singular
+contributions to Kss′, such as the delta function appearing in (A 9), must therefore be
+located on this surface.
+A.3.2. Singular contributions
+We now determine the form of the singular contributions to Kss′. By the definition of
+Mss′ (A 50), the difference Kss′−Mss′P[1/(w∥−w′
+∥)], where P denotes the principal value,
+vanishes when multiplied by w∥−w′
+∥, and must therefore be proportional to δ(w∥−w′
+∥),
+viz.,
+Kss′(k⊥, w, w′) = Mss′(k⊥, w, w′) P
+ 
+1
+w∥−w′
+∥
+!
++ Nss′(k⊥, w′
+∥, µs, µ′
+s′)δ(w∥−w′
+∥),
+(A 51)
+where Nss′ need not be a smooth function. The first term is singular only where Mss′ is
+non-zero at w∥= w′
+∥. These two terms are constrained by the relation (A 43). Substituting
+(A 51) into the latter, we have that
+Uss′Mss′P
+ 
+1
+w∥−w′
+∥
+!
++ Uss′Nss′δ(w∥−w′
+∥) = (. . . ),
+(A 52)
+where ‘. . . ’ once again denotes separable terms, and we have defined, for brevity,
+Uss′(k′′
+⊥, µs, µ′
+s′) = J0(k′′
+⊥ρs)µ′
+s′
+qs′
+2J1(k′′
+⊥ρ′
+s′)
+k′′
+⊥ρ′
+s′
+−J0(k′′
+⊥ρ′
+s′)µs
+qs
+2J1(k′′
+⊥ρs)
+k′′
+⊥ρs
+.
+(A 53)
+However, neither a principal value nor a delta function in w∥−w′
+∥can be balanced
+by separable terms. To see this, hold w∥−w′
+∥fixed, and integrate both sides over the
+remaining variables w′
+∥, µs, and µ′
+s′ against an arbitrary smooth function thereof. Each
+(separable) product on the right-hand side then gives a smooth function of w∥−w′
+∥: one
+factor in each product is smooth, and changing w∥−w′
+∥simply shifts the argument of
+that factor. The left-hand side, however, gives the sum of a smooth function with both
+the principal value and delta function appearing in (A 52) multiplied by the integral of
+Uss′Mss′ at w∥= w′
+∥and of Uss′Nss′, respectively. Such a function is smooth only if both
+of these integrals vanish, and, since the smooth function that we integrated against is
+arbitrary, it follows that
+Uss′Mss′
+w∥=w′
+∥= 0,
+Uss′Nss′ = 0,
+(A 54)
+for every k′′
+⊥, which can take any positive value at fixed k⊥. Both singular terms in (A 51)
+can therefore only be non-zero where Uss′ vanishes, at every k′′
+⊥. Expanding the Bessel
+functions for small argument, we find that
+Uss′ =
+µ′
+s′
+qs′ −µs
+qs
+
++ k′′2
+⊥
+8
+µs
+qs
+ ρ2
+s + 2ρ′2
+s′
+
+−µ′
+s′
+qs′
+ ρ′2
+s′ + 2ρ2
+s
+
++ O
+ k′′4
+⊥
+
+.
+(A 55)
+
+
+33
+The zeroth-order term vanishes only if µs/qs
+= µ′
+s′/qs′, for which, using ρ2
+s
+=
+(2c2/B)(ms/qs)(µs/qs), the second-order term reduces to
+k′′2
+⊥
+8
+µs
+qs
+ ρ′2
+s′ −ρ2
+s
+
+= c2k′′2
+⊥
+4B
+µs
+qs
+2 ms′
+qs′ −ms
+qs
+
+.
+(A 56)
+For s = s′, the zeroth-order condition alone gives µs = µ′
+s. For s̸ = s′, we assume that no
+two species share the same charge-to-mass ratio, in which case both orders vanish only
+at µs = µ′
+s′ = 0. At any other pair of velocities, Uss′ is non-zero throughout some small
+region around them for a sufficiently small k′′
+⊥, and so, by (A 54), both of the factors
+multiplying Uss′ vanish there. In particular, the first is smooth and vanishes everywhere
+on the surface w∥= w′
+∥[except possibly on the line µs = µ′
+s (for s = s′) or at the point
+µs = µ′
+s′ = 0 (for s̸ = s′), but, by continuity, it must vanish there as well]. A smooth
+function that vanishes at w∥= w′
+∥is w∥−w′
+∥multiplied by another smooth function, and
+so the principal value in the first term of (A 51) is not singular; it is simply the function
+Rss′(k⊥, w, w′) = Mss′(k⊥, w, w′)
+w∥−w′
+∥
+,
+(A 57)
+that is smooth everywhere, including at µs = µ′
+s′ = 0. In other words, the kernel contains
+no principal value in w∥−w′
+∥, and can therefore be written as
+Kss′(k⊥, w, w′) = Rss′(k⊥, w, w′) + Nss′(k⊥, w′
+∥, µs, µ′
+s′)δ(w∥−w′
+∥).
+(A 58)
+The remaining singular contributions are thus contained in Nss′, whose form we now
+determine.
+For s = s′, the above has shown that Nss′ is only non-zero for µs = µ′
+s. In this case,
+Uss′ vanishes at µs = µ′
+s for every k′′
+⊥, and is therefore µs −µ′
+s multiplied by a smooth
+function. Since this function is non-zero for sufficiently small k′′
+⊥, the second condition
+in (A 54) implies that (µs −µ′
+s)Nss′ = 0. By the same property of delta functions used
+to obtain (A 51), Nss′ is then proportional to δ(µs −µ′
+s), with a coefficient that depends
+only on k⊥, w′
+∥, and µ′
+s. Together with the delta function already present in (A 58), their
+product is a delta function in velocity [see (A 8)], which we write as
+Ts
+q2sFs
+ξs(k⊥, w)δ(w −w′),
+(A 59)
+where ξs need not be smooth; it may, for example, contain principal values or delta
+functions. For s̸ = s′, Nss′ is non-zero only at µs = µ′
+s′ = 0. Since Nss′ does not depend
+on k′′
+⊥, the coefficient of each power of k′′
+⊥in the second condition in (A 54) must vanish
+independently. At zeroth order, (µ′
+s′/qs′ −µs/qs)Nss′ = 0. Taking µs/qs −µ′
+s′/qs′ and
+µs/qs + µ′
+s′/qs′ as independent variables in place of µs and µ′
+s′, this condition implies
+that Nss′ is proportional to a delta function in the first. Since Nss′ is non-zero only at
+µs = µ′
+s′ = 0, its dependence on the second must then consist of a delta function and a
+finite number of its derivatives (Hörmander 1990), viz.,
+Nss′ = δ
+µs
+qs
+−µ′
+s′
+qs′
+
+n
+X
+j=0
+cj δ(j)
+µs
+qs
++ µ′
+s′
+qs′
+
+,
+(A 60)
+where δ(j) denotes the j-th derivative of the delta function, and the coefficients cj need
+not be smooth. Note that these coefficients are distinct from those appearing in (A 45),
+and may depend on both k⊥and w∥. At second order, using (A 55), the second condition
+
+
+34
+in (A 54) becomes
+c2
+16B
+ms′
+qs′ −ms
+qs
+
+δ
+µs
+qs
+−µ′
+s′
+qs′
+
+n
+X
+j=2
+j(j −1)cj δ(j−2)
+µs
+qs
++ µ′
+s′
+qs′
+
+= 0,
+(A 61)
+meaning that, since we are assuming that all species have different charge-to-mass ratios,
+cj = 0 for j ⩾2. Collecting these results, our expression for the kernel (A 58) becomes
+Kss′(k⊥, w, w′) = δss′ Ts
+q2sFs
+ξs(k⊥, w)δ(w −w′) + Rss′(k⊥, w, w′)
+(A 62)
++ (1 −δss′) δ(w∥−w′
+∥) δ
+µs
+qs
+−µ′
+s′
+qs′
+ 
+c0 δ
+µs
+qs
++ µ′
+s′
+qs′
+
++ c1 δ′
+µs
+qs
++ µ′
+s′
+qs′
+
+.
+Further constraints on the form of (A 62) come from substituting it into the triad
+identity (A 13). Since each singular part in (A 62) is a delta function in the difference
+between the parallel velocities of the two arguments of the kernel, and the field kernels
+are smooth, only the second and third terms of (A 36), in which the kernel has arguments
+w and w′, contain delta functions in w∥−w′
+∥. Therefore, the coefficient of δ(w∥−w′
+∥) in
+Kss′(k⊥
+′, w, w′)Lss′′(k′′
+⊥, w, w′′) −Ks′s(k⊥, w′, w)Ls′s′′(k′′
+⊥, w′, w′′)
+(A 63)
+must vanish identically. We multiply this by qs′′gs′′k⊥′′(w′′), sum over s′′, and integrate
+over w′′, choosing gs′′k⊥′′ to generate only one of the three fields. By (A 6), the field kernels
+then become gyroaveraged potentials which, after dividing by the field amplitude, are
+the corresponding functions in (2.15) at k⊥
+′′. For s = s′, choosing in turn only δϕk⊥′′
+and only δB∥k⊥′′ gives
+
+ξs(k⊥
+′, w) −ξs(k⊥, w)
+
+J0(k′′
+⊥ρs) = 0,
+(A 64)
+
+ξs(k⊥
+′, w) −ξs(k⊥, w)
+ µs
+qs
+2J1(k′′
+⊥ρs)
+k′′
+⊥ρs
+= 0.
+(A 65)
+Since these two Bessel-function terms never vanish simultaneously, ξs(k⊥
+′, w)
+=
+ξs(k⊥, w) for any two non-collinear wavenumbers, and hence, via a third wavenumber
+chosen to be collinear with neither, for any two wavenumbers. Thus, the weight
+ξs is independent of wavenumber, viz., ξs
+=
+ξs(w). For s̸
+=
+s′, (A 5) gives
+Ks′s(k⊥, w′, w) = Kss′(−k⊥, w, w′), whose singular part is given by (A 62) with
+the constants cj evaluated at −k⊥. Choosing gs′′k⊥′′ to generate only δϕk⊥′′, the
+coefficient of δ(w∥−w′
+∥)δ(µs/qs −µ′
+s′/qs′) is then
+1
+X
+j=0
+
+cj(k⊥
+′)J0(k′′
+⊥ρs) −cj(−k⊥)J0(k′′
+⊥ρ′
+s′)
+
+δ(j)
+µs
+qs
++ µ′
+s′
+qs′
+
+= 0.
+(A 66)
+Expanding the Bessel functions about zero Larmor radius and using the identity
+f(x)δ′(x) = f(0)δ′(x) −f ′(0)δ(x), the coefficients of δ′ and δ give
+c1(k⊥
+′) −c1(−k⊥) = 0,
+(A 67)
+c0(k⊥
+′) −c0(−k⊥) = −c2k′′2
+⊥
+4B
+ms
+qs
+−ms′
+qs′
+
+c1.
+(A 68)
+The first of these shows that c1 is independent of wavenumber. Exchanging k⊥
+′ ↔−k⊥in
+the second, which leaves k′′
+⊥unchanged, reverses the sign of its left-hand side but not of its
+right-hand side, and so c1 = 0 and c0 is independent of wavenumber. By (A 5), c0 is also
+symmetric in s and s′. Then, since δ(µs/qs −µ′
+s′/qs′)δ(µs/qs +µ′
+s′/qs′) ∝δ2(w⊥)δ2(w′
+⊥)
+
+
+35
+with a constant of proportionality that must be symmetric in s and s′, we may write the
+kernel (A 62) as
+Kss′(k⊥, w, w′) = δss′ Ts
+q2sFs
+ξs(w)δ(w −w′) + Rss′(k⊥, w, w′)
+(A 69)
++ (1 −δss′)
+TsTs′
+qsqs′p
+msms′FsF ′
+s′
+κss′(w∥) δ(w∥−w′
+∥) δ2(w⊥) δ2(w′
+⊥),
+where F ′
+s′ denotes Fs′ evaluated at w′.
+A.3.3. Determining the remainder
+The first and third terms in (A 69) are both individually conserved [see §2.3 and §B,
+respectively], and the linearity of (A 36) therefore implies that the remainder term Rss′
+satisfies this condition on its own. We may thus replace Kss′ by Rss′ in (A 36) and, since
+Rss′ is a smooth function, evaluate it at coincident velocities.
+We first consider the diagonal of Rss′. Setting s = s′ = s′′ and w = w′ = w′′ in (A 36)
+gives
+0 = Rss(k⊥, w, w) [Lss(k′
+⊥, w, w) −Lss(k′′
+⊥, w, w)]
++ Rss(k⊥
+′, w, w) [Lss(k′′
+⊥, w, w) −Lss(k⊥, w, w)]
++ Rss(k⊥
+′′, w, w) [Lss(k⊥, w, w) −Lss(k′
+⊥, w, w)] .
+(A 70)
+For a triad with k′
+⊥= k′′
+⊥, this becomes
+
+Rss(k⊥
+′, w, w) −Rss(k⊥
+′′, w, w)
+
+[Lss(k′
+⊥, w, w) −Lss(k⊥, w, w)] = 0.
+(A 71)
+At each velocity, one of the two brackets in (A 71) must vanish. If k⊥and k′
+⊥are distinct,
+the second bracket is non-zero at almost all velocities, since Lss(k⊥, w, w) varies with k⊥,
+and so the first bracket must vanish there; by continuity, it then vanishes at all velocities.
+Thus, Rss(k⊥, w, w) = Rss(k⊥, w, w), i.e., on the diagonal, Rss′ depends only on the
+magnitude of the wavenumber. Next, set s′ = s and w′ = w in (A 36), and consider a
+triad with k⊥= k′
+⊥. By the above, the second and third terms cancel, as do the fifth and
+sixth, leaving
+
+Rs′′s(k⊥, w′′, w) −Rs′′s(k⊥
+′, w′′, w)
+
+Ls′′s(k⊥, w′′, w) = 0.
+(A 72)
+Since the field kernel is non-zero at almost all velocities, the first bracket must vanish
+there, and so, by continuity, at all velocities. Thus, Rss′(k⊥, w, w′) depends only on k⊥,
+and the symmetry property (A 5) gives
+Rss′(k⊥, w, w′) = Rs′s(k⊥, w′, w).
+(A 73)
+To relate Rss′ to the field kernel, consider a triad with k′
+⊥= k′′
+⊥, and replace (s′, w′) by
+(s, w) and (s′′, w′′) by (s′, w′) in (A 36). Using (A 7) and (A 73), we find that
+0 = [Rss′(k⊥, w, w′) −Rss(k⊥, w, w) + Rss(k′
+⊥, w, w)] Lss′(k′
+⊥, w, w′)
++ [Lss(k⊥, w, w) −Lss(k′
+⊥, w, w) −Lss′(k⊥, w, w′)] Rss′(k′
+⊥, w, w′).
+(A 74)
+Wherever Lss′(k′
+⊥, w, w′)̸ = 0, this can be rearranged to give
+Rss′(k⊥, w, w′) −Rss(k⊥, w, w)
+= Rss′(k′
+⊥, w, w′)
+Lss′(k′
+⊥, w, w′) [Lss′(k⊥, w, w′) −Lss(k⊥, w, w)]
+−Rss(k′
+⊥, w, w) + Rss′(k′
+⊥, w, w′)
+Lss′(k′
+⊥, w, w′) Lss(k′
+⊥, w, w).
+(A 75)
+
+
+36
+The left-hand side depends only on k⊥, while the ratio multiplying the square bracket,
+as well as the final two terms on the right-hand side, depend only on k′
+⊥. For fixed k′
+⊥,
+k⊥can take any value up to 2k′
+⊥, over which the square bracket in (A 75) varies, and
+so both the ratio and the sum of the final two terms must be independent of k′
+⊥. By
+continuity in velocity, we may therefore write
+Rss′(k⊥, w, w′) = −Vss′(w, w′)Lss′(k⊥, w, w′),
+(A 76)
+Rss(k⊥, w, w) = −Vss′(w, w′)Lss(k⊥, w, w) + Wss′(w, w′).
+(A 77)
+The left-hand side of (A 77) does not depend on (s′, w′). Evaluating it for two different
+choices of (s′, w′), and using the fact that Lss(k⊥, w, w) is a non-constant function of
+k⊥, gives Vss′(w, w′) = Vs(w) and Wss′(w, w′) = Ws(w). Substituting (A 76) into (A 73)
+and using (A 7) then gives
+[Vs(w) −Vs′(w′)] Lss′(k⊥, w, w′) = 0,
+(A 78)
+so that Vs(w) = Vs′(w′) wherever the field kernel is non-zero. Since this holds for all
+species and velocities, Vs(w) must be a constant, which we henceforth denote η. Setting
+s′ = s and w′ = w in (A 76) and comparing the result with (A 77) then gives Ws = 0,
+and so
+Rss′(k⊥, w, w′) = −ηLss′(k⊥, w, w′).
+(A 79)
+Substituting (A 79) into (A 69), the final form for the kernel is
+Kss′(k⊥, w, w′) = δss′ Ts
+q2sFs
+ξs(w)δ(w −w′) −ηLss′(k⊥, w, w′)
+(A 80)
++ (1 −δss′)
+TsTs′
+qsqs′p
+msms′FsF ′
+s′
+κss′(w∥) δ(w∥−w′
+∥) δ2(w⊥) δ2(w′
+⊥).
+Substituting this into (A 34), and using the definition of the field kernel (A 6), gives the
+dual distribution function (A 9), completing our proof of the necessity condition of (2.20).
+Appendix B. Zero-Larmor-radius invariants
+Substituting the final term of (A 9) into (A 2), and carrying out the integral over
+perpendicular velocities using the delta function, we find that it contributes a term of
+the form
+X
+s<s′
+Z ∞
+−∞
+dw∥κss′
+TsTs′
+√msms′FsFs′ gsgs′
+
+w⊥=0
+
+x,y,z
+(B 1)
+to the invariant, where gs is given by (A 1), and we have combined the (s, s′) and (s′, s)
+contributions using the symmetry of κss′. Note that since the guiding centre and particle
+positions coincide at w⊥= 0, the two distribution functions appearing in (B 1) are
+evaluated at the same spatial position.
+The conservation of (B 1) follows in the same way as that of the first term in (2.20). To
+see this, note that at w⊥= 0, the gyroaverage is trivial, and (2.15) reduces to ⟨χ⟩Rs =
+δϕ −w∥δA∥/c as the term proportional to µs vanishes. The gyroaveraged potential, and
+therefore the velocity ⟨vχ⟩Rs, is thus the same for all species at a given w∥. Then, for
+
+
+37
+each pair of species, under the evolution of the nonlinear term (2.19) alone, we have:
+d
+dt
+Z
+dw∥κss′
+TsTs′
+√msms′FsFs′ gsgs′
+
+w⊥=0
+
+x,y,z
+= −
+Z
+dw∥κss′
+TsTs′
+√msms′FsFs′
+
+gs′ ⟨vχ⟩Rs · ∇gs + gs ⟨vχ⟩Rs · ∇gs′
+ 
+w⊥=0
+
+x,y,z
+= −
+Z
+dw∥∇⊥·
+
+κss′
+TsTs′
+√msms′FsFs′ ⟨vχ⟩Rs gsgs′
+ 
+w⊥=0
+
+x,y,z
+= 0.
+(B 2)
+In going from the second line to the third, we have used both the fact that ⟨vχ⟩Rs is
+divergence-free in the perpendicular plane, and that κss′ depends only on (z, w∥), while
+Ts and Fs are evaluated at the centre of the flux tube [any variation across the flux tube
+would be small in (2.1)]. The integrand is therefore a total divergence, which vanishes
+under the perpendicular spatial average at every (z, w∥); since this holds before the
+velocity integration, κss′ may be any generalised function of velocity (including, e.g., a
+delta function).
+Physically, particles with zero perpendicular velocity do not undergo any gyromotion,
+and so experience the fields at their guiding centres. At a given parallel velocity, such
+particles are therefore advected by the same E × B velocity and move along perturbed
+field lines formed from the same perpendicular magnetic-field perturbations, whatever
+their species. Their distribution functions therefore behave as two scalars advected by
+the same incompressible flow, and the spatial average of their product is conserved, just
+as the spatial average of the square of a given distribution function is [cf. the first term
+of (2.20) with ξs proportional to a delta function in velocity]. In this sense, (B 1) is
+the cross-species counterpart of the first term of (2.20), which exists at every velocity
+within a single species because the particles of a given species at a given velocity always
+experience the same flow. This invariant is, however, extremely fragile. At any non-
+zero perpendicular velocity, two species with different mass-to-charge ratios experience
+different gyroaveraged potentials. Even if µs/qs is matched between the two species,
+so that their contributions from δB∥coincide at leading order, (2.15) shows that their
+contributions from δϕ will differ by an amount proportional to k2
+⊥(ms′/qs′ −ms/qs)
+at small k⊥ρs [cf. (A 55)]. Thus, the analogue of (B 1) with the delta function δ2(w⊥)
+replaced by any weight of finite width in w⊥is not conserved, and its rate of change grows
+with the width, as k2
+⊥w2
+⊥/Ω2
+s. The invariant is therefore tied to a single line in velocity
+space of zero measure, w⊥= 0. It places no constraint on the distribution function at
+any finite perpendicular velocity, and hence on any of the velocity moments that are
+typically of interest, such as the particle and heat fluxes. It is for these reasons that we
+do not consider (B 1) in the main text, but have included treatment of it in the necessity
+proof of §A for completeness.
+Appendix C. Proof of (2.25)
+In this appendix, we prove a slightly more general version of (2.25). Let f = f(Rs, w)
+be any function that is independent of the gyroangle at constant guiding-centre position,
+and let g = g(r, w) be any function of the particle position and velocity. Then
+Z
+d3w f ⟨g⟩Rs
+
+⊥
+=
+Z
+d3w ⟨fg⟩r
+
+⊥
+,
+(C 1)
+
+
+38
+where the velocity integral on the left-hand side is taken at constant Rs, while that on
+the right-hand side is taken at constant r, with f evaluated at Rs = r −ρs. Here, the
+Larmor vector ρs = ρs(ϑ) depends on the velocity w through its gyroangle. We have
+Z
+d3w f ⟨g⟩Rs
+
+⊥
+=
+Z
+d3w ⟨fg⟩Rs
+
+⊥
+=
+Z
+d3w f(Rs, w) g(Rs + ρs, w)
+
+⊥
+=
+Z
+d3w f(r −ρs, w) g(r, w)
+
+⊥
+=
+Z
+d3w ⟨fg⟩r
+
+⊥
+.
+(C 2)
+In the first equality, we have brought f inside the gyroaverage, since f is independent of
+the gyroangle at constant Rs. In going from the first line to the second, we have used
+the fact that the velocity integral of a gyroaverage is equal to the velocity integral of
+the quantity being averaged, because the velocity-space volume element d3w is invariant
+under rotations of w about b. In the subsequent equality, we have changed variables to
+r = Rs + ρs at constant w, which is a translation of the perpendicular plane, and so
+leaves the perpendicular average unchanged to lowest order in (2.1). The final line then
+follows from the definition of the velocity integral at constant r.
+Appendix D. Budget of the invariant class
+In this appendix, we derive the evolution of the quadratic invariant class (2.20) under
+the full gyrokinetic equation (2.5), rather than simply the nonlinear term (2.19). As in
+§2.3, we consider the two terms in the square brackets of (2.20) separately. Throughout,
+spatial gradients are taken at fixed (εs, µs, σ). As stated in §2.1, the equilibrium flow u is,
+when non-zero, divergence-free and purely toroidal [see (2.2)]. Advection by it therefore
+annihilates every axisymmetric equilibrium quantity, including the weights ξs and η, the
+magnetic-field strength B, and the velocity-space Jacobian, so that
+Z
+d3w u · ∇f
+
+x,y,z
+= 0
+(D 1)
+for any function f.
+
+
+39
+D.1. ξs contribution
+Considering the evolution of the first term in (2.20) due to the gyrokinetic equation
+(2.5) yields
+d
+dt
+X
+s
+*Z
+d3w ξs
+Ts
+2Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+2+
+x,y,z
+= −
+X
+s
+* Z
+d3w ξs
+Ts
+Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+ (
+u · ∇
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
++ (w∥b + vds + ⟨vχ⟩Rs) · ∇hs
++
+∂Fs
+∂x + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂x
+
+⟨vχ⟩Rs · ∇x −
+X
+s′
+⟨Css′[hs]⟩Rs
+)+
+x,y,z
+= −
+X
+s
+Z
+d3w ξsw∥b · ∇
+Tsh2
+s
+2Fs
+
+x,y,z
++
+X
+s
+qs
+Z
+d3w ξs ⟨χ⟩Rs (w∥b + vds) · ∇hs
+
+x,y,z
+−
+X
+s
+Z
+d3w ξs
+Ts
+Fs
+hs
+∂Fs
+∂x + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂x
+
+⟨vχ⟩Rs · ∇x
+
+x,y,z
++
+X
+s
+*Z
+d3w ξs
+Ts
+Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+ X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+,
+(D 2)
+where the nonlinear term has vanished by (2.22), and that arising from advection by the
+mean flow by (D 1), since, at fixed εs, the equilibrium distribution Fs depends on position
+only through x ∝ψ. In going from the first equality to the second, we have also exploited
+the fact that both the equilibrium distribution Fs and the magnetic field B are constant
+across the flux tube in order to write contributions to the magnetic-drift and drive terms
+as (perpendicular) total divergences, which then vanish under the spatial averaging.
+The first term on the right-hand side of (D 2) is non-zero when ξs varies along the
+field at fixed (εs, µs, σ). Using the velocity-space volume element in these coordinates [in
+which, as in (A 8), the integral over gyroangle has been carried out]
+d3w =
+X
+σ
+2πB
+m2s|w∥|dµsdεs
+(D 3)
+and the definition of the average over z (2.21), we can integrate by parts in z to yield:
+−
+X
+s
+Z
+d3w ξsw∥b · ∇
+Tsh2
+s
+2Fs
+
+x,y,z
+=
+X
+s
+Z
+d3w Tsh2
+s
+2Fs
+w∥b · ∇ξs
+
+x,y,z
+.
+(D 4)
+Here, w∥b · ∇ξs is the rate of change of ξs along the unperturbed parallel motion of the
+particles, including the effect of the parallel acceleration due to the mirror, electrostatic,
+and centrifugal forces. No boundary/surface terms arise from the integration by parts:
+for passing particles, they vanish by the parallel boundary conditions, while, for trapped
+particles, the two signs of σ are joined at the bounce points, where hs is continuous. The
+derivative of ξs in the integrand of (D 4) must therefore be understood in the sense of
+generalised functions, i.e., including any discontinuity of ξs between the two signs of σ
+
+
+40
+at the bounce points; for a weight that is a smooth function of velocity, it is the ordinary
+derivative.
+D.2. η contribution
+For the second term in (2.20), the same argument following (2.24) means that the time
+derivative acts only on hs −qs ⟨χ⟩Rs Fs/Ts, giving
+d
+dt
+X
+s
+qs
+Z
+d3w
+
+−η
+2
+ 
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+
+⟨χ⟩Rs
+
+x,y,z
+=
+X
+s
+qs
+*Z
+d3w η ⟨χ⟩Rs
+"
+u · ∇hs + (w∥b + vds) · ∇hs −
+X
+s′
+⟨Css′[hs]⟩Rs
+#+
+x,y,z
+,
+(D 5)
+where the nonlinear terms have vanished as in (2.24), as have both the drive term, being
+a perpendicular divergence, and the term proportional to u · ∇⟨χ⟩2
+Rs, by (D 1). The
+remaining term involving the equilibrium flow survives due to the variation of u across
+the flux tube. To leading order in ρ∗s, only the perpendicular gradient contributes to
+u · ∇acting on fluctuating quantities, for which ∇⊥⟨χ⟩Rs = ⟨∇⊥χ⟩Rs [the arguments
+of the Bessel functions in (2.15) depend on position only through z]. Integrating the
+first term in (D 5) by parts using (D 1) moves the gradient onto ⟨χ⟩Rs. Since u(Rs) is
+constant at fixed Rs, it can be moved inside the gyroaverage, and expanding about the
+particle position,
+u(Rs) · ∇⟨χ⟩Rs = ⟨u(Rs) · ∇χ⟩Rs = ⟨u · ∇χ⟩Rs −⟨ρs · ∇u · ∇χ⟩Rs ,
+(D 6)
+where we have used u(Rs) = u(r) −ρs · ∇u + O
+ ρ2
+∗s
+
+. We thus obtain
+X
+s
+qs
+Z
+d3w η ⟨χ⟩Rs u · ∇hs
+
+x,y,z
+= −
+X
+s
+qs
+Z
+d3w ηhs
+ ⟨u · ∇χ⟩Rs −⟨ρs · ∇u · ∇χ⟩Rs
+
+x,y,z
+.
+(D 7)
+Given that u is independent of velocity, u · ∇χ = u · ∇δϕ −w · (u · ∇δA)/c is the
+gyrokinetic potential of the fields u · ∇δϕ and u · ∇δA, and so we can use (2.26) to
+rewrite the first term in (D 7) as
+X
+s
+qs
+Z
+d3w ηhs ⟨u · ∇χ⟩Rs
+
+x,y,z
+=
+*
+η
+"X
+s
+q2
+sns
+Ts
+δϕ(u · ∇δϕ) −δB · ∇× (u · ∇δA)
+4π
+#+
+x,y,z
+.
+(D 8)
+The advection of δϕ2/2 by u in (D 8) vanishes by (D 1) (both η and ns/Ts are axisym-
+metric for non-zero u). For the term proportional to the magnetic-field perturbation, we
+use the identity
+∇× (u · ∇δA) = u · ∇δB −δB · ∇u −∇× [(∇u) · δA] ,
+(D 9)
+for any divergence-free flow u. Substituting (D 9) into (D 8), the first of the resultant
+terms is the advection of |δB|2/2 by u, which vanishes by (D 1), while the last, after
+integration by parts in the perpendicular plane and use of Ampère’s law (2.8), gives
+
+
+41
+(4π/c)δJδA : ∇u. Collecting these results, the contribution to (D 5) from the equilibrium
+flow is
+X
+s
+qs
+Z
+d3w ηhs ⟨ρs · ∇u · ∇χ⟩Rs
+
+x,y,z
+−
+
+η
+δBδB
+4π
++ δJδA
+c
+
+: ∇u
+
+x,y,z
+.
+(D 10)
+Apart from the factor of η, the first term in (D 10) is the part of the turbulent momentum
+flux carried by the perpendicular velocity w⊥, while the second is the Maxwell stress and
+the advection of electromagnetic momentum by the particles [cf. equations (184) and
+(188) of Abel et al. 2013].
+D.3. Total budget
+Adding the two contributions (D 2) and (D 5), the evolution of the invariant class (2.20)
+under the gyrokinetic equation (2.5) is thus
+dX
+dt = −
+X
+s
+Z
+d3w ξs
+Ts
+Fs
+hs
+∂Fs
+∂x + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂x
+
+⟨vχ⟩Rs · ∇x
+
+x,y,z
++
+X
+s
+qs
+Z
+d3w ηhs ⟨ρs · ∇u · ∇χ⟩Rs
+
+x,y,z
+−
+
+η
+δBδB
+4π
++ δJδA
+c
+
+: ∇u
+
+x,y,z
++
+X
+s
+*Z
+d3w Ts
+Fs
+
+ξshs −(ξs + η)qs ⟨χ⟩Rs
+Ts
+Fs
+ X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
++
+X
+s
+qs
+Z
+d3w (ξs + η) ⟨χ⟩Rs (w∥b + vds) · ∇hs
+
+x,y,z
++
+X
+s
+Z
+d3w Tsh2
+s
+2Fs
+w∥b · ∇ξs
+
+x,y,z
+.
+(D 11)
+The terms on the right-hand side are, in the order that they appear: injection by the
+equilibrium density, temperature, and flow gradients; the remaining contributions from
+the gradient of the equilibrium flow; collisions; the exchange with the fields through
+parallel streaming and the magnetic drifts; and the variation of ξs along the unperturbed
+particle orbits.
+Appendix E. Free-energy budget derivation
+In this appendix, we derive the free-energy budget (3.15) from the general budget
+(D 11). For ξs = −η = 1, the invariant (2.20) becomes the free energy (3.3), while the
+final two terms of (D 11) and the part of the collision term proportional to ⟨χ⟩Rs vanish
+identically. This leaves
+dW
+dt = −
+X
+s
+Z
+d3w Ts
+Fs
+hs
+∂Fs
+∂x + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂x
+
+⟨vχ⟩Rs · ∇x
+
+x,y,z
+−
+X
+s
+qs
+Z
+d3w hs ⟨ρs · ∇u · ∇χ⟩Rs
+
+x,y,z
++
+δBδB
+4π
++ δJδA
+c
+
+: ∇u
+
+x,y,z
++
+X
+s
+*Z
+d3w Tshs
+Fs
+X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+.
+(E 1)
+
+
+42
+The collision term is already in the form that appears in (3.15). The first term in the
+square bracket of (E 1) contains the drive by the density and temperature gradients. From
+(2.4) and the definitions (2.11), the radial derivative of the equilibrium at fixed particle
+energy is
+∂Fs
+∂x = −
+ 1
+Lns
++
+ εs
+Ts
+−3
+2
+
+1
+LTs
+
+Fs,
+(E 2)
+from which the first term in (3.15) follows via the gyroaverage identity (C 1).
+The remaining terms all involve the gradient of the equilibrium flow. To proceed
+further, we need the structure of ∇u. Since R2∇ζ = r × ∇Z in the right-handed basis
+(R, Z, ζ), the toroidal flow (2.2) satisfies, for any vector a,
+a · ∇u = Ωζ a × ∇Z + (a · ∇x) ∂u
+∂x ,
+(E 3)
+i.e., the gradient of the flow consists of that of a rigid rotation, which is antisymmetric,
+and that due to the flow shear
+∂u
+∂x = dΩζ
+dx R2∇ζ.
+(E 4)
+Since ∂u/∂x is tangent to the flux surfaces and b · ∇x = 0 by definition, it follows that
+∇· u = 0 and bb : ∇u = 0. Let us now combine both terms on the second line of (E 1)
+by rewriting the first as a contraction with ∇u. Noting that, for any two vectors a and
+c perpendicular to b,
+(b × a)c −(b × c)a = [b · (a × c)](I −bb),
+(E 5)
+and recalling that ρs = b × w/Ωs and vχ = (c/B)b × ∇χ, we have
+qsρs · ∇u · ∇χ = msvχw⊥: ∇u + msc
+B
+[b · (w⊥× ∇χ)] (∇· u −bb : ∇u)
+= msvχw⊥: ∇u,
+(E 6)
+where we have neglected the parallel gradient of χ in comparison to its perpendicular
+one, which introduces a relative error of O(ρ∗s) by (2.1). Using the gyroaverage identity
+(C 1), the second line of (E 1) then becomes
+−⟨Π : ∇u⟩x,y,z ,
+Π =
+X
+s
+Z
+d3w ms ⟨hsvχw⊥⟩r −δBδB
+4π
+−δJδA
+c
+.
+(E 7)
+Every term in Π is a dyadic product pq of two vectors, and, by (E 3),
+pq : ∇u = p · ∇u · q = −Ωζ∇Z · (p × q) + ∇x · (pq) · ∂u
+∂x .
+(E 8)
+The flow shear therefore contributes
+−
+
+∇x · Π · ∂u
+∂x
+
+x,y,z
+(E 9)
+to (E 7), while the rigid rotation contributes
+
+Ωζ∇Z · Π′
+x,y,z ,
+Π′ =
+X
+s
+Z
+d3w ms ⟨hsvχ × w⊥⟩r −δJ × δA
+c
+.
+(E 10)
+The Maxwell stress does not appear in Π′, since δB × δB = 0. We now show that only
+the flow shear in (E 3) contributes to (E 7) because Π′ vanishes under the perpendicular
+average.
+
+
+43
+Consider first the kinetic contribution to (E 10). Since hs is independent of the gyroan-
+gle at constant Rs, we can use the gyroaverage identity (C 1) to write the term in (E 10)
+in terms of a gyroaverage at constant guiding-centre position:
+X
+s
+Z
+d3w ms ⟨hsvχ × w⊥⟩r
+
+⊥
+= −
+X
+s
+msc
+B b
+Z
+d3w hs ⟨w⊥· ∇χ⟩Rs
+
+⊥
+,
+(E 11)
+where we have once again neglected the parallel gradient of χ, and moved the equilibrium
+quantities b and B outside the perpendicular average. We thus need to evaluate the
+gyroaverage of w⊥· ∇χ at constant Rs. To do so, we define the sign of the gyroangle by
+the convention
+w⊥= w⊥(cos ϑ e1 −sin ϑ e2),
+(E 12)
+where e1 and e2 are orthogonal unit vectors perpendicular to the magnetic field with
+e1 × e2 = b, such that
+∂w⊥
+∂ϑ
+= −b × w⊥,
+∂ρs
+∂ϑ = w⊥
+Ωs
+.
+(E 13)
+At constant εs, µs, and Rs, the gyrokinetic potential depends on the gyroangle both
+through the particle position r = Rs + ρs and through the velocity w, so that
+∂χ
+∂ϑ = ∂ρs
+∂ϑ · ∇χ −1
+c
+∂w⊥
+∂ϑ
+· δA = w⊥· ∇χ
+Ωs
++ Ωs
+c ρs · δA.
+(E 14)
+The left-hand side is the derivative of a periodic function of ϑ, and so vanishes under the
+gyroaverage at constant Rs, leaving
+⟨w⊥· ∇χ⟩Rs = −Ω2
+s
+c ⟨ρs · δA⟩Rs .
+(E 15)
+Substituting this into (E 11), and using (C 1) again to return to a gyroaverage at constant
+particle position, we find
+X
+s
+Z
+d3w ms ⟨hsvχ × w⊥⟩r
+
+⊥
+= b
+c
+X
+s
+qs
+Z
+d3w Ωshs ⟨ρs · δA⟩Rs
+
+⊥
+= b
+c
+* X
+s
+qs
+Z
+d3w Ωs ⟨hsρs⟩r
+!
+· δA
++
+⊥
+= b
+c ⟨(b × δJ) · δA⟩⊥= bb
+c · ⟨δJ × δA⟩⊥,
+(E 16)
+where we have made use of Ampère’s law (2.8). Adding this to the second term in (E 10),
+the parallel components cancel, and
+
+Π′
+⊥= −1
+c (I −bb) · ⟨δJ × δA⟩⊥.
+(E 17)
+Using Ampère’s law in the form δJ = (c/4π)∇× δB and integrating by parts in the
+perpendicular plane,
+⟨δJ × δA⟩⊥= −c
+4π ⟨δB (∇· δA)⟩⊥+ c
+4π ⟨(∇δA) · δB⟩⊥.
+(E 18)
+The first term vanishes in the Coulomb gauge, which is implicit in (2.9). The second
+vanishes identically: two further integrations by parts with δB = ∇× δA show that it is
+equal to minus itself. Hence
+
+Π′
+⊥= 0, and the rigid rotation (E 10) does not contribute
+to (E 7). Combining the remaining terms involving the equilibrium flow, we have, using
+
+
+44
+the gyroaverage identity (C 1) and (E 9),
+−
+X
+s
+Z
+d3w ms
+ w∥b + u
+
+· ∂u
+∂x
+
+hsvχ
+
+r
+· ∇x
+
+x,y,z
+−
+
+∇x · Π · ∂u
+∂x
+
+x,y,z
+= −
+X
+s
+Z
+d3w ms
+
+(w + u) · ∂u
+∂x
+
+hsvχ
+
+r
+· ∇x
+
+x,y,z
++
+
+(∇x) ·
+δBδB
+4π
++ 1
+c δJδA
+
+· ∂u
+∂x
+
+x,y,z
+,
+(E 19)
+where we have also used ∇x · (vχw⊥) · ∂u/∂x = (vχ · ∇x)(w⊥· ∂u/∂x), so that the
+parallel, perpendicular, and mean-flow velocities combine into w∥b + w⊥+ u = w + u.
+Using (2.2) and (E 4), the scalar product of velocities appearing in the first term of (E 19)
+becomes
+(w + u) · ∂u
+∂x =
+
+w ·
+ R2∇ζ
+
++ ΩζR2 dΩζ
+dx ,
+(E 20)
+and, since dΩζ/dx is constant across the domain, it may be taken outside the spatial
+average. The sum (E 19) is therefore −(dΩζ/dx)Πζ, with Πζ the toroidal angular-
+momentum flux (3.18). Collecting the contributions from the equilibrium gradients, flow
+shear, and collisions then gives the free-energy budget (3.15).
+Appendix F. Gyrokinetic field invariant budget derivation
+In this appendix, we derive the budget (3.26) of the gyrokinetic field invariant (3.25)
+from the general budget (D 11). For ξs = 0 and η = 1, the invariant (2.20) becomes the
+field invariant, while the following terms vanish identically, being proportional either to
+ξs or to its parallel derivative: the injection by the equilibrium density, temperature, and
+flow gradients in the first line of (D 11); the part of the collision term proportional to hs;
+and the final term of (D 11). This leaves
+dY
+dt =
+X
+s
+qs
+Z
+d3w hs ⟨ρs · ∇u · ∇χ⟩Rs
+
+x,y,z
+−
+δBδB
+4π
++ δJδA
+c
+
+: ∇u
+
+x,y,z
+−
+X
+s
+qs
+*Z
+d3w ⟨χ⟩Rs
+X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
++
+X
+s
+qs
+Z
+d3w ⟨χ⟩Rs (w∥b + vds) · ∇hs
+
+x,y,z
+.
+(F 1)
+The collision and conversion terms are already in the form that appears in (3.26). The
+two terms in the first line of (F 1) are, apart from their sign, those in the second line of
+(E 1), and so the manipulations of §E carry over directly, yielding
+⟨Π : ∇u⟩x,y,z =
+
+∇x · Π · ∂u
+∂x
+
+x,y,z
+= dΩζ
+dx Π⊥,
+(F 2)
+where Π and Π⊥are defined in (E 7) and (3.27), respectively. In the free-energy budget,
+the corresponding term combines with the injection by the flow gradient in the first line
+of (D 11), so that the parallel and mean-flow velocities join the perpendicular velocity to
+form the full toroidal angular-momentum flux (3.18) [see (E 19)]. For the field invariant,
+this injection is absent, and only the part Π⊥carried by the perpendicular velocity and
+the electromagnetic stresses remains. Substituting (F 2) into (F 1) gives (3.26).
+
+
+45
+Appendix G. Gyrokinetic helicity budget derivation
+In this appendix, we derive the budget of the gyrokinetic helicity (3.29) from the
+general budget (D 11). For ξs = P(1/w∥) and η = 0, the invariant (2.20) becomes the
+helicity, while the terms in (D 11) proportional to η vanish identically. Since the weight
+ξs is singular at w∥= 0, which, for trapped particles, includes the bounce points, we
+retain the final term of (D 11) in the form that it takes before the integration by parts
+in (D 4). This leaves
+dH
+dt = −
+X
+s
+Z
+d3w P
+ 1
+w∥
+ Ts
+Fs
+hs
+∂Fs
+∂x + msFs
+Ts
+ w∥b + u
+
+· ∂u
+∂x
+
+⟨vχ⟩Rs · ∇x
+
+x,y,z
++
+X
+s
+*Z
+d3w P
+ 1
+w∥
+ Ts
+Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+ X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
++
+X
+s
+qs
+Z
+d3w P
+ 1
+w∥
+
+⟨χ⟩Rs vds · ∇hs
+
+x,y,z
+−
+X
+s
+Z
+d3w P
+ 1
+w∥
+
+w∥b · ∇
+Tsh2
+s
+2Fs
+
+x,y,z
++
+X
+s
+qs
+Z
+d3w P
+ 1
+w∥
+
+⟨χ⟩Rs w∥b · ∇hs
+
+x,y,z
+,
+(G 1)
+where, as in (D 11), spatial gradients are taken at fixed (εs, µs, σ). The collision and
+magnetic-drift terms require no further simplification.
+The first term on the right-hand side of (G 1) contains the injection by the equilibrium
+density, temperature, and flow gradients. Using (E 2), (E 20), and the gyroaverage identity
+(C 1), this becomes [cf. the first line of (3.15)]
+X
+s
+"
+Ts
+ 1
+Lns
+−
+3
+2LTs
+ Z
+d3w P
+ 1
+w∥
+
+⟨hsvχ⟩r · ∇x
+
+x,y,z
++ 1
+LTs
+Z
+d3w P
+ 1
+w∥
+
+εs ⟨hsvχ⟩r · ∇x
+
+x,y,z
+#
+−dΩζ
+dx
+X
+s
+Z
+d3w ms
+
+b ·
+ R2∇ζ
+
++ P
+ 1
+w∥
+
+ΩζR2
+
+⟨hsvχ⟩r · ∇x
+
+x,y,z
+,
+(G 2)
+where we have also used w∥P(1/w∥) = 1.
+The final two terms of (G 1) arise from the parallel-streaming term in (2.5). To simplify
+them, we change to the velocity variables (w∥, µs) [see (A 8)]. By the definition of the
+parallel velocity following (2.5), at fixed (εs, µs), the parallel velocity varies along the
+field due to the mirror, electrostatic, and centrifugal forces, such that
+w∥b · ∇
+
+εs,µs
+= w∥b · ∇
+
+w∥,µs
++ w∥
+
+b · ∇w∥
+
+εs,µs
+
+∂
+∂w∥
+
+µs
+= w∥b · ∇
+
+w∥,µs
+−1
+ms
+b · ∇
+
+µsB + qsϕ0 −msu2
+2
+
+∂
+∂w∥
+
+µs
+.
+(G 3)
+Since w∥P(1/w∥) = 1, the first term on the right-hand side of (G 3) no longer involves the
+singular weight. Moreover, it follows from the definitions of the parallel average (2.21)
+and the velocity-space volume element (A 8) that the spatial average of the velocity
+integral of b · ∇|w∥,µs acting on any function is the average of a total derivative in z,
+
+
+46
+and so vanishes. Consequently, the term involving h2
+s in (G 1) contributes only through
+the second term of (G 3), while the term involving ⟨χ⟩Rs contributes through both. The
+part of the latter arising from the derivative at fixed (w∥, µs) can, using the same total
+derivative, be written in antisymmetric form. Together, the two parallel-streaming terms
+can thus be written as
+1
+2
+X
+s
+qs
+Z
+d3w
+ ⟨χ⟩Rs b · ∇hs −hsb · ∇⟨χ⟩Rs
+
+x,y,z
++
+X
+s
+*Z
+d3w P
+ 1
+w∥
+ b · ∇
+ µsB + qsϕ0 −msu2/2
+
+ms
+ ∂
+∂w∥
+Tsh2
+s
+2Fs
+
+−qs ⟨χ⟩Rs
+∂hs
+∂w∥
+
+x,y,z
+,
+(G 4)
+where, in the first term, the parallel gradients are taken at fixed (w∥, µs), and, in the
+second, the derivatives with respect to w∥are taken at fixed µs. The first term in (G 4)
+vanishes whenever the field equations commute with the parallel derivative, i.e., when
+neither the field strength nor the perpendicular wavenumber varies along the field (see the
+discussion in §3.3.2). The second is the conversion term due to the parallel acceleration
+of the particles by the mirror, electrostatic, and centrifugal forces. Its principal value is
+that of a function that is regular at w∥= 0, provided that hs is differentiable there, and
+so the bounce points pose no further difficulty.
+Collecting (G 2) and (G 4), the budget of the gyrokinetic helicity is
+dH
+dt =
+X
+s
+"
+Ts
+ 1
+Lns
+−
+3
+2LTs
+ Z
+d3w P
+ 1
+w∥
+
+⟨hsvχ⟩r · ∇x
+
+x,y,z
++ 1
+LTs
+Z
+d3w P
+ 1
+w∥
+
+εs ⟨hsvχ⟩r · ∇x
+
+x,y,z
+#
+−dΩζ
+dx
+X
+s
+Z
+d3w ms
+
+b ·
+ R2∇ζ
+
++ P
+ 1
+w∥
+
+ΩζR2
+
+⟨hsvχ⟩r · ∇x
+
+x,y,z
++
+X
+s
+qs
+Z
+d3w P
+ 1
+w∥
+
+⟨χ⟩Rs vds · ∇hs
+
+x,y,z
++ 1
+2
+X
+s
+qs
+Z
+d3w
+ ⟨χ⟩Rs b · ∇hs −hsb · ∇⟨χ⟩Rs
+
+x,y,z
++
+X
+s
+*Z
+d3w P
+ 1
+w∥
+ b · ∇
+ µsB + qsϕ0 −msu2/2
+
+ms
+ ∂
+∂w∥
+Tsh2
+s
+2Fs
+
+−qs ⟨χ⟩Rs
+∂hs
+∂w∥
++
+x,y,z
++
+X
+s
+*Z
+d3w P
+ 1
+w∥
+ Ts
+Fs
+
+hs −qs ⟨χ⟩Rs
+Ts
+Fs
+ X
+s′
+⟨Css′[hs]⟩Rs
++
+x,y,z
+.
+(G 5)
+The terms on the right-hand side are, in the order that they appear: injection by the
+equilibrium density and temperature gradients; injection by the flow shear; conversion by
+the magnetic drifts; conversion due to the parallel variation of the magnetic geometry;
+conversion due to the parallel acceleration of the particles by the mirror, electrostatic, and
+centrifugal forces; and collisions. In a straight, uniform magnetic field without equilibrium
+flow, only the first and last of these remain, recovering the conservation of (3.29) discussed
+in §3.3.2 in the absence of gradients of the plasma equilibrium and collisions.
+
+
+47
+REFERENCES
+Abel, I. G., Plunk, G. G., Wang, E., Barnes, M., Cowley, S. C., Dorland, W.
+& Schekochihin, A. A. 2013 Multiscale gyrokinetics for rotating tokamak plasmas:
+fluctuations, transport and energy flows. Rep. Prog. Phys. 76, 116201.
+Abramowitz, M. & Stegun, I. A. 1972 Handbook of Mathematical Functions. New York:
+Dover.
+Adkins, T., Abel, I. G., Barnes, M., Buller, S., Dorland, W., Ivanov, P. G.,
+Meyrand, R., Parra, F. I., Nies, R., Schekochihin, A. A. & Squire, J. 2026
+Asymptotic scaling theory of electrostatic turbulent transport in magnetised fusion
+plasmas. E-print arXiv:2601.15391.
+Adkins, T., Ivanov, P. G. & Schekochihin, A. A. 2023 Scale invariance and critical balance
+in electrostatic drift-kinetic turbulence. J. Plasma Phys. 89, 905890406.
+Adkins, T., Meyrand, R. & Squire, J. 2024 The effects of finite electron inertia on helicity-
+barrier-mediated turbulence. J. Plasma Phys. 90, 905900403.
+Adkins, T., Meyrand, R. & Squire, J. 2025 Turbulent heating in collisionless low-β plasmas:
+imbalance, Landau damping, and electron–ion energy partition. Astrophys. J. 990, 138.
+Adkins, T. & Schekochihin, A. A. 2018 A solvable model of Vlasov-kinetic plasma turbulence
+in Fourier-Hermite phase space. J. Plasma Phys. 84, 905840107.
+Adkins, T., Schekochihin, A. A., Ivanov, P. G. & Roach, C. M. 2022 Electromagnetic
+instabilities and plasma turbulence driven by electron-temperature gradient. J. Plasma
+Phys. 88, 905880410.
+Bañón Navarro, A., Morel, P., Albrecht-Marc, M., Carati, D., Merz, F., Görler,
+T. & Jenko, F. 2011 Free energy balance in gyrokinetic turbulence. Phys. Plasmas 18,
+092303.
+Barnes, M., Parra, F. I. & Schekochihin, A. A. 2011 Critically balanced ion temperature
+gradient turbulence in fusion plasmas. Phys. Rev. Lett. 107, 115003.
+Batchelor, G. K. 1969 Computation of the energy spectrum in homogeneous two-dimensional
+turbulence. Phys. Fluids 12, II–233.
+Beer, M. A. 1995 Gyrofluid models of turbulent transport in tokamaks. PhD thesis, Princeton
+University.
+Beer, M. A., Cowley, S. C. & Hammett, G. W. 1995 Field-aligned coordinates for
+nonlinear simulations of tokamak turbulence. Phys. Plasmas 2, 2687.
+Belli, E. A. & Candy, J. 2018 Impact of centrifugal drifts on ion turbulent transport. Phys.
+Plasmas 25, 032301.
+Biglari, H., Diamond, P. H. & Rosenbluth, M. N. 1989 Toroidal ion-pressure-gradient-
+driven drift instabilities and transport revisited. Phys. Fluids B 1, 109.
+Boldyrev, S., Horaites, K., Xia, Q. & Perez, J. C. 2013 Toward a theory of astrophysical
+plasma turbulence at subproton scales. Astrophys. J. 777, 41.
+Boltzmann, L. 1896 Vorlesungen über Gastheorie. Leipzig: J. A. Barth.
+Bowen, T. A., Bale, S. D., Chandran, B. D. G., Chasapis, A., Chen, C. H. K., Dudok
+de Wit, T., Mallet, A., Meyrand, R. & Squire, J. 2024 Mediation of collisionless
+turbulent dissipation through cyclotron resonance. Nature Astron. 8, 482.
+Catto, P. J. 2019 Practical gyrokinetics. J. Plasma Phys. 85, 925850301.
+Chandran, B. D. G., Mallet, A. & Meyrand, R. 2026 The second quadratic invariant of
+astrophysical gyrokinetics. E-print arXiv:2607.27981.
+Connor, J. W., Hastie, R. J. & Taylor, J. B. 1978 Shear, periodicity, and plasma
+ballooning modes. Phys. Rev. Lett. 40, 396.
+Costello, P. J. & Plunk, G. G. 2025a Energetic bounds on gyrokinetic instabilities. Part
+4. Bounce-averaged electrons. J. Plasma Phys. 91, E12.
+Costello, P. J. & Plunk, G. G. 2025b Revisiting an invariant of quasi-two-dimensional
+gyrokinetic ion temperature gradient turbulence and its implications for nonlinear
+stability. Phys. Plasmas 32, 074501.
+Costello, P. J. & Plunk, G. G. 2025c Tightening energetic bounds on linear gyrokinetic
+instabilities. J. Plasma Phys. 91, E137.
+Fjørtoft, R. 1953 On the changes in the spectral distribution of kinetic energy for two-
+dimensional, nondivergent flow. Tellus 5, 225.
+
+
+48
+Frieman, E. A. & Chen, L. 1982 Nonlinear gyrokinetic equations for low-frequency
+electromagnetic waves in general plasma equilibria. Phys. Fluids 25, 502.
+Frisch, U., Pouquet, A., Léorat, J. & Mazure, A. 1975 Possibility of an inverse cascade
+of magnetic helicity in magnetohydrodynamic turbulence. J. Fluid Mech. 68, 769.
+Helander, P. 2014 Theory of plasma confinement in non-axisymmetric magnetic fields. Rep.
+Prog. Phys. 77, 087001.
+Helander, P. 2017 Available energy and ground states of collisionless plasmas. J. Plasma Phys.
+83, 715830401.
+Helander, P. & Plunk, G. G. 2021 Upper bounds on gyrokinetic instabilities in magnetized
+plasmas. Phys. Rev. Lett. 127, 155001.
+Helander, P. & Plunk, G. G. 2022 Energetic bounds on gyrokinetic instabilities. Part 1.
+Fundamentals. J. Plasma Phys. 88, 905880207.
+Helander, P., Proll, J. H. E. & Plunk, G. G. 2013 Collisionless microinstabilities in
+stellarators. I. Analytical theory of trapped-particle modes. Phys. Plasmas 20, 122505.
+Helander,
+P.
+&
+Sigmar,
+D.
+J.
+2005
+Collisional Transport in Magnetized Plasmas.
+Cambridge: Cambridge University Press.
+Hörmander, L. 1990 The Analysis of Linear Partial Differential Operators I, 2nd edn. Berlin:
+Springer.
+Howes, G. G., Cowley, S. C., Dorland, W., Hammett, G. W., Quataert, E. &
+Schekochihin, A. A. 2006 Astrophysical gyrokinetics: basic equations and linear theory.
+Astrophys. J. 651, 590.
+Ivanov, P. G., Adkins, T., Kennedy, D., Giacomin, M., Barnes, M. & Schekochihin,
+A. A. 2025a Suppression of temperature-gradient-driven turbulence by sheared flows in
+fusion plasmas. J. Plasma Phys. 91, E58.
+Ivanov, P. G., Luhadiya, P., Adkins, T. & Schekochihin, A. A. 2025b The gyrokinetic
+field invariant and electromagnetic temperature-gradient instabilities in ‘good-curvature’
+plasmas. J. Plasma Phys. 91, E95.
+Kadomtsev, B. B. & Pogutse, O. P. 1974 Nonlinear helical perturbations of a plasma in
+the tokamak. Sov. Phys.–JETP 38, 283.
+Kanekar, A., Schekochihin, A. A., Dorland, W. & Loureiro, N. F. 2015 Fluctuation-
+dissipation relations for a plasma-kinetic Langevin equation. J. Plasma Phys. 81,
+305810104.
+Kawazura, Y., Barnes, M. & Schekochihin, A. A. 2019 Thermal disequilibration of ions
+and electrons by collisionless plasma turbulence. Proc. Nat. Acad. Sci. 116, 771.
+Kolmogorov, A. N. 1941 Local structure of turbulence in incompressible viscous fluid at very
+large Reynolds numbers. Dokl. Acad. Nauk SSSR 30, 299.
+Kraichnan, R. H. 1967 Inertial ranges in two-dimensional turbulence. Phys. Fluids 10, 1417.
+Krommes, J. A. & Hu, G. 1994 The role of dissipation in the theory and simulations of
+homogeneous plasma turbulence, and resolution of the entropy paradox. Phys. Plasmas
+1, 3211.
+McIntyre, J. R., Chen, C. H. K., Squire, J., Meyrand, R. & Simon, P. A. 2025 Evidence
+for the helicity barrier from measurements of the turbulence transition range in the solar
+wind. Phys. Rev. X 15, 031008.
+Meyrand, R., Squire, J., Schekochihin, A. A. & Dorland, W. 2021 On the violation of
+the zeroth law of turbulence in space plasmas. J. Plasma Phys. 87, 535870301.
+Morrison, P. J. 1994 The energy of perturbations for Vlasov plasmas. Phys. Plasmas 1, 1447.
+Nastac, M. L., Ewart, R. J., Sengupta, W., Schekochihin, A. A., Barnes, M. &
+Dorland, W. 2024 Phase-space entropy cascade and irreversibility of stochastic heating
+in nearly collisionless plasma turbulence. Phys. Rev. E 109, 065210.
+Nies, R., Parra, F. I., Barnes, M., Mandell, N. & Dorland, W. 2026 Saturation of
+magnetized plasma turbulence by propagating zonal flows. Phys. Rev. Res. 8, 013295.
+Panchal, U., Wicks, R. T. & Stawarz, J. E. 2025 Evidence for a link between turbulence
+and the generation of ion cyclotron waves via the helicity barrier effect in the solar wind.
+Astrophys. J. 983, 160.
+Plunk, G. G. 2015 On the nonlinear stability of a quasi-two-dimensional drift kinetic model
+for ion temperature gradient turbulence. Phys. Plasmas 22, 042305.
+
+
+49
+Plunk, G. G., Cowley, S. C., Schekochihin, A. A. & Tatsuno, T. 2010 Two-dimensional
+gyrokinetic turbulence. J. Fluid Mech. 664, 407.
+Plunk, G. G. & Helander, P. 2022 Energetic bounds on gyrokinetic instabilities. Part 2.
+Modes of optimal growth. J. Plasma Phys. 88, 905880313.
+Plunk, G. G. & Helander, P. 2023 Energetic bounds on gyrokinetic instabilities. Part 3.
+Generalized free energy. J. Plasma Phys. 89, 905890419.
+Plunk, G. G., Helander, P., Xanthopoulos, P. & Connor, J. W. 2014 Collisionless
+microinstabilities in stellarators. III. The ion-temperature-gradient mode. Phys. Plasmas
+21, 032112.
+Podavini, L., Helander, P., Plunk, G. G. & Zocco, A. 2025 Energetic bounds on
+gyrokinetic instabilities. Part 5. Contrasting optimal and normal modes over the geometric
+landscape. J. Plasma Phys. 91, E79.
+Pouquet, A., Frisch, U. & Léorat, J. 1976 Strong MHD helical turbulence and the
+nonlinear dynamo effect. J. Fluid Mech. 77, 321.
+Romanelli, F. 1989 Ion temperature-gradient-driven modes and anomalous ion transport in
+tokamaks. Phys. Fluids B 1, 1018.
+Schekochihin, A. A., Cowley, S. C., Dorland, W., Hammett, G. W., Howes, G. G.,
+Plunk, G. G., Quataert, E. & Tatsuno, T. 2008 Gyrokinetic turbulence: a nonlinear
+route to dissipation through phase space. Plasma Phys. Control. Fusion 50, 124024.
+Schekochihin, A. A., Cowley, S. C., Dorland, W., Hammett, G. W., Howes, G. G.,
+Quataert, E. & Tatsuno, T. 2009 Astrophysical gyrokinetics: kinetic and fluid
+turbulent cascades in magnetized weakly collisional plasmas. Astrophys. J. Suppl. 182,
+310.
+Squire, J., Meyrand, R. & Kunz, M. W. 2023 Electron–ion heating partition in imbalanced
+solar-wind turbulence. Astrophys. J. Lett. 957, L30.
+Squire, J., Meyrand, R., Kunz, M. W., Arzamasskiy, L., Schekochihin, A. A. &
+Quataert, E. 2022 High-frequency heating of the solar wind triggered by low-frequency
+turbulence. Nature Astron. 6, 715.
+Strauss, H. R. 1976 Nonlinear, three-dimensional magnetohydrodynamics of noncircular
+tokamaks. Phys. Fluids 19, 134.
+Sugama, H. & Horton, W. 1998 Nonlinear electromagnetic gyrokinetic equation for plasmas
+with large mean flows. Phys. Plasmas 5, 2560.
+Sugama, H., Okamoto, M., Horton, W. & Wakatani, M. 1996 Transport processes and
+entropy production in toroidal plasmas with gyrokinetic electromagnetic turbulence. Phys.
+Plasmas 3, 2379.
+Tatsuno, T., Dorland, W., Schekochihin, A. A., Plunk, G. G., Barnes, M., Cowley,
+S. C. & Howes, G. G. 2009 Nonlinear phase mixing and phase-space cascade of entropy
+in gyrokinetic plasma turbulence. Phys. Rev. Lett. 103, 015003.
+Taylor, J. B. 1974 Relaxation of toroidal plasma and generation of reverse magnetic fields.
+Phys. Rev. Lett. 33, 1139.
+Terry, P., Anderson, W. & Horton, W. 1982 Kinetic effects on the toroidal ion pressure
+gradient drift mode. Nucl. Fusion 22, 487.
+Told,
+D.,
+Jenko,
+F.,
+TenBarge,
+J.
+M.,
+Howes,
+G.
+G.
+&
+Hammett,
+G.
+W.
+2015 Multiscale nature of the dissipation range in gyrokinetic simulations of Alfvénic
+turbulence. Phys. Rev. Lett. 115, 025003.
+Woltjer, L. 1958 A theorem on force-free magnetic fields. Proc. Nat. Acad. Sci. 44, 489.
+Zhang, M. F., Kunz, M. W., Squire, J. & Klein, K. G. 2025 Extreme heating of minor
+ions in imbalanced solar-wind turbulence. Astrophys. J. 979, 121.
+Zocco, A. & Schekochihin, A. A. 2011 Reduced fluid-kinetic equations for low-frequency
+dynamics, magnetic reconnection, and electron heating in low-beta plasmas. Phys.
+Plasmas 18, 102309.
+Zocco, A., Xanthopoulos, P., Doerk, H., Connor, J. W. & Helander, P. 2018
+Threshold for the destabilisation of the ion-temperature-gradient mode in magnetically
+confined toroidal plasmas. J. Plasma Phys. 84, 715840101.

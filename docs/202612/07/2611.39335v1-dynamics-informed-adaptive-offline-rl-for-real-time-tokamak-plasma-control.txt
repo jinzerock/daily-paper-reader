@@ -1,0 +1,1711 @@
+Dynamics-Informed Adaptive Offline RL for
+Real-Time Tokamak Plasma Control
+Rohit Sonker∗
+Robotics Institute
+Carnegie Mellon University
+Xiaoyan Hu∗
+Robotics Institute
+Carnegie Mellon University
+Hiro Josep Farre Kaga
+Princeton University
+& Princeton Plasma Physics Lab
+Andrew Rothstein
+Princeton University
+Jiayu Chen
+The University of Hong Kong
+Egemen Kolemen
+Princeton University
+& Princeton Plasma Physics Lab
+Jeff Schneider
+Carnegie Mellon University
+Abstract
+Tracking plasma profiles, such as electron temperature and rotation, remains a
+challenging task in tokamak nuclear fusion. While RL-based approaches offer a
+promising path for multi-input-multi-output control systems, existing frameworks
+overlook two key obstacles: partial observability of plasma dynamics and the
+diagnostic mismatch between offline training and online execution. We propose a
+novel offline RL framework to address these challenges. Specifically, we train the
+control policy to condition on the latent context extracted from a trained plasma
+dynamics model. This dynamics-informed latent context encodes information
+about operating regimes, enabling the policy to adapt as the plasma evolves. To
+mitigate the gap between offline and real-time observation, we learn a converter
+that maps offline reconstructed plasma diagnostics to their real-time observable
+counterparts, thereby exposing policy training to the real-time plasma diagnostics
+available in live experiments. In offline evaluations, the proposed method sub-
+stantially improves tracking performance and robustness across a diverse set of
+discharges. We report real-time deployment results on DIII-D Tokamak Fusion
+Facility, showing feasibility under challenging actuator conditions.
+1
+Introduction
+Nuclear fusion is a promising path toward sustainable energy, and tokamaks are among the leading
+candidates for producing controlled thermonuclear fusion power. Conventional approaches to plasma
+control typically combine precomputed actuator trajectories, such as coil-current programs (Walker
+and Humphreys, 2006), with feedback controllers designed for specific target quantities. These
+control systems have demonstrated reliable performance within a wide range of discharges, but their
+design requires substantial engineering effort and expertise, especially for advanced plasma scenarios
+(Shi et al., 2017). One such example is the control of plasma profiles, including pressure, temperature,
+density, and rotation, where the control quantities are spatially varying rather than being a single
+scalar.
+∗equal contribution
+40th Conference on Neural Information Processing Systems (NeurIPS 2026).
+arXiv:2611.39335v1  [cs.RO]  29 Nov 2026
+
+
+DIII-D Tokamak
+Recurrent Probabilistic Neural Network
+𝑠!"# ~ 𝒩𝜇𝑠!, 𝑎! , 𝜎𝑠!, 𝑎!
+RPNN Ensemble of Plasma Dynamics
+Historical
+discharges
+𝑜!
+"##, 𝑎!, 𝑜!$%
+"##
+!𝑜!
+"##
+Observation Converter
+!𝑜$% ~ 𝑁(𝐶&(!𝑜'(())
+Student Latent Model
+ z!"# = S$((𝑜!"#
+%& , 𝑎!"#, 𝑧!"' )
+Action 𝑎) 
+Dynamics-Adaptive RL Policy 
+𝜋"𝑜!
+"#, 𝑔!, 𝑧!$%
+Dynamics-Informed Context !ℎ!"#
+Adaptive Offline RL (Ours)
+Figure 1: Adaptive offline RL framework: The student latent model is trained to predict dynamics-
+informed context that varies between plasma regimes. The observation converter exposes policy
+training to real-time tokamak diagnostics.
+Recently, reinforcement learning (RL) has emerged as an alternative paradigm for building feedback
+controllers. In this paradigm, a control policy is first learned through interaction with a tokamak
+simulator and then deployed on the plasma control system. Existing RL-based approaches often
+rely on physics-based simulators, such as RAPTOR (Felici, 2011) and Forward Grad-Shafranov
+Static (FGE) (Carpanese, 2021) simulator. These approaches have succeeded in generating novel
+plasma configurations (Degrave et al., 2022; Tracey et al., 2024) and avoiding disruptions in tokamak
+ramp-down (Wang et al., 2025b). However, physics-based simulators can be computationally ex-
+pensive, especially during RL training, where agents repeatedly explore the actuator space and may
+encounter regimes that slow the convergence of iterative solvers. Additionally, these simulators are
+not capable of modelling kinetic profile evolution reliably (Abbate et al., 2024). Finally, adapting such
+simulators to a specific tokamak often requires substantial parameter tuning and model calibration,
+thus making out of the box deployment on future tokamak devices difficult. In this work, we follow
+an alternative line of research that learns plasma dynamics directly from historical experimental
+discharges in a data-driven manner. These methods have demonstrated promising results in avoiding
+tearing instabilities (Seo et al., 2024), normalized plasma pressure control (Char et al., 2023), and
+rotation profile control (Sonker et al., 2026).
+We highlight two challenges in existing RL approaches. First, existing RL-based policies typically
+condition the output actuators on a single-timestep observation of the plasma diagnostics. In practice,
+however, plasma evolution depends not only on the instantaneous state, but also on the operational
+phase, control scenario, and device conditions (Sonker et al., 2025). As a result, such policies can
+fail to distinguish plasma regimes that appear similar at a given time but evolve differently thereafter.
+On the other hand, existing dynamics learning methods (Char et al., 2024) use offline reconstructed
+diagnostics from EFIT (Lao et al., 1985) and ZIPFIT (Logan et al., 2018), while the plasma control
+system instead receives low latency diagnostics deployment, such as real-time EFIT (RT-EFIT) and
+RTCAKENN (Shousha et al., 2023). These real-time diagnostics can be noisy and low-fidelity, which
+creates a substantial sim-to-real gap between training and deployment.
+In this work, we introduce a novel adaptive RL framework for fusion tokamak control (See Figure 1).
+To address partial observability in plasma dynamics, we condition the control policy on a latent
+context extracted from a recurrent probabilistic neural network (RPNN) (Char et al., 2024), which
+is trained on historical discharges in the DIII-D Tokamak to predict plasma evolution. We show
+that this dynamics-informed context varies with plasma operating phase and confinement mode (see
+Figure 2), and that conditioning on it improves policy learning. Second, to mitigate the sim-to-real
+gap, we further introduce an observation converter that maps offline reconstructed diagnostics to their
+real-time-observable counterparts, thereby allowing policy training to better align with the tokamak
+environment during deployment. Results on RPNN and transformer-based simulated tokamak
+2
+
+
+environments show that our proposed framework improves policy learning and yields stronger control
+performance against the baseline methods, including the single-step feedforward controller and
+the recurrent architecture-based policy. Finally, we evaluate the learned controllers on the DIII-D
+Tokamak. In summary, our contributions are as follows.
+• We propose a novel adaptive RL framework for plasma-profile control, where the control policy is
+conditioned on the latent context distilled from an RPNN-based plasma dynamics model.
+• We show that the learned latent context encodes useful plasma information, including shot-phase and
+confinement-regime structure, and improves policy learning over the baseline methods, including
+the feedforward controller and the recurrent architecture-based policy.
+• To address the sim-to-real gap, we introduce an observation adaptation pipeline that maps signals
+reconstructed offline to real-time diagnostics. This pipeline simulates real-time observations input
+to the policy and improves its robustness in a real-world tokamak environment.
+• We evaluate the learned controllers on the rotation and electron temperature (Te) profile-control
+tasks in the DIII-D Tokamak to demonstrate the effectiveness of our proposed framework.
+2
+Related Works
+Learning-based control in tokamaks.
+Reinforcement learning has recently been applied to toka-
+mak control, with early success in magnetic shape control using physics-based simulators (Degrave
+et al., 2022; Tracey et al., 2024). Extending these methods to profile control is harder because pressure,
+temperature, density, and rotation profiles are difficult to model accurately with first-principles simu-
+lators alone. Early work developed rotation profile controllers using linear quadratic control (Wehner
+et al., 2015) and Model Predictive Control (Wehner et al., 2017), but these studies were limited to
+simulations. This has motivated data-driven approaches that learn plasma dynamics from historical
+experiments. Char et al. (2023) used learned DIII-D dynamics models for offline model-based RL of
+normalized pressure and differential rotation, (Sonker et al., 2026) extending it to full profile control.
+Other recent works have studied learning-based feedback control for instability avoidance, current
+and shape control, and rampdown design (Seo et al., 2024; Wang et al., 2025a). Our work follows
+this data-driven direction, but uses the recurrent dynamics model not only as a simulator, but also as a
+source of adaptive context for the policy.
+Offline reinforcement learning.
+Offline RL learns policies from fixed datasets without new en-
+vironment interaction (Levine et al., 2020), making it suitable for safety-critical systems such as
+tokamaks. Model-free offline RL methods such as CQL, IQL, and TD3+BC reduce the need for
+online exploration but can be difficult to apply when the dataset is small relative to the control
+complexity (Kumar et al., 2020; Kostrikov et al., 2021; Fujimoto and Gu, 2021). Model-based RL
+instead learns a dynamics model and trains policies using synthetic rollouts. Probabilistic ensembles
+are commonly used to account for model uncertainty (Chua et al., 2018), and offline model-based
+methods such as MOPO, BA-MCTS, restrict or penalize uncertain rollouts (Yu et al., 2020; Chen
+et al., 2026). While offline RL is a promising direction, a comparison model-free offline RL methods
+and model-based offline RL methods for data-driven tokamak profile control was performed in
+(Sonker et al., 2026). Therefore in this work, we focus on model-based offline RL, where a dynamics
+model is learned from the data and experience generated from it is used to train a policy.
+Adaptive RL and context-aware dynamics.
+Adaptive RL methods address settings where the
+dynamics or task vary across episodes. Meta-RL methods such as RL2 and MAML learn policies that
+can adapt from recent experience (Duan et al., 2016; Finn et al., 2017), while latent-context methods
+such as PEARL and VariBAD infer compact task representations for adaptation (Rakelly et al., 2019;
+Zintgraf et al., 2021). Online system-identification approaches similarly estimate hidden dynamics
+parameters and provide them to a universal policy (Yu et al., 2017). The closest prior work to our
+method is CaDM, which learns a context-aware dynamics model for generalization in model-based
+RL (Lee et al., 2020). CaDM shows that dynamics-relevant context can improve adaptation, so the
+basic idea of context-conditioned control is not new. Our distinction is in the tokamak setting: we
+repurpose the hidden state of a recurrent plasma dynamics model trained on historical shots and use
+it directly as policy context for profile control. Thus, our motivation is to learn a single policy that
+adapts across multiple historical plasma scenarios without requiring scenario-specific identification
+or controller tuning.
+3
+
+
+Privileged information and observation adaptation.
+Many real-world RL systems use richer
+information during training than is available at deployment. Asymmetric actor-critic and teacher-
+student methods allow critics or teachers to use privileged state information while training actors
+or students that operate from deployable observations (Pinto et al., 2018; Kumar et al., 2021). We
+use these ideas in tokamak control because offline reconstructions such as CAKE, and ZIPFIT differ
+from real-time estimates such as RTEFIT and RTCAKENN (Xing et al., 2021; Logan et al., 2018;
+Shousha et al., 2023). Hence, we create an observation converter which allows our policy to learn
+with real-time-like signals and while modelling the simulation dynamics with offline high fidelity
+signals.
+3
+Preliminaries
+Modeling Plasma Control as a POMDP.
+We model tokamak profile control as a finite-
+horizon partially observable control problem with two observation domains, denoted by M =
+(S, Ooff, Ort, A, T , G, R, γ, d0). Here, S is the underlying plasma state, Ooff is the offline re-
+constructed observation space, Ort is the real-time observation space, A is the actuator space,
+T : S × A →P(S) is the transition kernel, G is the target space, R : S × A × G →R is the reward
+function, γ is the discount factor, and d0 ∈P(S) is the initial-state distribution. Since S is not
+directly observed, the learned dynamics model is trained on reconstructed observations ooff
+t
+∈Ooff,
+which serve as a proxy state for model rollouts and reward computation. At time t, the policy receives
+a real-time observation ort
+t ∈Ort, a target gt ∈G, and optionally a lagged latent context zt−1, then
+selects at ∼π(· | ort
+t , gt, zt−1). The state evolves as st+1 ∼T (· | st, at, zt). The objective is to
+learn a policy that maximizes maxπ E[PH−1
+t=0 γtR(st, at, gt)], with s0 ∼d0. Detailed description of
+state and observation space is provided in Appendix A.
+Offline Model-Based RL with Data-Driven Plasma Dynamics Model.
+Due to safety and eco-
+nomic constraints, learning such a controller through online interaction in a real-world tokamak
+is impractical. We frame this problem as an offline model based RL problem where we first learn
+plasma dynamics using an offline dataset denoted by D := {(ot, at, ot+1)}, which consists of ∼16K
+historical experiment trajectories (shots) from the DIII-D Tokamak. These shots are typically 4-5
+seconds long and are sampled at 20ms frequency (50 Hz). Our dataset consists of plasma profiles
+which measures the spatial variation of quantities such as electron temperature, pressure, rotation and
+density across time, and we aim to develop controllers for rotation and electron temperature profiles.
+Controlling these profiles provides several advantages to improve stability, confinement and plasma
+efficiency (Richner et al., 2024; Bardoczi et al., 2025). We process this data by converting 33D
+profiles to 4 PCA components which capture upto 99% variance. Other scalar quantities and actuators
+including neutral beams, electron cyclotron heating (ECH) and shape control parameters are also used
+with full details mentioned in the Appendix A. This data spans over a decade of DIII-D experiments.
+Over these years, the tokamak has undergone multiple sensor, actuator and wall upgrades thus the
+inherent source data distribution keeps evolving.
+4
+Adaptive Offline RL for Plasma Profile-Tracking
+Existing RL approaches for tokamak control (Seo et al., 2024; Sonker et al., 2026), typically condition
+the control policy on a single-step observation of the plasma diagnostics. However, because plasma
+evolution is closely related to the operating phase and control scenario, a single-step observation
+may not fully determine the future plasma response (Char et al., 2024). Additionally, since model
+dynamics is trained on offline reconstructions, deploying to real-time conditions creates a sim-to-real
+gap. In this section, we propose to address the challenges of partial observability and the sim-to-
+real gap through a model based offline RL framework. Our approach features two components: a
+dynamics-informed latent context for adaptive control and an observation converter that exposes the
+policy to real-time measurements during training.
+4.1
+Dynamics-Informed Latent Context
+We first model the transition function as Tθ : Ooff × A →P(Ooff), parameterizing it by a boot-
+strapped ensemble of recurrent probabilistic neural networks (RPNN) (Char et al., 2024), which
+maps each observation-actuator pair to a distribution over the next observation. The RPNN contains
+4
+
+
+(a) Latent space variation across plasma phases
+- Rampup and Flat-top
+(b) Latent space variation across plasma con-
+finement modes - L mode, H mode, QH mode
+and WPQH mode
+Figure 2: Latent-space visualizations using Top 3 PCA components vs phase and confinement mode
+labels.
+a GRU recurrent unit and two output heads (a mean head and a log variance head). We train a
+bootstrapped ensemble of RPNNs; the predicted log variance captures aleatoric uncertainty, while
+disagreement across ensemble members provides an estimate of epistemic uncertainty. In particular,
+the observations, which we denote by Ooff, are plasma diagnostics reconstructed offline known as
+ZIPFIT. They are smoother and therefore more suitable for long-horizon prediction than real-time
+diagnostics Ort. This model is trained offline on a dataset of ∼16k shots. More training details are
+given in Appendix A.
+Because the plasma state is partially observable, the RPNN’s success is highly influenced by the
+presence of recurrent GRU layer. Two time points may have similar profile values and actuator
+settings but evolve differently because of underlying operating conditions or scenarios. Since next-
+state prediction provides a dense training signal at every timestep, the latent state is encouraged to
+encode information relevant to plasma evolution. Specifically, the latent context is updated from
+the recent trajectory, zt = fϕ(st, at, zt−1) where fϕ is the recurrent latent model. Then, we train
+the control policy that takes actuator at ∼πψ(at | ort
+t , gt, zt−1). This is in contrast to using a
+recurrent policy, which learns its memory through the control objective, whereas zt is learned through
+next-state prediction.
+4.2
+Student Latent Model and Hidden State Distillation
+During policy learning, we use an ensemble of RPNN models, however, using all ensemble members
+to produce context during deployment is impractical. We therefore distill the ensemble hidden
+state into a single student recurrent model. For each timestep, we run the trajectory through every
+pretrained dynamics model and extract the recurrent hidden state h(i)
+t
+from ensemble member i.
+These hidden states are averaged, ¯ht = 1
+N
+PN
+i=1 h(i)
+t , where N is the number of ensemble members.
+We chose mean of latents as it is a low variance target, more details are in Appendix B.1. A student
+GRU Sϕ is then trained to predict ¯ht from the same input sequence by minimizing.
+Ldistill =
+ˆht −¯ht
+
+2
+2 .
+The predicted hidden state ˆht is used as the latent context zt. This gives the policy access to the
+internal representation of the dynamics ensemble through a single efficient model.
+When the observation converter is enabled (Cη), the student latent model is trained and updated using
+converted real-time observations (Ort) as input. This matches the deployment setting, where the
+policy and latent model only receive real-time diagnostic estimates.
+5
+
+
+(a) Rotation Profile control. We see latent variation
+at the start of the shot (ramp-up to flattop transition)
+and also towards end of shot, which affects tracking
+performance in No-latent policy
+(b) Electron Temperature Profile Control - Smaller
+impact due to startup (shorter ramp-up). Variations in
+latent space persist in shot, which lead to No-latent
+policy optimizing for average tracking performance.
+Figure 3: Comparing Latent Conditioned vs No Latent Policies across Shot Roll-outs. Plots show
+tracking in first principal component of profile and variation in latent vector. Variation is measured
+as the MSE at each step from mean latent across the shot. Average over 30 rollouts, shaded region
+shows 95% confidence intervals
+4.3
+Real-Time Observation Converter
+The dynamics model is trained in the offline reconstructed state space, but the deployed policy must
+act from real-time diagnostic estimates. To reduce this mismatch, we train an observation converter
+Cη : Ooff →Ort, which maps ZIPFIT signals to RTCAKENN signals. We also attempted to directly
+train a dynamics model on the real-time signals, however, it was unsuccessful. This is primarily
+attributed to the higher noise and rapid variations in signal compared to offline reconstructions which
+are smooth.
+During rollouts, we maintain the original state for dynamics prediction, reward computation, and
+critic training. The converted observation is used as input for the policy and as input for the latent
+state observer. The transition model remains in the offline state space, while the actor is trained on
+observations closer to the deployment distribution.
+We parameterize the converter as a heteroscedastic neural network ort ∼N(µη(ooff), ση(ooff)). This
+heteroscedastic model predicts both the mean and uncertainty of the real-time observation. This
+model is trained offline by matching pairs of (ooff
+t , ort
+t ) data taken from ∼5k shots. Learning the
+uncertainty provides a better data fit. More details along with calibration metrics are provided in
+Appendix B.2. This converter is used only at the observation level as a targeted domain shift projector
+and noise injector and does not change the state evolved by the learned dynamics model. Under this
+framework, the student model (Sϕ) is also trained to predict context from the converted realtime
+outputs instead of true signals.
+4.4
+Adaptive Policy Training
+Policy training is performed using rollouts from the learned dynamics ensemble.
+At the be-
+ginning of each trajectory, we sample an initial condition and target trajectory from the of-
+fline data distribution.
+We then sample one dynamics model, Tθi, from the ensemble where
+i = 1, ..., 25 and generate an autoregressive rollout by sampling through the probabilistic model
+ooff
+t+1 ∼N(µθi(ooff
+t , at), σθi(ooff
+t , at)).
+At each timestep, the current observation is used to form the rollout state and compute rewards. The
+observation converter then converts the new observation from offline domain to the real-time domain
+for input to the student observer and policy actor. The latent model updates zt−1, and the adaptive
+policy selects the actuator command, at ∼πψ(at | ort
+t , gt, zt−1). We follow an asymmetric critic
+setup, and the critic observes original offline observations (ooff
+t ). The sampled dynamics model
+6
+
+
+then predicts the next original state st+1. The reward is computed using the original state, not the
+converted observation rt = R(ooff
+t ). This keeps the training objective consistent with the dynamics
+model while only exposing the actor to real-time-style measurements. Sampling models across the
+ensemble for trajectory roll-outs trains the policy to perform well across all plausible dynamics, and
+because regions of high model variance produce more spread in the sampled next states, the policy is
+exposed to more variable rewards in uncertain regions. As a result, we do not include any explicit
+uncertainty penalty in the reward.
+We optimize the policy using Proximal Policy Optimization (PPO) (Schulman et al., 2017). The
+policy is trained entirely in the learned model environment, avoiding online exploratory interaction
+with the tokamak. The reward function used is a combination of profile tracking error, penalty in
+changes in normalized plasma pressure (βN). For tracking a given profile p, such as rotation profile
+or electron temperature profile, the overall reward function R is given by:
+R(ooff
+t ) = −∥et∥2
+2 −kB∆β2
+N,t −kI ∥It∥2
+2 ,
+where et = ptarget(t) −p(t),
+It = 0.9It−1 + et
+∆βN,t = βN,t −˜
+βN and ˜
+βN is the mean normalized plasma pressure over the flat top duration of the
+shot. Since this quantity is representative of overall plasma pressure and confinement, ideally, one
+would aim to control profiles while minimizing impact to this. By discussion with domain experts
+and tuning, kB=0.1. The leaky integral term is used to prevent steady state errors, we tune kI = 0.2.
+The policy observation contains the present real-time-style profile estimate, present actuator values,
+target profile information, tracking error terms, and the latent context zt−1. The policy controls
+changes in actuator commands for NBI (neutral beam injection) power in both on-axis and off axis
+regions, gas puffing, and ECH power. These actuators provide direct and indirect ways to affect
+profile evolution. NBI power directly affects temperature and momentum at different regions, gas
+puffing changes particle input and can affect density and rotation, and ECH modifies temperature and
+can indirectly affect rotation and transport. More details are provided in Appendix B. Additionally,
+we compare policy learning with model predictive control in Appendix C, where we conclude that
+MPC is only effective with hyper-parameters that are computationally nonviable for deployment.
+5
+Results and Analysis
+In this section, we provide numerical results for the proposed framework. In Section 5.1, we show that
+the latent context extracted from the trained dynamics model encodes useful information about plasma
+regimes, motivating its use for training the control policy. In Section 5.2, we report numerical results
+for plasma-profile tasks in an offline setting, including rotation and electron temperature profile. In
+Section 5.3, we show that training policies with a state converter improves their performance in a test
+environment that more closely resembles a real tokamak.
+5.1
+Dynamics Context Encodes Useful Plasma Information
+We first analyze the latent context extracted from the trained dynamics model. Specifically, we
+visualize the top three PCA components, which explain approximately 60% of the variance, against
+various operating phases and plasma scenarios. In Figure 2(a), we show that the latent context can
+well separate two operating phases of fusion plasma: ramp-up and flat-top. During ramp-up, the
+plasma current gradually increases toward its target value, while plasma shape, heating, stored energy
+evolve toward their desired states. During flat-top, the plasma current is maintained approximately
+constant, and the plasma operates under relatively stable conditions. These differences in plasma
+evolution help explain why the learned latent context separates the two phases.
+Next, we visualize the latent context across different plasma scenarios in Figure 2(b). A plasma
+scenario refers to a specific operating condition within the tokamak. Scenario labelling has been
+previously shown by using high frequency (1MHz) BES data Gill et al. (2024). Here, we see if our
+latent space developed from low frequency profile data can capture these labels. The results show
+that the latent context varies across transitions within the shot from L-mode (Low confinement mode)
+to H-mode (High confinement mode), then to QH mode (Quiescent H-mode), and finally reaching
+the WPQH mode (Wide-Pedestal QH mode). The QH mode is characterized as an ELM-free (Edge
+Localized Mode instabilities) high confinement regime, whereas the WPQH mode maintains a large
+7
+
+
+pedestal width. We notice these variations are much less separated than the shot phase variation
+(ramp-up vs flat-top), since these operating conditions change quickly over smaller timesteps. e.g.
+the H mode →QH mode →WPQH mode →H mode transitions can occur within the flat-top phase
+of a single experiment. Hence, latent space separation is less defined. In summary, these plots show
+that the observer latent variation corresponds to physically meaningful plasma changes that influence
+the dynamics.
+5.2
+Dynamics Context Improves Policy Learning
+We now investigate whether adding this context in the policy learning stage improves performance.
+We compare our proposed method against the following baselines: 1) Feedforward, which conditions
+on the single-timestep observation; 2) History-10, which conditions on the observation-action pairs
+in the past ten steps; 3) Recurrent GRU, which conditions on the hidden state processed through a
+recurrent architecture; 4) Time-as-context, which is a feedforward policy with time as the additional
+context. Policies are trained separately for tracking tasks on two profiles, including rotation and
+electron temperature.
+We compare algorithms in terms of the return (total reward over the trajectory) achieved. The
+testing environment differs from the training environment in the way sampling is performed from
+the ensemble of dynamics models. At each timestep during testing, we sample from all members of
+the ensemble and use the mean as the observation for the policies. Empirically, this strategy gives
+us the most accurate prediction on the held-out test set. A possible concern is that our training and
+testing may exploit the training bias in RPNN (while sampling procedure limits it). To address this
+we separately create a Transformer Probabilistic Neural Network (TPNN)-based environment and
+also use for testing. We test across 43 test shots with 30 repeats each.
+Table 1 shows the policy performance across these profile tracking tasks on the RPNN-based simulated
+and TPNN based tokamak environments. The history-stacked policy does not improve over the
+feedforward baseline. The recurrent GRU improves over feedforward policy, but does not match
+the latent-conditioned policy. The time-as-context baseline performs strongly, indicating that shot
+progression provides useful temporal information. While testing TPNN, we observe that feedforward
+policy perform better than others (apart from latent conditioned policy). Across the reported mean
+returns, the latent-conditioned policy performs best on both tasks, across both testing environments.
+Table 1: Performance on the RPNN-based and TPNN-based simulated tokamak environments. Return
+values are shown, higher (less negative) is better. Standard error in parenthesis.
+RPNN
+TPNN
+Policy
+Rotation
+Electron Temp
+Rotation
+Electron Temp
+Feedforward
+−383.2 (14.5)
+−183.8 (13.7)
+−371.5 (13.1)
+−265.1 (16.3)
+History-10 (states + actuators)
+−375.1 (23.1)
+−234.6 (31.3)
+−468.9 (14.6)
+−342.0 (18.2)
+Recurrent GRU
+−361.8 (35.0)
+−169.0 (13.1)
+−441.0 (25.6)
+−308.4 (19.8)
+Time-as-context
+−315.6 (17.4)
+−176.5 (10.4)
+−418.0 (12.2)
+−271.0 (16.7)
+Latent-conditioned (ours)
+−298.5 (17.6)
+−148.6 (10.9)
+−344.6 (14.2)
+−249.9 (16.0)
+To further examine the impact of context conditioning, we roll out several shots using our model for
+policy tracking. Figure 3 shows the tracking performance across variations in the latent vector. In
+each plot, we show the first component of the tracked profile. For the rotation case in Figure 3(a), we
+observe large latent variation at the beginning of the shot. This aligns with the differences between the
+ramp-up and flat-top plasma phases shown in Figure 2(a). As a result, the no-latent policy performs
+poorly at the start, recovers briefly, and then diverges again. For the electron temperature profile case
+in Figure 3(b), the impact at startup is smaller; however, changes in the latent space still correspond
+to inaccurate tracking. Thus, no-latent policy learns behavior that works reasonably well on average
+across a wide range of plasma-dynamics regimes. However, latent conditioning allows the policy to
+adapt to specialized dynamics regions, leading to improved tracking in those regimes.
+5.3
+Converter Bridges Real-Time Observation Gap
+In our experiments so far, we only use offline reconstructed signals (ZIPFIT) for dynamics modelling.
+We now measure performance in an environment that provides observations from the converter
+8
+
+
+Table 2: Impact of converter training on RT-style profile tracking for the latent-conditioned policy un-
+der two dynamics backbones. Evaluation return (higher is better) with standard errors in parentheses.
+RPNN Test Env
+TPNN Test Env
+RT Tracking Task
+Trained w/o converter
+Trained w converter
+Trained w/o converter
+Trained w converter
+Rotation
+−1032.1 (29.3)
+−405.1 (14.8)
+−1544.4 (29.5)
+−482.4 (13.6)
+Electron Temp
+−353.4 (16.4)
+−246.9 (9.1)
+−603.5 (15.4)
+−357.0 (12.3)
+1000
+2000
+3000
+4000
+Time (ms)
+100
+150
+200
+250
+300
+Rotation (km/s)
+N = 0.1
+1000
+2000
+3000
+4000
+Time (ms)
+100
+150
+200
+250
+300
+Rotation (km/s)
+N = 0.3
+1000
+2000
+3000
+4000
+Time (ms)
+50
+100
+150
+200
+250
+Rotation (km/s)
+N = 0.5
+1000
+2000
+3000
+4000
+Time (ms)
+50
+100
+150
+200
+250
+Rotation (km/s)
+N = 0.7
+Profile tracking | Shot 206591 | Rotation
+Measured
+Target
+(a) Rotation-profile tracking at various normal-
+ized flux radius (ΨN) (from core to outer edge of
+plasma).
+1000
+2000
+3000
+4000
+Time (ms)
+0
+1
+2
+3
+4
+5
+Power (MW)
+On-axis NBI Power
+1000
+2000
+3000
+4000
+Time (ms)
+0.00
+0.25
+0.50
+0.75
+1.00
+1.25
+1.50
+Power (MW)
+Off-axis NBI Power
+1000
+2000
+3000
+4000
+Time (ms)
+0
+1
+2
+3
+4
+Gas Puffing Voltage (V)
+Gas Puffing
+1000
+2000
+3000
+4000
+Time (ms)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Power (MW)
+ECH Total Power
+Actuators | shot 206591
+(b) Actuator Response
+Figure 4: Experimental result for rotation profile-tracking at DIII-D Tokamak: Shot 206591
+model, which produces domain-shifted signals akin to real-time deployment. We follow the testing
+environment setup as defined above and test over RPNN and TPNN dynamics.
+Table 2 shows the performance drop when policies are evaluated with real-time-style observations.
+Training these policies with the converter setup, maintains performance in a real-time like environ-
+ment.
+6
+Experiment Results at DIII-D Tokamak
+We finally tested our algorithm on the DIII-D tokamak in two experimental shots. Due to operation
+limitations, we only report results from the final latent-conditioned policy with the observation
+converter. Quantitative results are summarized in Table 3. These experiments serve as demonstrations
+rather than statistical significant improvement.
+Table 3: Quantitative tracking metrics over real world results. Metrics computed over controller
+window 1500–4000 ms.
+Metric
+Rotation (206591)
+Te (206589)
+RMSE
+27.41 km/s
+0.722 keV
+MAE
+18.83 km/s
+0.579 keV
+Mean abs. target
+139.49 km/s
+1.395 keV
+Mean bias
++10.09 km/s
++0.561 keV
+NRMSE
+0.196
+0.518
+Shot 206591: Rotation profile tracking (Figure 4):
+NBI (neutral beam injection) delivers power
+in the toroidal direction, causing the plasma to rotate. Thus, on and off-axis NBI have strongest
+effects on controlling rotation. We track a single-step target change in the experiment. Our controller
+starts acting on the actuators at 1500ms. Initially a large spike in rotation is recorded - this spike
+is largely attributed to diagnostic errors. The policy action attempts to bring it down by reducing
+9
+
+
+1000
+2000
+3000
+4000
+Time (ms)
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+Temperature (keV)
+N = 0.1
+1000
+2000
+3000
+4000
+Time (ms)
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+Temperature (keV)
+N = 0.3
+1000
+2000
+3000
+4000
+Time (ms)
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+Temperature (keV)
+N = 0.5
+1000
+2000
+3000
+4000
+Time (ms)
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+Temperature (keV)
+N = 0.7
+Profile tracking | Shot 206589 | Electron Temperature
+Measured
+Target
+(a) Electron temperature-profile tracking at var-
+ious normalized flux radius (ΨN)(from core to
+outer edge of plasma).
+1000
+2000
+3000
+4000
+Time (ms)
+0
+1
+2
+3
+4
+5
+Power (MW)
+On-axis NBI Power
+1000
+2000
+3000
+4000
+Time (ms)
+0.00
+0.25
+0.50
+0.75
+1.00
+1.25
+1.50
+Power (MW)
+Off-axis NBI Power
+1000
+2000
+3000
+4000
+Time (ms)
+0
+1
+2
+3
+4
+Gas Puffing Voltage (V)
+Gas Puffing
+1000
+2000
+3000
+4000
+Time (ms)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Power (MW)
+ECH Total Power
+Actuators | shot 206589
+(b) Actuator Response
+Figure 5: Experimental result for electron temperature profile-tracking at the DIII-D Tokamak: Shot
+206589
+off axis NBI, and overshoots to reduce it (2200ms). It then uses ECH to bring the rotation back
+up. We hypothesize the controller learns that increasing ECH power leads to reduced density, and
+therefore reduced inertia, thus leading to higher rotation. Once the target shifts (2500ms), on-axis
+power decreases and ECH is maintained to stabilize the rotation and prevent betaN from decreasing
+too much. Note objective can be achieved in multiple ways, however, this is multi-input multi-output
+control (MIMO) control setting and the policy learns one solution out of many.
+Shot 206589: Electron Temperature (Te) profile tracking (Figure 5):
+On and Off-axis NBI
+deposit energy to the plasma, increasing the electron temperature. ECH directly heats the electrons,
+thus increasing electron temperature. Our controller starts at 1500ms, however, this is a more
+challenging setting since the Te is already on a sharp increase. Immediately off-axis NBI is reduced.
+When the target shifts at 2500ms we see sharp changes in both on-axis and off-axis NBI which brings
+Te down. No ECH is used because the profile remains above the target; therefore, additional heating
+is not required.
+7
+Conclusion, Limitations and Future Work
+We propose an offline RL framework for real-time tokamak profile control that addresses partial
+observability and diagnostic mismatch. The policy is conditioned on a dynamics-informed latent
+context from an RPNN plasma model, enabling adaptation across plasma regimes. An observation
+converter further aligns policy training with real-time diagnostics. Numerical results show improved
+profile-tracking performance over no-latent policies, and DIII-D experiments provide initial real-time
+validation. However, we acknowledge the following limitations -
+• Limited Real World Testing: Two shots demonstrate execution on the real PCS using real-time
+diagnostics, but broader testing is needed to establish performance statistically. DIII-D access is
+competitive and rare, which also motivates our direction of developing accurate surrogates and
+adaptable policies which support out-of-the-box deployment.
+• Actuator and Sensor Dropouts: These failures are common in real world testing but are not yet
+modeled during training. Explicitly modelling them would lead to more robust policies.
+• Reliance on RTCAKENN: Deployment currently requires RTCAKENN and its diagnostic inputs.
+Modeling raw diagnostics directly could further simplify policy learning and deployment.
+Addressing these limitations by introducing more sensor and actuator dropouts in training leading
+to robust control are important directions of future work. Another direction is to explore potential
+applications of the learned latent context to related tasks, such as tearing-instability prediction or
+regime-transition detection.
+10
+
+
+Acknowledgement
+This work would not have been possible without support from many people. We wish to thank the
+incredible staff at DIII-D and Princeton Plasma Physics Lab (PPPL). We also thank Keith Erickson,
+Plasma Control System Team, Azarakhsh Jalalvand and SangKyeun Kim for their help during
+deployment. This material is based upon work supported by the U.S. Department of Energy, Office of
+Science, Office of Fusion Energy Sciences, using the DIII-D National Fusion Facility, a DOE Office
+of Science user facility, under Awards DE-FC02-04ER54698, DE-SC0024544 and DE-SC0015480.
+Rohit was also supported by the Indian Institute of Technology Alumni fellowship.
+Disclaimer
+This report was prepared as an account of work sponsored by an agency of the United States
+Government. Neither the United States Government nor any agency thereof, nor any of their
+employees, makes any warranty, express or implied, or assumes any legal liability or responsibility
+for the accuracy, completeness, or usefulness of any information, apparatus, product, or process
+disclosed, or represents that its use would not infringe privately owned rights. Reference herein to
+any specific commercial product, process, or service by trade name, trademark, manufacturer, or
+otherwise does not necessarily constitute or imply its endorsement, recommendation, or favoring by
+the United States Government or any agency thereof. The views and opinions of authors expressed
+herein do not necessarily state or reflect those of the United States Government or any agency thereof.
+References
+Abbate, J., Fable, E., Grierson, B., Pankin, A., Tardini, G., and Kolemen, E. (2024). Large-database
+cross-verification and validation of tokamak transport models using baselines for comparison.
+Physics of Plasmas, 31(4).
+Bardoczi, L., Dudkovskaia, A., Logan, N., Richner, N. J., Brown, A. C., Callen, J. D., La Haye, R. J.,
+and Strait, E. (2025). Tearing stable stationary iter baseline operation in DIII-D. Nuclear Fusion,
+65(2):026049.
+Carpanese, F. (2021). Development of free-boundary equilibrium and transport solvers for simulation
+and real-time interpretation of tokamak experiments. PhD thesis, EPFL, Lausanne.
+Char, I., Abbate, J., Bardóczi, L., Boyer, M., Chung, Y., Conlin, R., Erickson, K., Mehta, V., Richner,
+N., Kolemen, E., et al. (2023). Offline model-based reinforcement learning for tokamak control.
+In Learning for Dynamics and Control Conference, pages 1357–1372. PMLR.
+Char, I., Chung, Y., Abbate, J., Kolemen, E., and Schneider, J. (2024). Full shot predictions for the
+DIII-D tokamak via deep recurrent networks. arXiv preprint arXiv:2404.12416.
+Chen, J., Xu, L., Chen, W., and Schneider, J. (2026). Bayes adaptive monte carlo tree search for offline
+model-based reinforcement learning. In The Fourteenth International Conference on Learning
+Representations.
+Chua, K., Calandra, R., McAllister, R., and Levine, S. (2018). Deep reinforcement learning in a
+handful of trials using probabilistic dynamics models. Advances in neural information processing
+systems, 31.
+Degrave, J., Felici, F., Buchli, J., Neunert, M., Tracey, B., Carpanese, F., Ewalds, T., Hafner, R.,
+Abdolmaleki, A., de Las Casas, D., et al. (2022). Magnetic control of tokamak plasmas through
+deep reinforcement learning. Nature, 602(7897):414–419.
+Duan, Y., Schulman, J., Chen, X., Bartlett, P. L., Sutskever, I., and Abbeel, P. (2016). RL2: Fast
+reinforcement learning via slow reinforcement learning. In arXiv preprint arXiv:1611.02779.
+Felici, F. (2011). Real-Time Control of Tokamak Plasmas: from Control of Physics to Physics-Based
+Control. PhD thesis, EPFL, Lausanne.
+Finn, C., Abbeel, P., and Levine, S. (2017). Model-agnostic meta-learning for fast adaptation of deep
+networks. In International conference on machine learning, pages 1126–1135. PMLR.
+11
+
+
+Fujimoto, S. and Gu, S. S. (2021). A minimalist approach to offline reinforcement learning. Advances
+in neural information processing systems, 34:20132–20145.
+Gill, K., Smith, D., Joung, S., Geiger, B., McKee, G., Zimmerman, J., Coffee, R., Jalalvand, A., and
+Kolemen, E. (2024). Real-time confinement regime detection in fusion plasmas with convolutional
+neural networks and high-bandwidth edge fluctuation measurements. Machine Learning: Science
+and Technology, 5(3):035012.
+Kostrikov, I., Nair, A., and Levine, S. (2021). Offline reinforcement learning with implicit q-learning.
+arXiv preprint arXiv:2110.06169.
+Kumar, A., Fu, Z., Pathak, D., and Malik, J. (2021). Rma: Rapid motor adaptation for legged robots.
+arXiv preprint arXiv:2107.04034.
+Kumar, A., Zhou, A., Tucker, G., and Levine, S. (2020).
+Conservative q-learning for offline
+reinforcement learning. Advances in neural information processing systems, 33:1179–1191.
+Lao, L., St. John, H., Stambaugh, R., Kellman, A., and Pfeiffer, W. (1985). Reconstruction of current
+profile parameters and plasma shapes in tokamaks. Nuclear Fusion, 25(11):1611.
+Lee, K., Seo, Y., Lee, S., Lee, H., and Shin, J. (2020). Context-aware dynamics model for generaliza-
+tion in model-based reinforcement learning.
+Levine, S., Kumar, A., Tucker, G., and Fu, J. (2020). Offline reinforcement learning: Tutorial, review,
+and perspectives on open problems. arXiv preprint arXiv:2005.01643.
+Logan, N., Grierson, B. A., Haskey, S., Smith, S., Meneghini, O., and Eldon, D. (2018). Omfit
+tokamak profile data fitting and physics analysis. Fusion Science and Technology, 74(1-2):125–134.
+Pinto, L., Andrychowicz, M., Welinder, P., Zaremba, W., and Abbeel, P. (2018). Asymmetric actor
+critic for image-based robot learning. In Robotics: Science and Systems.
+Rakelly, K., Zhou, A., Quillen, D., Finn, C., and Levine, S. (2019). Efficient off-policy meta-
+reinforcement learning via probabilistic context variables. In International Conference on Machine
+Learning.
+Richner, N., Bardóczi, L., Callen, J., La Haye, R., Logan, N., and Strait, E. (2024). Use of differential
+plasma rotation to prevent disruptive tearing mode onset from 3-wave coupling. Nuclear Fusion,
+64(10):106036.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O. (2017). Proximal policy
+optimization algorithms. arXiv preprint arXiv:1707.06347.
+Seo, J., Kim, S., Jalalvand, A., Conlin, R., Rothstein, A., Abbate, J., Erickson, K., Wai, J., Shousha,
+R., and Kolemen, E. (2024). Avoiding fusion plasma tearing instability with deep reinforcement
+learning. Nature, 626(8000):746–751.
+Shi, W., Wehner, W., Barton, J., Boyer, M., Schuster, E., Moreau, D., Walker, M., Ferron, J., Luce, T.,
+Humphreys, D., et al. (2017). Data-driven robust control of the plasma rotational transform profile
+and normalized beta dynamics for advanced tokamak scenarios in diii-d. Fusion Engineering and
+Design, 117:39–57.
+Shousha, R., Seo, J., Erickson, K., Xing, Z., Kim, S., Abbate, J., and Kolemen, E. (2023). Machine
+learning-based real-time kinetic profile reconstruction in diii-d. Nuclear Fusion, 64(2):026006.
+Sonker, R., Capone, A., Rothstein, A., Kaga, H. J. F., Kolemen, E., and Schneider, J. (2025).
+Multi-timescale dynamics model bayesian optimization for plasma stabilization in tokamaks. In
+Forty-second International Conference on Machine Learning.
+Sonker, R., Kaga, H. J. F., Chen, J., Rothstein, A., Char, I., Shousha, R., Kolemen, E., and Schneider,
+J. (2026). Offline reinforcement learning for rotation profile control in tokamaks. In Proceedings
+of the 8th Annual Learning for Dynamics and Control Conference. To appear.
+12
+
+
+Tracey, B. D., Michi, A., Chervonyi, Y., Davies, I., Paduraru, C., Lazic, N., Felici, F., Ewalds, T.,
+Donner, C., Galperti, C., et al. (2024). Towards practical reinforcement learning for tokamak
+magnetic control. Fusion Engineering and Design, 200:114161.
+Walker, M. L. and Humphreys, D. A. (2006). Valid coordinate systems for linearized plasma shape
+response models in tokamaks. Fusion Science and Technology, 50(4):473–489.
+Wang, A. M., Pau, A., Rea, C., So, O., Dawson, C., Sauter, O., Boyer, M. D., Vu, A., Galperti, C., Fan,
+C., et al. (2025a). Learning plasma dynamics and robust rampdown trajectories with predict-first
+experiments at TCV. Nature Communications, 16(1):8877.
+Wang, A. M., Rea, C., So, O., Dawson, C., Garnier, D. T., and Fan, C. (2025b). Active ramp-down
+control and trajectory design for tokamaks with neural differential equations and reinforcement
+learning. Communications Physics, 8(1):231.
+Wehner, W., Barton, J., and Schuster, E. (2015). Toroidal rotation profile control for the DIII-D
+tokamak. In 2015 American Control Conference (ACC), pages 3664–3669. IEEE.
+Wehner, W., Barton, J., and Schuster, E. (2017). Combined rotation profile and plasma stored energy
+control for the DIII-D tokamak via mpc. In 2017 American Control Conference (ACC), pages
+4872–4877. IEEE.
+Xing, Z., Eldon, D., Nelson, A., Roelofs, M., Eggert, W., Izacard, O., Glasser, A., Logan, N., Menegh-
+ini, O., Smith, S., et al. (2021). Cake: consistent automatic kinetic equilibrium reconstruction.
+Fusion Engineering and Design, 163:112163.
+Yu, T., Thomas, G., Yu, L., Ermon, S., Zou, J. Y., Levine, S., Finn, C., and Ma, T. (2020). Mopo:
+Model-based offline policy optimization. Advances in Neural Information Processing Systems,
+33:14129–14142.
+Yu, W., Tan, J., Liu, C. K., and Turk, G. (2017). Preparing for the unknown: Learning a universal
+policy with online system identification. In Robotics: Science and Systems.
+Zintgraf, L. M., Shiarlis, K., Igl, M., et al. (2021). VariBAD: A very good method for bayes-adaptive
+deep rl via meta-learning. Journal of Machine Learning Research, 22(289):1–39.
+A
+Dynamics Model Training
+A.1
+State and Actuator Space -
+The dynamics model (an ensemble of RPNN networks) models the transitions on a larger state and
+action space, in comparison to the policy. This is shown in table 4. Variables marked under Actuators
+and States are used in dynamics modeling. Only a subset of the states is provided as observations to
+the policy (marked under observations), and a subset of actuators is controlled by the policy (marked
+under actions). We do this to simplify the learning process and also because other actuators have
+different purposes other than controlling the selected task. Note that last action taken is provided in
+the observation space of the policy.
+Spatial profile quantities are reduced using PCA before being used in dynamics models, policy
+observations, and target representations. Following prior work, 33D profiles are projected to a small
+number of PCA coefficients. For the main profile quantities, four PCA components are used for
+electron temperature, ion temperature, density, and rotation. Pressure and safety-factor profiles use
+two components where applicable. These reduced representations capture more than 99% of the
+variance in the corresponding offline profile data.
+A.2
+Recurrent Probabilistic Neural Network (RPNN)
+Network Architecture :
+• Encoder:
+– Fully Connected (FC) layer: input_dim × 512
+13
+
+
+Table 4: Plasma signals and how they are used as State and Actuators for dynamics modelling. Policy
+Observation and action space variables are also shown. Note that rotation and electron temperature
+are only observable to the policies that control them, not generally.
+Signal Group
+Signals
+Actuator State Action Observation
+Scalar States
+βN (normalized plasma pressure), li
+(internal inductance), line-averaged density,
+loop voltage, MHD stored energy
+✗
+✓
+✗
+✓
+Profile States
+Rotation, electron temperature
+✗
+✓
+✗
+✓
+Density, ion temperature, pressure, safety
+factor q
+✗
+✓
+✗
+✗
+Shape Variables
+Elongation, upper and bottom triangularity,
+aminor, radial and vertical positions of
+magnetic axis
+✓
+✗
+✗
+✗
+Neutral Beam
+Variables
+On-axis power, off-axis power
+✓
+✗
+✓
+✓
+Gas Puffing
+GasA voltage
+✓
+✗
+✓
+✓
+Electron Cyclotron
+Heating
+ECH total power
+✓
+✗
+✓
+✓
+Other Actuators
+Current target, toroidal field
+✓
+✗
+✗
+✗
+Targets
+Rotation target (t), rotation target (t + 10),
+current error terms, leaky integral error
+✗
+✗
+✗
+✓
+– FC layer: 512 × 512
+• Memory Unit:
+– Gated Recurrent Unit (GRU) block: 512 × 256
+• Decoder (with residual connections between FC layers):
+– FC layer: 256 × 512
+– FC layers: 512 × 512 (repeated 8 times)
+– FC layer: 512 × 128
+• Output Heads:
+– Mean head: 128 × output_dim
+– Log-variance head: 128 × output_dim
+The network predicts the parameters of a probability distribution, and is trained in two stages. First
+stage corresponds to training with Mean Squared error loss (MSE) and second stage corresponds to
+training only the log variance head with negative log likelihood loss. We use the Adam optimizer
+with a learning rate of 3×10−4 and a weight decay of 1×10−3 in both stages. A 25 model ensemble
+is trained by bootstrapping on the dataset. We train for 1000 epochs with early stopping (patience =
+250 epochs) based on performance on a validation set comprising 5% of the total data. Each RPNN
+model took 8 h on an NVIDIA A6000. The 25-member ensemble was parallelized across 7 A6000
+GPUs and completed in 8 hours.
+A.3
+Transformer Probabilistic Neural network (TPNN)
+We create a dynamics model with a different backbone to rule out possibilities of policy learning to
+exploit the RPNN model bias. Hence we create a transformer probabilistic Neural network (TPNN).
+Network Architecture :
+• Encoder:
+– Fully Connected (FC) layer: input_dim × 512
+– FC layer: 512 × 512
+14
+
+
+– Layer normalization, followed by a learned positional encoding over a 225-step context
+• Memory Unit:
+– GPT-style causal self-attention blocks (repeated 2 times), each with model width 512
+and 8 attention heads (64 dimensions per head)
+– Each block applies pre-layer normalization, multi-head causal self-attention, and a
+feed-forward network of 512 × 2048 and 2048 × 512, with residual connections and
+dropout of 0.2
+• Decoder (with residual connections between blocks):
+– FC block: 512 × 512 × 512
+– Residual FC blocks: 512 × 512 × 512 (repeated 3 times)
+– FC block: 512 × 512 × 128
+• Output Heads:
+– Mean head: 128 × output_dim
+– Log-variance head: 128 × output_dim
+The TPNN replaces the recurrent memory unit of the RPNN with self-attention over a buffer of
+the past 225 inputs, and keeps the same inputs, outputs, and data split. Like the RPNN, it predicts
+the parameters of a probability distribution and is trained in two stages. The first stage trains with
+Mean Square Error (MSE) loss, and the second stage freezes all other weights and trains only the
+log-variance head with negative log likelihood loss. We use the AdamW optimizer with a learning
+rate of 3 × 10−4 and a weight decay of 1 × 10−3 in both stages, with an effective batch size of 1024
+sequences of 225 steps. We train each stage for up to 1000 epochs with early stopping (patience =
+150 epochs in the first stage and 100 epochs in the second) based on performance on a validation set
+comprising 5% of the total data. The first stage took ∼2.9 h and the second stage took ∼5.5 h on a
+single NVIDIA A6000.
+A.4
+RPNN & TPNN Performance
+We report explained variance numbers over the next state prediction. These numbers are over a test
+set of 10% of shots. These are shown in Table 5. We note the RPNN outperforms the TPNN and
+hence it is our main test environment. The TPNN serves as a secondary model to check against
+overfitting the model bias. We note that all major profile components are predicted well, hence our
+setup is reliable for autoregressive rollouts of shot trajectories. More in depth analysis of RPNN is
+presented in (Char et al., 2024).
+B
+Policy Learning
+Policy training is performed in a learned model environment rather than on the tokamak. Each
+synthetic trajectory starts from an initial condition sampled from historical data. A dynamics model
+from the RPNN ensemble is sampled and rolled forward autoregressively. At every timestep, the
+policy selects an action, the learned dynamics model predicts the next reconstructed state, and the
+reward is computed from the reconstructed state. The latent vector is lagged for strict causality. It is
+initialized with a zero vector.
+The final latent-conditioned actor receives the 33-dimensional real-time policy observation together
+with a learned 256-to-32 dimension projection of the observer latent, giving a 65-dimensional actor
+input. The actor uses two 500-unit hidden layers and outputs four actuator commands. The critic
+network is similar sized but with single value output. Training the observer and converter takes 1
+hour on an A6000, and training our latent-conditioned policy takes 22 hours on one A6000.
+The policy observation contains the present real-time-style profile estimate, present actuator values,
+target profile information, tracking error terms, and the latent context zt. In the rotation-profile setting,
+the policy observed the RTCAKENN rotation profile estimate, current NBI on-axis and off-axis
+power, GasA voltage, ECH total power, present target, future target shifted 10 timesteps ahead, and
+current tracking error. In the adaptive profile-control setting, the same structure is extended to profile
+quantities such as rotation, temperature, and density.
+15
+
+
+Table 5: Open-loop full-state explained variance for all 27 state variables at rollout horizons of 1,
+5, 10, and 20 steps. For profiles, c1–c4 are PCA components, and parentheses denote the profile
+variance represented by each component. Both RPNN and TPNN are evaluated on the same held-out
+trajectories. The last row is the mean over the 27 states.
+RPNN
+TPNN
+State (variance)
+h1
+h5
+h10
+h20
+h1
+h5
+h10
+h20
+Electron temperature (Te)
+c1 (95.06%)
+.995
+.949
+.890
+.862
+.993
+.931
+.842
+.842
+c2 (4.19%)
+.963
+.771
+.665
+.518
+.955
+.660
+.544
+.370
+c3 (0.63%)
+.940
+.683
+.598
+.517
+.925
+.518
+.486
+.408
+c4 (0.31%)
+.902
+.588
+.469
+.092
+.884
+.403
+.369
+−.182
+Ion temperature (Ti)
+c1 (96.34%)
+.974
+.934
+.889
+.852
+.973
+.933
+.897
+.789
+c2 (2.88%)
+.968
+.829
+.792
+.580
+.963
+.830
+.770
+.432
+c3 (0.88%)
+.883
+.634
+.706
+.721
+.860
+.612
+.685
+.639
+c4 (0.23%)
+.537
+.064
+.206
+.242
+.491
+.133
+.213
+.054
+Electron density (ne)
+c1 (94.41%)
+.999
+.992
+.980
+.943
+.999
+.991
+.969
+.886
+c2 (4.13%)
+.984
+.747
+.557
+.262
+.980
+.772
+.472
+.244
+c3 (1.25%)
+.915
+.706
+.483
+.210
+.923
+.629
+.260
+−.067
+c4 (0.52%)
+.917
+.627
+.424
+.225
+.939
+.703
+.406
+.074
+Toroidal rotation
+c1 (92.31%)
+.991
+.900
+.850
+.648
+.991
+.909
+.846
+.617
+c2 (5.52%)
+.959
+.766
+.744
+.473
+.957
+.726
+.655
+.290
+c3 (1.50%)
+.784
+.493
+.460
+.492
+.808
+.427
+.431
+.294
+c4 (0.65%)
+.699
+.293
+.304
+.187
+.692
+.217
+.320
+−.492
+Pressure (p)
+c1 (97.29%)
+.999
+.991
+.982
+.969
+.999
+.987
+.955
+.832
+c2 (2.71%)
+.983
+.898
+.781
+.605
+.979
+.874
+.551
+.341
+Safety factor (q)
+c1 (97.02%)
+.997
+.978
+.963
+.936
+.997
+.975
+.958
+.881
+c2 (2.98%)
+.993
+.941
+.848
+.699
+.991
+.938
+.859
+.680
+Normalized beta (βN)
+.998
+.987
+.971
+.945
+.998
+.983
+.939
+.854
+Line-averaged density (¯ne)
+1.000
+.992
+.980
+.943
+1.000
+.990
+.966
+.874
+Internal inductance (li)
+.997
+.981
+.917
+.575
+.997
+.982
+.930
+.624
+Central safety factor (q0)
+.998
+.976
+.964
+.941
+.995
+.967
+.958
+.924
+Edge safety factor (q95)
+1.000
+.999
+.998
+.994
+1.000
+.998
+.996
+.987
+Loop voltage (Vloop)
+.936
+.880
+.844
+.699
+.931
+.806
+.771
+.704
+Stored energy (WMHD)
+.998
+.987
+.972
+.940
+.998
+.981
+.935
+.816
+Mean
+.937
+.799
+.749
+.632
+.934
+.773
+.703
+.563
+The policy controls changes in actuator commands for neutral beam on axis and off axis power, gas
+puffing, and ECH power. These actuators provide direct and indirect ways to affect profile evolution.
+Neutral beam power directly affects heating and momentum input at different locations, gas puffing
+changes particle input and can affect density and rotation, and ECH modifies temperature and can
+indirectly affect rotation and transport.
+To avoid unrealistic targets, target profiles are sampled from historical discharges with similar
+operating conditions. In the rotation-profile setting, a reference shot is replayed and another shot
+from the same experimental session is selected as the target shot. Two time points from the target
+shot are used to define a step-function target. This ensures the sampled targets remain physically
+plausible for the reference scenario while still producing diverse tracking tasks
+16
+
+
+Algorithm 1 Adaptive Offline Model-Based RL Training. We use a lagged latent vector to maintain
+causality (initial values are zeros).
+1: Train RPNN dynamics ensemble on historical reconstructed DIII-D data.
+2: Train observation converter Cψ : Ooff →Ort.
+3: Train student latent model Sϕ to predict teacher dynamics hidden states.
+4: for each policy update do
+5:
+Sample initial reconstructed state from historical data.
+6:
+Sample target trajectory g0:H.
+7:
+Sample one RPNN dynamics model from the ensemble.
+8:
+for t = 0, . . . , H −1 do
+9:
+Convert reconstructed observation: ˆort
+t = Cψ(ooff
+t
+).
+10:
+Update latent context: zt−1 = Sϕ(ˆort
+t−1, at−1, zt−2).
+11:
+Sample action: at ∼πθ(ˆort
+t , gt, zt−1).
+12:
+Predict next reconstructed state using RPNN dynamics.
+13:
+Compute reward using reconstructed state and target.
+14:
+end for
+15:
+Update policy using PPO.
+16: end for
+B.1
+Student Observer Model
+Table 6 shows the model details for the student observer model. We train the model to predict the mean
+of the ensemble latent. This choice is motivated by its role as an empirically stable learning target. To
+test this directly, we replaced the averaged target with a single ensemble member’s hidden state which
+is sampled randomly when generating a sequence during policy learning. Table 7 shows that sampling
+individual ensemble members increases target variance by 38× and reduces student reconstruction EV
+from 0.643 to 0.009. Thus, we use averaging as an empirically validated aggregation choice rather
+than assuming alignment between individual ensemble representations.
+Table 6: Student latent model / hidden-state predictor training details.
+Item
+Value
+Model
+GRU hidden-state predictor
+Target
+Teacher RPNN ensemble-mean hidden state
+Input
+State, current actuator, next actuator
+Loss
+Mean squared error
+Default encoder dimension
+128
+Default GRU hidden size
+32
+Default GRU layers
+2
+Default batch size
+32
+Default sequence length
+50
+Default learning rate
+10−3
+Early stopping
+Validation loss based
+Table 7: Student observer trained against the elementwise mean of the ensemble hidden states versus
+a randomly sampled member per sequence. Reconstruction explained variance (EV) and target
+variance are measured on a held out set.
+Teacher target
+Reconstruction EV
+Target variance
+Fixed elementwise mean
+0.643
+0.0086
+Random member/sequence
+0.009
+0.328
+B.2
+Observation Converter
+The converter addresses the diagnostic-domain shift between offline reconstructed profiles and real-
+time diagnostic estimates. Dynamics and reward computation use offline reconstructed states because
+17
+
+
+they are smoother and more reliable for long-horizon model learning. The policy, however, must
+operate on real-time observations at deployment. The converter maps reconstructed observations to
+RTCAKENN-style observations during training so the policy sees inputs closer to those available on
+the tokamak.
+Table 8: Input and output features for the simple observation converter.
+Group
+Offline input features
+Real-time output features
+Density
+dens_component1–4
+dens_RTCAKENN_component1–4
+Electron temperature
+temp_component1–4
+temp_RTCAKENN_component1–4
+Ion temperature
+itemp_component1–4
+itemp_RTCAKENN_component1–4
+Rotation
+rotation_component1–4
+rot_RTCAKENN_component1–4
+Pressure
+pres_EFIT01_component1–2
+pres_RTCAKENN_component1–2
+To evaluate performance of the converter, we measure the held out set explained variance, along with
+miscalibration area and, negative log likelihood which estimates the likelihood of real RTCAKENN
+data under the converter’s predictions. We also compare variations of the model where a constant
+variance is used and not learnt. This is shown in Table 9. The converter performs well, and the
+heteroscedastic model (our approach) achieves lower NLL than the constant-variance baseline. We
+sample from this predicted distribution during policy training.
+Table 9: Pooled held-out accuracy and uncertainty calibration of theZIPFIT-to-RTCAKENN converter.
+EV measures explained variation (higher is better). cov68/cov95 give empirical coverage within
+predicted ±1σ/±1.96σ intervals (nominally 68%/95%). Miscalibration area measures deviation from
+expected coverage. NLL measures the likelihood of held-out RTCAKENN observations under the
+converter’s predicted distributions (lower is better).
+Metric
+Result
+EV
+0.655
+cov68
+0.744
+cov95
+0.964
+Miscalibration area
+0.040
+Heteroscedastic NLL
+0.637
+Constant-σ NLL
+0.797
+Additionally, we compare policy actions from converter-generated observations with actions from
+actual recorded RTCAKENN observations at paired historical timesteps. This is teacher-forced
+because after a counterfactual policy action, the recorded next RTCAKENN observation corresponds
+to the historical action rather than the policy action. This is shown in Table 10. The policy actions
+obtained from converted and actual RTCAKENN observations are strongly correlated. In addition,
+the action obtained from the actual RTCAKENN observation lies within the action range induced by
+converter sampling for 83% of rotation samples and 86% of electron-temperature samples. Thus, the
+policy behavior produced through the learned observation converter is generally consistent with the
+behavior obtained from the recorded real-time reconstruction.
+Table 10: Teacher-forced policy-action replay on recorded real-time data. Action correlation compares
+the policy’s actions under converter observations with its actions under the recorded RTCAKENN
+observations. The last column gives the fraction of actual-RT actions that fall within the band of
+actions produced from converter samples.
+Task
+Action correlation
+Actual-RT action within
+converter-sampled band
+Rotation
+0.968
+83%
+Electron temperature
+0.968
+86%
+18
+
+
+B.3
+Policy Learning Ablations
+While the baseline policies mentioned in Table 1 only observe the target profiles, we also perform
+ablation study by giving baseline policies data from other profiles as well. This is to compare against
+our dynamics latent conditioned policy which takes in information from other profiles through student
+observer model. In feedforward policies, adding data from all profiles causes a decline in performance
+showing that additional information without recurrent architecture does not lead to improvements.
+In the recurrent GRU policy we do see a slight improvement, but within error ranges, indicating
+that temporal context is important for performance. In contrast, the observer module predicts a
+latent context to match hidden state of the RPNN dynamics model. This hidden state encodes useful
+information for policy performance, which our method is able to utilize.
+Table 11: Expanded results on Performance on the RPNN-based and TPNN-based simulated tokamak
+environments. (full) refers to observing all profiles. Our latent conditioned policy only observes
+target policy but all profiles are input to observer module which creates the latent context. Return
+values are shown, higher (less negative) is better. Standard error in parenthesis.
+RPNN
+TPNN
+Policy
+Rotation
+Electron Temp
+Rotation
+Electron Temp
+Feedforward
+−383.2 (14.5)
+−183.8 (13.7)
+−371.5 (13.1)
+−265.1 (16.3)
+Feedforward (full)
+−400.5 (35.1)
+−247.6 (32.9)
+−454.1 (17.8)
+−284.4 (22.6)
+History-10 (states + actuators)
+−375.1 (23.1)
+−234.6 (31.3)
+−468.9 (14.6)
+−342.0 (18.2)
+History-10 (full)
+−557 (23.7)
+−235.9 (14.6)
+−524.6 (26.5)
+−475.3 (40.1)
+Recurrent GRU
+−361.8 (35.0)
+−169.0 (13.1)
+−441.0 (25.6)
+−308.4 (19.8)
+Recurrent GRU (full)
+−356.8 (69.0)
+−162.0 (10.8)
+−430.1 (22.4)
+−297.2 (14.0)
+Time-as-context
+−315.6 (17.4)
+−176.5 (10.4)
+−418.0 (12.2)
+−271.0 (16.7)
+Latent-conditioned (ours)
+−298.5 (17.6)
+−148.6 (10.9)
+−344.6 (14.2)
+−249.9 (16.0)
+C
+Model Predictive Control
+As an additional baseline we implement a shooting-based MPC using our learned dynamics model.
+We varied the number of sampled action sequences (K) and planning horizon (H) using Cross
+Entropy method (CEM) planning. Planning is performed using a single ensemble member sampled
+at each control step. The test environment follows the same setup as policy testing (mean of all
+ensemble members). The resulting performance and computation times are shown in Table 12 and
+Table 13.
+Table 12: Rotation tracking: control-cycle time and evaluation return for the learned policies and
+sampling-based MPC. K is the number of candidate action sequences, H is the planning horizon,
+and CEM×2 denotes two cross-entropy-method iterations. Higher return is better.
+Controller
+Time (ms/cycle)
+Return
+Latent-conditioned policy (ours)
+0.29
+−298.5 (17.6)
+MPC (K=32, H=5, CEM×2)
+42.0
+−304.0 (18.5)
+MPC (K=16, H=2, CEM×2)
+14.9
+−358.4 (37.1)
+MPC (K=64, H=3, CEM×2)
+28.3
+−366.0 (26.2)
+MPC (K=96, H=2, CEM×2)
+22.4
+−366.5 (32.9)
+MPC (K=32, H=2, CEM×2)
+16.5
+−371.7 (31.1)
+Feedforward policy
+0.08
+−383.2 (14.5)
+MPC (K=64, H=2, CEM×2)
+20.0
+−393.0 (34.0)
+19
+
+
+Table 13: Electron-temperature tracking: control-cycle time and evaluation return for the learned
+policies and sampling-based MPC. K is the number of candidate action sequences, H is the planning
+horizon, and CEM×2 denotes two cross-entropy-method iterations. Higher return is better.
+Controller
+Time (ms/cycle)
+Return
+Latent-conditioned policy (ours)
+0.29
+−148.6 (10.9)
+MPC (K=32, H=5, CEM×2)
+42.0
+−159.7 (12.5)
+MPC (K=64, H=3, CEM×2)
+28.3
+−168.4 (14.9)
+Feedforward policy
+0.08
+−183.8 (13.7)
+MPC (K=32, H=2, CEM×2)
+16.5
+−198.5 (16.5)
+MPC (K=64, H=2, CEM×2)
+20.0
+−198.6 (17.2)
+MPC (K=16, H=2, CEM×2)
+14.9
+−203.8 (17.2)
+MPC (K=96, H=2, CEM×2)
+22.4
+−203.9 (17.4)
+These results show the expected trade-off. Increasing the planning horizon and number of sampled
+trajectories improves MPC performance, but also substantially increases online computation. The
+best-performing MPC (using a compute of over 42 ms) exceeds the feedforward policy but remains
+below the latent conditioned policy.
+Importantly, under our implementation using four CPU threads, the best-performing MPC requires
+approximately 42 ms per control cycle, whereas our deployed latent-conditioned policy requires only
+0.29 ms (over two orders of magnitude faster). In the DIII-D Plasma Control System, the control
+interval is 20 ms, of which approximately 8–11 ms are already consumed by diagnostic acquisition
+and RTCAKENN reconstruction. Consequently, while MPC planning improves as computational
+effort increases, it does not satisfy the available real-time budget in our deployment setting, whereas
+the learned policy does.
+20

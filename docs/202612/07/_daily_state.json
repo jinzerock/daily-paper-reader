@@ -1,0 +1,41 @@
+{
+  "date": "20261207",
+  "date_label": "",
+  "generated_at": "2026-12-07 00:56:56 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.00179v2",
+      "route": "202612/07/2612.00179v2-the-unique-class-of-quadratic-nonlinear-invariants-of-local-gyrokinetics",
+      "title": "The unique class of quadratic nonlinear invariants of local gyrokinetics",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "含电磁涨落的局域回旋动理学二次守恒量理论",
+      "first_seen_at": "2026-12-07 00:56:56 UTC",
+      "updated_at": "2026-12-07 00:56:56 UTC"
+    },
+    {
+      "paper_id": "2611.39335v1",
+      "route": "202612/07/2611.39335v1-dynamics-informed-adaptive-offline-rl-for-real-time-tokamak-plasma-control",
+      "title": "Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "用于托卡马克实时等离子体剖面控制的机器学习离线强化学习",
+      "first_seen_at": "2026-12-07 00:56:56 UTC",
+      "updated_at": "2026-12-07 00:56:56 UTC"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-07T00:56:30.908894+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 2,
+    "quick_skim_target": 11,
+    "quick_selected": 2
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.00179v2",
+      "source": "arxiv",
+      "title": "The unique class of quadratic nonlinear invariants of local gyrokinetics",
+      "abstract": "The presence of nonlinearly conserved quantities places strong constraints on the behaviour of physical systems. For the low-frequency dynamics of strongly magnetised plasmas described by gyrokinetics, the complete set of such invariants has not yet been identified. Allowing for electromagnetic fluctuations, any number of kinetic species, general magnetic geometry, and toroidal rotation in axisymmetric systems, we prove that a quadratic quantity is conserved by the nonlinearity of local gyrokinetics if, and only if, it belongs to a single class parametrised by two arbitrary weights. The free energy is then the only member of this class whose budget, in any toroidal magnetic field, consists solely of injection by the turbulent fluxes and collisional dissipation. When parallel streaming is negligible, a two-parameter family of two-dimensional invariants survives where the geodesic curvature vanishes, generalising a known nonlinear-stability invariant [Phys. Plasmas 22, 042305 (2015)] to electromagnetic, multi-species gyrokinetics. Since the class is complete, these results delimit the constraints that quadratic invariants can impose on gyrokinetic turbulence, providing a systematic basis for theories of its growth, nonlinear saturation, and stability.",
+      "authors": [
+        "T. Adkins"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-30T19:02:02+00:00",
+      "link": "https://arxiv.org/pdf/2612.00179v2",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 7.0,
+      "llm_evidence_en": "theory of conserved quadratic invariants of local gyrokinetics with electromagnetic fluctuations",
+      "llm_evidence_cn": "含电磁涨落的局域回旋动理学二次守恒量理论",
+      "llm_evidence": "含电磁涨落的局域回旋动理学二次守恒量理论",
+      "canonical_evidence": "含电磁涨落的局域回旋动理学二次守恒量理论",
+      "llm_tldr_en": "The complete set of nonlinearly conserved quadratic invariants of local gyrokinetics was unknown. Allowing electromagnetic fluctuations, multiple species and general geometry, the authors prove only one two-parameter class exists, with free energy the sole member whose budget is purely turbulent-flux injection plus collisions.",
+      "llm_tldr_cn": "局域回旋动理学中非线性守恒的二次不变量集合此前未被完整确定，而守恒量对湍流输运行为有强约束。作者在允许电磁涨落、任意动能粒子种类、一般磁几何与环向旋转的条件下，证明二次量仅当属于由两个权重参数化的单一类时才被非线性项守恒。由此进一步表明自由能是该类中唯一其收支仅由湍流通量注入与碰撞阻尼构成的成员。该结果为回旋动理学湍流模拟与自由能诊断提供了严格理论基础。",
+      "llm_tldr": "局域回旋动理学中非线性守恒的二次不变量集合此前未被完整确定，而守恒量对湍流输运行为有强约束。作者在允许电磁涨落、任意动能粒子种类、一般磁几何与环向旋转的条件下，证明二次量仅当属于由两个权重参数化的单一类时才被非线性项守恒。由此进一步表明自由能是该类中唯一其收支仅由湍流通量注入与碰撞阻尼构成的成员。该结果为回旋动理学湍流模拟与自由能诊断提供了严格理论基础。",
+      "llm_title_zh": "局域回旋动理学二次非线性不变量的唯一类别",
+      "llm_motivation_cn": "局域回旋动理学的非线性守恒二次不变量此前未被完整刻画，而守恒量强烈约束湍流行为。",
+      "llm_method_cn": "在电磁涨落、多粒子种类、一般磁几何与环向旋转下，用解析证明对二次守恒量进行分类。",
+      "llm_result_cn": "证明二次量守恒当且仅当属于两参数单类，且自由能是该类中唯一收支纯由湍流通量与碰撞构成的成员。",
+      "llm_conclusion_cn": "为回旋动理学湍流理论与自由能诊断奠定严格基础。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "gyrokinetic simulation of turbulent transport in tokamak pedestal and core plasmas",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "7"
+    },
+    {
+      "id": "2611.39335v1",
+      "source": "arxiv",
+      "title": "Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control",
+      "abstract": "Tracking plasma profiles, such as electron temperature and rotation, remains a challenging task in tokamak nuclear fusion. While RL-based approaches offer a promising path for multi-input-multi-output control systems, existing frameworks overlook two key obstacles: partial observability of plasma dynamics and the diagnostic mismatch between offline training and online execution. We propose a novel offline RL framework to address these challenges. Specifically, we train the control policy to condition on the latent context extracted from a trained plasma dynamics model. This dynamics-informed latent context encodes information about operating regimes, enabling the policy to adapt as the plasma evolves. To mitigate the gap between offline and real-time observation, we learn a converter that maps offline reconstructed plasma diagnostics to their real-time observable counterparts, thereby exposing policy training to the real-time plasma diagnostics available in live experiments. In offline evaluations, the proposed method substantially improves tracking performance and robustness across a diverse set of discharges. We report real-time deployment results on DIII-D Tokamak Fusion Facility, showing feasibility under challenging actuator conditions.",
+      "authors": [
+        "Rohit Sonker",
+        "Xiaoyan Hu",
+        "Hiro Josep Farre Kaga",
+        "Andrew Rothstein",
+        "Jiayu Chen",
+        "Egemen Kolemen",
+        "Jeff Schneider"
+      ],
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "eess.SY",
+        "physics.plasm-ph"
+      ],
+      "published": "2026-11-29T04:48:05+00:00",
+      "link": "https://arxiv.org/pdf/2611.39335v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "machine learning offline RL for real-time tokamak plasma profile control",
+      "llm_evidence_cn": "用于托卡马克实时等离子体剖面控制的机器学习离线强化学习",
+      "llm_evidence": "用于托卡马克实时等离子体剖面控制的机器学习离线强化学习",
+      "canonical_evidence": "用于托卡马克实时等离子体剖面控制的机器学习离线强化学习",
+      "llm_tldr_en": "Tracking plasma profiles in tokamaks is hampered by partial observability and offline-online diagnostic mismatch. The authors propose an offline RL framework conditioning policy on a dynamics-informed latent context, improving adaptation to evolving plasma regimes and narrowing the offline-to-real gap.",
+      "llm_tldr_cn": "托卡马克电子温度与旋转等剖面跟踪困难，现有强化学习框架忽视等离子体动力学的部分可观测性及离线训练与在线执行的诊断失配。本文提出离线强化学习框架，以训练好的等离子体动力学模型提取的潜上下文为条件构建控制策略。该潜上下文编码运行区间信息，使策略随等离子体演化自适应，并缓解离线到实时的差距。工作为面向反应堆的托卡马克实时剖面控制提供了机器学习加速方案。",
+      "llm_tldr": "托卡马克电子温度与旋转等剖面跟踪困难，现有强化学习框架忽视等离子体动力学的部分可观测性及离线训练与在线执行的诊断失配。本文提出离线强化学习框架，以训练好的等离子体动力学模型提取的潜上下文为条件构建控制策略。该潜上下文编码运行区间信息，使策略随等离子体演化自适应，并缓解离线到实时的差距。工作为面向反应堆的托卡马克实时剖面控制提供了机器学习加速方案。",
+      "llm_title_zh": "面向实时托卡马克等离子体控制的动力学信息自适应离线强化学习",
+      "llm_motivation_cn": "托卡马克剖面跟踪受部分可观测性与离线在线诊断失配困扰。",
+      "llm_method_cn": "提出以等离子体动力学模型提取的潜上下文为条件的离线强化学习框架。",
+      "llm_result_cn": "潜上下文编码运行区间信息，使策略随等离子体演化自适应并缩小离线实时差距。",
+      "llm_conclusion_cn": "为托卡马克实时多输入多输出剖面控制提供可行途径。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "Locate gyrokinetic and integrated modeling studies with code validation or machine learning acceleration for reactor relevant tokamak scenarios.",
+      "matched_requirement_id": "req-10",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}
