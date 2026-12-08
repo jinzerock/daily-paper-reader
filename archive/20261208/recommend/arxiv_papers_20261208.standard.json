@@ -1,0 +1,67 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-08T07:02:02.091366+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 1,
+    "quick_skim_target": 11,
+    "quick_selected": 1
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.07219v1",
+      "source": "arxiv",
+      "title": "Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence",
+      "abstract": "The retention and radial transport of plasma within blobs in the scrape-off layer (SOL) are investigated using Lagrangian tracers advected by the ExB flow in two-dimensional, flux-driven, drift-reduced fluid simulations ranging from drift-wave (DW)-dominated to interchange (IC)-dominated turbulence. In both regimes, density blobs persist for several eddy times while exchanging plasma with their surroundings. In DW-dominated turbulence, blobs propagate relative to the plasma, losing half their initial plasma within approximately one eddy time without transporting it outward. In contrast, IC blobs retain half their initial plasma for approximately two eddy times and carry it outward, while strain and diffusion lead to plasma exchange. In IC-dominated turbulence, newly entrained plasma accounts for about 40% of the blob-associated radial flux at the reference detection threshold, whereas rotationally coherent vortices contribute little to radial transport. A reduced model combining relative pattern motion and mixing due to strain and diffusion captures the regime dependence of plasma retention, although it systematically underestimates retention times. These results demonstrate that outward blob propagation does not necessarily imply outward transport of the plasma initially contained within blobs.",
+      "authors": [
+        "K. Lim",
+        "L. S. Chan",
+        "F. Xing",
+        "X. Garbet",
+        "J. C. Huang",
+        "K. Li",
+        "H. Mao",
+        "Z. Qu",
+        "A. Shaa",
+        "C. G. Wan",
+        "Y. Zhang"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-12-04T10:18:21+00:00",
+      "link": "https://arxiv.org/pdf/2612.07219v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "edge/SOL plasma blob turbulence and radial transport in tokamak",
+      "llm_evidence_cn": "托卡马克边缘/刮削层等离子体团块湍流与径向输运",
+      "llm_evidence": "托卡马克边缘/刮削层等离子体团块湍流与径向输运",
+      "canonical_evidence": "托卡马克边缘/刮削层等离子体团块湍流与径向输运",
+      "llm_tldr_en": "Using Lagrangian tracers in flux-driven drift-reduced simulations, the study tracks plasma blobs in scrape-off-layer turbulence, comparing drift-wave and interchange regimes and quantifying how long blobs retain and radially carry plasma.",
+      "llm_tldr_cn": "边缘与刮削层湍流中的等离子体团块如何径向输运粒子和热流尚不清楚。作者在二维通量驱动的漂移约化流体模拟中引入拉格朗日示踪粒子，比较漂移波主导与交换主导两类湍流。结果显示交换主导团块能保留约两个涡旋时间并将等离子体向外输运，而漂移波团块几乎不向外输运。该工作为理解托卡马克边缘湍流输运机制提供了定量图像。",
+      "llm_tldr": "边缘与刮削层湍流中的等离子体团块如何径向输运粒子和热流尚不清楚。作者在二维通量驱动的漂移约化流体模拟中引入拉格朗日示踪粒子，比较漂移波主导与交换主导两类湍流。结果显示交换主导团块能保留约两个涡旋时间并将等离子体向外输运，而漂移波团块几乎不向外输运。该工作为理解托卡马克边缘湍流输运机制提供了定量图像。",
+      "llm_title_zh": "从漂移波到交换刮削层湍流的等离子体团块拉格朗日追踪",
+      "llm_motivation_cn": "刮削层团块的径向输运与粒子滞留机制对理解边缘输运至关重要但缺乏定量刻画。",
+      "llm_method_cn": "在二维通量驱动漂移约化流体模拟中，用被ExB流输运的拉格朗日示踪粒子追踪团块。",
+      "llm_result_cn": "交换主导团块保留约两个涡旋时间的等离子体并向外输运，漂移波团块则迅速流失且不外输。",
+      "llm_conclusion_cn": "研究揭示了不同边缘湍流 regime 下团块输运效率的差异，深化了对边缘输运的理解。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "pedestal turbulence and transport in tokamak edge plasmas",
+      "matched_requirement_id": "req-1",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

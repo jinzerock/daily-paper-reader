@@ -48,17 +48,17 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-12-07</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-08</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">共 2 篇</strong>
+    <strong class="dpr-home-dashboard-count">共 1 篇</strong>
   </div>
   <dl class="dpr-home-dashboard-stats">
     <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>1 次</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
-    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>2</dd></div>
+    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>1</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-07 00:56:56 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-08 07:02:30 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,7 +69,7 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>今天速读了两篇论文，聚焦局域陀螺动理学的二次非线性不变量与托卡马克实时等离子体控制的离线强化学习。最值得关注的是陀螺动理学中独特二次非线性不变量（7.0/10）和动力学信息驱动的自适应离线RL控制方案（6.0/10）。普通读者可先看陀螺动理学不变量一文把握理论框架，再关注RL控制如何借助动力学先验提升实时性。</p>
+<p>今日速读1篇，聚焦刮除层湍流中等离子体团块的拉格朗日追踪研究。这篇6.0分论文用拉格朗日方法追踪从漂移波到交换刮除层湍流的等离子体团块，为理解边界输运提供了新视角。普通读者可先看其方法思路，不必深究推导，并留意后续是否有实验验证。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -91,12 +91,12 @@
       <span class="dpr-home-dashboard-kicker">今日累计</span>
       <h3 class="dpr-home-dashboard-title">速读推荐</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">2 篇</strong>
+    <strong class="dpr-home-dashboard-count">1 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="The unique class of quadratic nonlinear invariants of local gyrokinetics">The unique class of quadratic nonlinear invariants of local gyrokinetics</span></li><li><span class="dpr-home-dashboard-paper-title" title="Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control">Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control</span></li></ul>
+<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence">Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence</span></li></ul>
   </div>
-  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">tokamak-phys <strong>2</strong></span></div>
+  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">tokamak-phys <strong>1</strong></span></div>
 </section>
 </div>
 

@@ -1,0 +1,25 @@
+{
+  "date": "20261208",
+  "date_label": "",
+  "generated_at": "2026-12-08 07:02:30 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.07219v1",
+      "route": "202612/08/2612.07219v1-lagrangian-tracking-of-plasma-blobs-from-drift-wave-to-interchange-scrape-off-layer-turbulence",
+      "title": "Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "托卡马克边缘/刮削层等离子体团块湍流与径向输运",
+      "first_seen_at": "2026-12-08 07:02:30 UTC",
+      "updated_at": "2026-12-08 07:02:30 UTC"
+    }
+  ]
+}

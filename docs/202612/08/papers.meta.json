@@ -1,0 +1,24 @@
+{
+  "label": "2026-12-08",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T07:02:33",
+  "count": 1,
+  "papers": [
+    {
+      "paper_id": "202612/08/2612.07219v1-lagrangian-tracking-of-plasma-blobs-from-drift-wave-to-interchange-scrape-off-layer-turbulence",
+      "section": "quick",
+      "title_en": "Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence",
+      "authors": "K. Lim, L. S. Chan, F. Xing, X. Garbet, J. C. Huang, K. Li, H. Mao, Z. Qu, A. Shaa, C. G. Wan, Y. Zhang",
+      "date": "2026-12-04",
+      "pdf": "https://arxiv.org/pdf/2612.07219v1",
+      "score": "6.0",
+      "evidence": "托卡马克边缘/刮削层等离子体团块湍流与径向输运",
+      "tldr": "边缘与刮削层湍流中的等离子体团块如何径向输运粒子和热流尚不清楚。作者在二维通量驱动的漂移约化流体模拟中引入拉格朗日示踪粒子，比较漂移波主导与交换主导两类湍流。结果显示交换主导团块能保留约两个涡旋时间并将等离子体向外输运，而漂移波团块几乎不向外输运。该工作为理解托卡马克边缘湍流输运机制提供了定量图像。",
+      "tags": "query:tokamak-phys",
+      "abstract_en": "The retention and radial transport of plasma within blobs in the scrape-off layer (SOL) are investigated using Lagrangian tracers advected by the ExB flow in two-dimensional, flux-driven, drift-reduced fluid simulations ranging from drift-wave (DW)-dominated to interchange (IC)-dominated turbulence. In both regimes, density blobs persist for several eddy times while exchanging plasma with their surroundings. In DW-dominated turbulence, blobs propagate relative to the plasma, losing half their initial plasma within approximately one eddy time without transporting it outward. In contrast, IC blobs retain half their initial plasma for approximately two eddy times and carry it outward, while strain and diffusion lead to plasma exchange. In IC-dominated turbulence, newly entrained plasma accounts for about 40% of the blob-associated radial flux at the reference detection threshold, whereas rotationally coherent vortices contribute little to radial transport. A reduced model combining relative pattern motion and mixing due to strain and diffusion captures the regime dependence of plasma retention, although it systematically underestimates retention times. These results demonstrate that outward blob propagation does not necessarily imply outward transport of the plasma initially contained within blobs.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}

@@ -1,6 +1,9 @@
 * <a class="dpr-sidebar-root-link" href="#/">首页</a>
 * <a class="dpr-sidebar-root-link dpr-sidebar-noactive-link" href="javascript:void(0)" data-dpr-hash="#/tutorial/README">使用教程</a>
 * Daily Papers
+  * 2026-12-08 <!--dpr-date:20261208-->
+    * 速读区
+      * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/202612/08/2612.07219v1-lagrangian-tracking-of-plasma-blobs-from-drift-wave-to-interchange-scrape-off-layer-turbulence" data-sidebar-item="{&quot;title&quot;: &quot;Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2612.07219v1-lagrangian-tracking-of-plasma-blobs-from-drift-wave-to-interchange-scrape-off-layer-turbulence&quot;, &quot;score&quot;: &quot;6.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;tokamak-phys&quot;}], &quot;evidence&quot;: &quot;托卡马克边缘/刮削层等离子体团块湍流与径向输运&quot;}">Lagrangian tracking of plasma blobs from drift-wave to interchange scrape-off-layer turbulence</a>
   * 2026-12-07 <!--dpr-date:20261207-->
     * 速读区
       * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/202612/07/2612.00179v2-the-unique-class-of-quadratic-nonlinear-invariants-of-local-gyrokinetics" data-sidebar-item="{&quot;title&quot;: &quot;The unique class of quadratic nonlinear invariants of local gyrokinetics&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2612.00179v2-the-unique-class-of-quadratic-nonlinear-invariants-of-local-gyrokinetics&quot;, &quot;score&quot;: &quot;7.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;tokamak-phys&quot;}], &quot;evidence&quot;: &quot;含电磁涨落的局域回旋动理学二次守恒量理论&quot;}">The unique class of quadratic nonlinear invariants of local gyrokinetics</a>

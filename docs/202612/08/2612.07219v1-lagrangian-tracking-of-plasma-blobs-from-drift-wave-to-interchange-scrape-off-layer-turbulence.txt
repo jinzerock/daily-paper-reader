@@ -1,0 +1,1401 @@
+Lagrangian tracking of plasma blobs from drift-wave to interchange
+scrape-off-layer turbulence
+K. Lim,1, a) L. S. Chan,1 F. Xing,1 X. Garbet,1, 2 J. C. Huang,1 K. Li,1, 3 H. Mao,1 Z.
+Qu,1 A. Shaa,1 C. G. Wan,1 and Y. Zhang1
+1)School of Physical and Mathematical Sciences, Nanyang Technological University,
+Singapore 637371
+2)CEA, IRFM, F-13108 Saint-Paul-lez-Durance, France
+3)College of Computing and Data Science, Nanyang Technological University,
+Singapore 639798
+The retention and radial transport of plasma within blobs in the scrape-off layer
+(SOL) are investigated using Lagrangian tracers advected by the E × B flow in
+two-dimensional, flux-driven, drift-reduced fluid simulations ranging from drift-wave
+(DW)-dominated to interchange (IC)-dominated turbulence. In both regimes, density
+blobs persist for several eddy times while exchanging plasma with their surroundings.
+In DW-dominated turbulence, blobs propagate relative to the plasma, losing half their
+initial plasma within approximately one eddy time without transporting it outward.
+In contrast, IC blobs retain half their initial plasma for approximately two eddy
+times and carry it outward, while strain and diffusion lead to plasma exchange. In
+IC-dominated turbulence, newly entrained plasma accounts for about 40% of the
+blob-associated radial flux at the reference detection threshold, whereas rotationally
+coherent vortices contribute little to radial transport. A reduced model combining
+relative pattern motion and mixing due to strain and diffusion captures the regime
+dependence of plasma retention, although it systematically underestimates retention
+times. These results demonstrate that outward blob propagation does not necessarily
+imply outward transport of the plasma initially contained within blobs.
+a)Author to whom correspondence should be addressed: kyungtak.lim@ntu.edu.sg
+1
+arXiv:2612.07219v1  [physics.plasm-ph]  4 Dec 2026
+
+
+I.
+INTRODUCTION
+Cross-field transport in the scrape-off layer (SOL) of magnetically confined plasmas
+is characterized by intermittent filaments of enhanced density and temperature, known
+as blobs1–5.
+Their radial propagation contributes to SOL broadening and plasma-wall
+interactions6,7. Blobs are commonly studied in experiments and simulations by analyzing
+density fluctuation statistics and tracking individual structures8–12, with their size, lifetime
+and velocity compared with theoretical scaling laws13,14.
+However, a propagating density blob does not necessarily transport the plasma it initially
+contains. A blob can persist while continuously exchanging plasma with its surroundings.
+Diffusion and sheath losses change the plasma density, while radial motion across the mean
+density gradient changes its fluctuation relative to the local background. Tracking density
+blobs alone therefore cannot determine how long they retain their initial plasma and how
+far they transport it.
+Similar behavior has been observed in geophysical flows, where ocean eddies can persist
+longer than they retain their initial fluid15, and rotationally coherent vortices contribute
+relatively little to large-scale transport16,17. In SOL plasmas, internal rotation and finite
+Larmor radius effects can enhance the coherence of isolated blobs18,19, whereas drift waves
+can reduce their radial propagation20,21. Lagrangian methods have also been used to study
+coherent structures, transport barriers and particle dispersion in plasma turbulence22–26.
+Despite these studies, it remains unclear how long propagating density blobs retain their
+initial plasma and how far they transport it in different turbulence regimes.
+In this work, we investigate plasma retention and radial transport within density blobs
+using Lagrangian tracers advected by the E × B flow in two-dimensional SOL simulations
+ranging from drift-wave (DW)-dominated to interchange (IC)-dominated turbulence. We
+compare density-based and flow-based detection methods and examine blob lifetimes, plasma
+retention and radial displacement. We further quantify the radial flux carried by retained and
+newly entrained plasma and develop a reduced model of plasma retention. These analyses
+distinguish the propagation of density blobs from the transport of their initial plasma.
+The paper is organized as follows. Section II introduces the model and theoretical frame-
+work. Section III describes the simulations and Lagrangian diagnostics. Section IV presents
+the motion of blobs, the retention of their plasma, its density evolution and radial flux and
+2
+
+
+the prediction of retention, followed by conclusions in Section V.
+II.
+MODEL AND THEORETICAL FRAMEWORK
+We consider the two-dimensional, flux-driven, drift-reduced fluid model of SOL turbulence
+implemented in TOKAM2D27,28. The model evolves the plasma density n and electrostatic
+potential ϕ in the radial–poloidal plane (x, y). The governing equations are
+∂tn + vE · ∇n = Dn∇2
+⊥n −σnnn + σnϕϕ + S,
+(1)
+∂tW + vE · ∇W = Dϕ∇2
+⊥W + σϕϕϕ −σϕnn −g∂yn,
+(2)
+where W = ∇2
+⊥ϕ is the vorticity, ∇2
+⊥= ∂2
+x + ∂2
+y and vE = (−∂yϕ, ∂xϕ) is the incompressible
+E × B velocity. The coefficients Dn and Dϕ describe density diffusion and vorticity dissipa-
+tion, S is the density source and g controls the curvature drive. The sheath response includes
+the density loss σnn, potential damping σϕϕ and density–potential coupling through σnϕ and
+σϕn. Time and perpendicular lengths are normalized to the inverse ion gyrofrequency Ω−1
+i
+and the ion sound gyroradius ρs, respectively. Velocities are normalized to the ion sound
+speed cs = ρsΩi.
+The sheath coupling allows DW instabilities to develop in the presence of a mean density
+gradient29, whereas curvature drives IC instabilities when g∂x¯n < 0, with ¯n(x) the time- and
+poloidally averaged density. In the main parameter scan, all four sheath coefficients are set
+to σ, yielding σ(ϕ −n) in both equations, where the density coupling in Eq. (2) acts only
+on the poloidally varying components (ky̸ = 0). For g = 0, the model recovers Hasegawa–
+Wakatani-type DW dynamics, with σ controlling the adiabatic response29. In the IC-only
+simulations, the density–potential coupling is removed by setting σnϕ = σϕn = 0, while
+retaining σnn = σϕϕ = σ. A Gaussian density source centered at x = 0 sustains the mean
+density profile, and the equations are solved pseudo-spectrally on a doubly periodic domain.
+The model assumes isothermal plasmas, the Boussinesq approximation and a linearized
+sheath response, limiting direct quantitative comparison with experiments.
+A.
+Instabilities and turbulence regimes
+Linearizing Eqs. (1) and (2) about a fixed density gradient n′
+0 = dn0/dx, we consider
+perturbations proportional to exp[i(kxx + kyy) + λt], with k2
+⊥= k2
+x + k2
+y. The growth rate
+3
+
+
+and oscillation frequency are given by γ = Re(λ) and ω = |Im(λ)|, respectively. In the ideal
+IC limit (σ = Dn = Dϕ = 0), the dispersion relation reduces to γ2 = −gn′
+0k2
+y/k2
+⊥. As shown
+in Fig. 1(a), increasing the curvature drive increases the growth rate towards the ideal IC
+limit while reducing the oscillation frequency.
+To identify the dominant instability in nonlinear turbulence, we consider the energy
+transfers associated with curvature and sheath coupling. Multiplying Eq. (2) by −ϕ and
+integrating over the domain gives an energy balance whose drive terms are
+Tg = g
+Z
+ϕ ∂yn d2x = g
+Z
+˜n vE,x d2x,
+(3)
+and
+Tσ = σϕn
+Z
+ϕn d2x,
+(4)
+where ˜n = n−¯n is the density fluctuation and vE,x = −∂yϕ is the radial E ×B velocity. The
+curvature transfer Tg is proportional to the radial particle flux, while Tσ describes the energy
+transfer from density–potential coupling. The full energy balance also includes energy losses
+due to sheath damping and vorticity dissipation. To characterize the turbulence regime,
+we evaluate Tg and Tσ using the poloidally varying components (ky̸ = 0) and define the
+interchange-drive fraction as
+fI =
+⟨Tg⟩
+⟨Tg⟩+ ⟨Tσ⟩,
+(5)
+where ⟨·⟩denotes a time average in the saturated state. By construction, fI = 0 for g = 0
+and fI = 1 in the IC-only simulations.
+Across the main parameter scan, fI varies over 0.00–0.99, increasing with g and decreasing
+with σ. Figure 1(b) shows that this dependence is well described by the empirical scaling
+fI =
+
+1 +
+g0σβ
+g
+p−1
+,
+(6)
+with fitted coefficients g0 = 1.04, β = 0.76 and p = 2.05. Figure 1(c) shows that the density–
+potential cross-phase increases with fI over 0.26–1.44 rad and approaches π/2 in the IC-
+only simulations. Based on fI, we classify the simulations into DW-dominated (fI < 0.1),
+transitional (0.1 ≤fI < 0.7) and IC-dominated (fI ≥0.7, including the IC-only simulations)
+turbulence regimes.
+4
+
+
+10−1
+100
+kyρs
+10−5
+10−4
+10−3
+10−2
+10−1
+γ
+ω
+ideal IC
+γ, ω (Ωi)
+(a)
+DW-dominated
+transitional
+IC-dominated
+10−1
+100
+101
+g/(g0σβ)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+regime transition, fI
+(b)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+fI
+0.00
+0.25
+0.50
+0.75
+1.00
+1.25
+1.50
+π/2
+n–ϕ cross-phase (rad)
+(c)
+FIG. 1. Transition from DW- to IC-dominated turbulence. (a) Linear growth rate γ (solid) and
+frequency ω (dashed) against ky for the DW-dominated (g = 0), transitional (g = 5 × 10−4) and
+IC-dominated (g = 4 × 10−3) states at σ = 6.1 × 10−5, with the ideal IC growth rate (dotted). (b)
+Saturated interchange-drive fraction fI versus g/(g0σβ) and its fitted curve. (c) Magnitude of the
+density–potential cross-phase versus fI. Points show the scan runs, spanning σ = 1.5–24 × 10−5,
+together with the IC-only simulations in (c), and are colored by turbulence regime. Grey shading
+marks the transitional range.
+B.
+Structure and motion of density blobs
+The flow structure associated with density blobs depends on the density–potential cross-
+phase. Linearizing Eq. (1) with equal sheath coefficients gives
+(λ + σ + Dnk2
+⊥) ˆn = (σ + ikyn′
+0) ˆϕ,
+(7)
+where ˆn and ˆϕ are the perturbation amplitudes. The term ikyn′
+0 ˆϕ describes radial E × B
+advection of the equilibrium density gradient. The density–potential cross-phase is therefore
+given by
+α = arg
+ˆϕ
+ˆn = arg λ + σ + Dnk2
+⊥
+σ + ikyn′
+0
+.
+(8)
+For σ ≪|kyn′
+0| and unstable modes with Im(λ) having the same sign as kyn′
+0, this reduces
+to
+|α| ≈arctan γ + σ + Dnk2
+⊥
+ω
+.
+(9)
+In DW-dominated turbulence, the oscillation frequency exceeds the growth rate, as shown
+in Fig. 1(a). The fastest-growing modes at g = 0 exhibit a small cross-phase of 0.3–0.5 rad.
+Density maxima therefore tend to coincide with potential extrema, resulting in a monopolar
+5
+
+
+potential and a single rotating vortex around the blob30. In contrast, IC modes grow faster
+relative to their oscillation frequency, and the cross-phase approaches π/2. Curvature-driven
+charge separation produces a dipolar potential, resulting in two counter-rotating vortices on
+opposite sides of the blob1,4. The same trend is observed in saturated turbulence, where the
+cross-phase increases towards π/2 as fI increases, as shown in Fig. 1(c).
+The difference between these two flow structures can also be understood from the vorticity
+equation. For equal sheath coefficients, neglecting time dependence, advection and diffusion
+compared with the sheath and curvature terms, Eq. (2) reduces to
+ϕ ≈n + g
+σ ∂yn,
+(10)
+for the poloidally varying components. The first term produces a monopolar potential asso-
+ciated with plasma rotation, while the second term produces a dipolar potential associated
+with radial propagation. The relative amplitude of the dipolar to monopolar components
+scales as g/(σℓ), where ℓis the blob radius. For an isolated symmetric blob, the monopolar
+component generates rotation without net radial propagation, whereas the dipolar compo-
+nent drives outward motion.
+Figure 2 illustrates these mechanisms for isolated blobs with different values of curvature
+drive. At g = 0, the monopolar potential generates rotation without radial propagation,
+as shown in Fig. 2(a). Increasing g leads to the formation of a dipolar potential, driving
+outward propagation and deformation of the blob into a mushroom-shaped structure, as
+shown in Figs. 2(b, c).
+C.
+Pattern motion and plasma retention
+The propagation of a density blob can differ from the E × B motion of the plasma it
+contains. Let B(t) denote the detected blob region, tracked through splitting and merging
+events, and A(t) the region occupied by the fluid elements initially within the blob. The
+evolution of A(t) is obtained using passive tracers initialized inside the blob at time t0 and
+advected according to dX/dt = vE(X, t). While the pattern lifetime τP measures how long
+the density structure persists, the fraction of its initial fluid elements remaining within the
+blob is defined as
+R(t) = |A(t) ∩B(t)|
+|A(t)|
+,
+(11)
+6
+
+
+−40
+−20
+0
+20
+40
+Δx/ρs
+−40
+−20
+0
+20
+40
+Δy/ρs
+g = 0
+(a)
+−40
+−20
+0
+20
+40
+Δx/ρs
+g = 5 × 10−4
+(b)
+−40
+−20
+0
+20
+40
+Δx/ρs
+g = 4 × 10−3
+(c)
+−0.3
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0.3̃
+n
+FIG. 2. Evolution of isolated density blobs for three values of curvature drive g, with an initial
+Gaussian profile of amplitude 0.5 and standard deviation 5ρs and σ = 6.1 × 10−5, at tΩi = 1000.
+Colors represent density fluctuations, and contours indicate the electrostatic potential, with dashed
+contours denoting negative values.
+where |·| denotes area. Since the E ×B flow is incompressible, the area of A(t) is conserved.
+This definition is similar to the coherence ratio used in studies of material sets31,32 and allows
+us to distinguish the persistence of density blobs from the retention of their initial plasma.
+The half-retention time τR is defined by R(t0 + τR) = 1/2.
+The passive tracers follow only the E × B flow and are unaffected directly by diffusion,
+sheath losses and particle sources. Plasma retention therefore measures how much of the
+initially enclosed fluid remains within a blob, rather than the number of particles retained.
+The radial diffusion length over τR, estimated as (2DnτR)1/2, is 1.8ρs and 1.4ρs in DW- and
+IC-dominated turbulence, respectively, both smaller than the median blob radii of 4.1–6.4ρs.
+However, diffusion can still affect retention by changing the density distribution and hence
+the blob boundaries.
+We consider two mechanisms that can reduce plasma retention. First, a density blob can
+propagate relative to the plasma it contains. Let c denote the blob propagation velocity
+and ¯vB the mean E × B velocity within the blob. For a blob of radius ℓ, the characteristic
+timescale associated with their relative motion is
+τslip =
+ℓ
+|c −¯vB|,
+(12)
+which we refer to as the slip time. In DW-dominated turbulence, the relative motion between
+density patterns and plasma is expected to be comparable to the drift-wave phase velocity29.
+7
+
+
+In IC-dominated turbulence, the curvature-driven dipolar flow transports the density blob
+and its plasma outward, reducing their relative motion.
+Second, the surrounding turbulent flow stretches the plasma into thin filaments, where dif-
+fusion smooths density gradients and modifies the blob boundary. For a constant stretching
+rate ε, the filament width decreases as ℓe−εt until it reaches the Batchelor scale (Dn/ε)1/233,34.
+The corresponding mixing time is estimated as
+τmix = ln max(εℓ2/Dn, e)
+2ε
+,
+(13)
+where e is Euler’s number and ε = s/2, with s the rms strain rate in a ring of width ℓaround
+the blob. The stretching rate is related to the short-time limit of the finite-time Lyapunov
+exponent (FTLE)35, introduced in Section III. The lower bound in the logarithm prevents
+the mixing time from vanishing when the initial filament width approaches the Batchelor
+scale.
+Assuming that plasma exchange due to relative pattern motion and strain–diffusion mix-
+ing can be treated as independent processes, we obtain a model estimate of the half-retention
+time
+τ model
+R
+=
+ τ −1
+slip + τ −1
+mix
+−1 ,
+(14)
+without introducing fitted coefficients. Relative pattern motion is expected to play an im-
+portant role in plasma exchange in DW-dominated turbulence, whereas mixing due to strain
+and diffusion is expected to become more important in IC-dominated turbulence.
+Figure 3 illustrates plasma retention in the isolated blobs. At g = 0, the blob rotates
+without radial propagation and retains its initial plasma, as shown in Figs. 3(a, b). Increasing
+the curvature drive leads to outward propagation and deformation of the blob, leaving part
+of its initial plasma behind, as shown in Fig. 3(d). At g = 4 × 10−3, the density blob and
+its initial plasma move outward by 52ρs and 54ρs, respectively, at tΩi = 3000. Despite their
+comparable radial displacement, the retained fraction decreases to 0.72 at tΩi = 1000 and
+reaches one half after 2440 Ω−1
+i , as shown in Figs. 3(e, f). This retention time is much longer
+than the median half-retention time of 104 Ω−1
+i
+in IC-dominated turbulence, indicating that
+the surrounding turbulent flow enhances plasma exchange.
+8
+
+
+−25
+0
+25
+Δx/ρs
+−40
+−20
+0
+20
+40
+Δy/ρs
+t = 0
+(a)
+−25
+0
+25
+Δx/ρs
+g = 0
+(b)
+−25
+0
+25
+Δx/ρs
+g = 5 × 10−4
+(c)
+−25
+0
+25
+Δx/ρs
+g = 4 × 10−3
+(d)
+−0.3
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0.3̃
+n
+0
+500
+1000
+1500
+2000
+2500
+3000
+t Ωi
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+retained fraction R(t)
+(e)
+g = 0
+g = 5 × 10−4
+g = 4 × 10−3
+0
+500
+1000
+1500
+2000
+2500
+3000
+t Ωi
+0
+10
+20
+30
+40
+50
+radial displacement Δx (ρs)
+(f)
+blob
+initial plasma
+FIG. 3. Plasma retention in the isolated blobs of Fig. 2. (a) Initial density fluctuation ˜n, common
+to all values of g. (b–d) Density fluctuations at tΩi = 2000 for g = 0, 5 × 10−4 and 4 × 10−3,
+respectively. Black contours indicate the detected density blobs (˜n above half its maximum), and
+cyan markers indicate the initially enclosed fluid elements. (e) Retained fraction R(t) defined in
+Eq. (11). (f) Radial displacement of the density blob (solid) and its initial plasma (dashed).
+D.
+Density evolution and radial flux
+Along the E×B trajectories, the plasma density changes due to diffusion, sheath response
+and particle sources. In addition, the density fluctuation ˜n = n −¯n changes as the plasma
+moves across the mean density gradient. Since the mean profile ¯n(x) is stationary, Eq. (1)
+gives the evolution of ˜n along a plasma trajectory, with d/dt = ∂t + vE · ∇, as
+d˜n
+dt = dn
+dt −vE,x∂x¯n = Dn∇2
+⊥n
+| {z }
+diffusion
++ (−σnnn + σnϕϕ)
+|
+{z
+}
+sheath
++ S
+|{z}
+source
+−
+vE,x∂x¯n
+| {z }
+mean gradient
+.
+(15)
+For a negative mean density gradient (∂x¯n < 0), outward plasma motion increases ˜n even
+if the plasma density itself remains unchanged. In contrast, diffusion directly modifies the
+plasma density, particularly in thin filaments formed by the turbulent flow.
+9
+
+
+The Lagrangian flux, the time-averaged radial fluctuation flux along a plasma trajectory
+over a time interval T, is defined as
+ΓL = 1
+T
+Z t0+T
+t0
+˜n(X(t), t)vE,x(X(t), t) dt.
+(16)
+Writing ˜n(t) ≡˜n(X(t), t) and vE,x ≡vE,x(X(t), t) along the trajectory and using the net
+radial displacement ∆x =
+R t0+T
+t0
+vE,x dt, we rewrite Eq. (16) as
+ΓL = ˜n(t0)∆x
+T
++ 1
+T
+Z t0+T
+t0
+[˜n(t) −˜n(t0)] vE,x dt.
+(17)
+The first term estimates the radial flux from the radial displacement, assuming that the
+initial density fluctuation is conserved along the trajectory17,36. The second term accounts
+for changes in the density fluctuation during plasma motion. This decomposition allows
+us to assess whether radial transport can be estimated from plasma displacement alone or
+whether density evolution along trajectories must also be taken into account.
+III.
+SIMULATIONS AND DIAGNOSTICS
+A
+parameter
+scan
+is
+carried
+out
+by
+varying
+the
+curvature
+drive
+g
+∈
+{0, 1.25, 2.5, 5, 10, 20, 40}×10−4 and the sheath coefficient σ ∈{1.5, 3, 6.1, 12, 24}×10−5.
+The simulations are performed on a 5122 grid with Lx = Ly = 512ρs, Dn = Dϕ = 10−2
+and a density source amplitude of 10−3. All simulations are evolved until a statistically
+steady state is reached. The analysis includes 28 simulations from the parameter scan and
+5 additional IC-only simulations with fI = 1.
+For the Lagrangian analysis, seven simulations spanning 0 ≤fI ≤1, including one IC-
+only simulation, are restarted with 5122 passive tracers. The tracers are advected by the
+E×B flow and advanced together with the fluid equations using a fourth-order Runge–Kutta
+scheme. The tracers are followed over six consecutive time intervals, each of duration 4τe.
+At the beginning of each interval, the tracers are redistributed uniformly. Here, τe = 1/Wrms
+is the eddy turnover time, with Wrms the rms vorticity in the analysis region. The tracers
+follow fluid elements without undergoing diffusion or sheath losses, while the density along
+their trajectories evolves through diffusion, sheath response and particle sources.
+All structures are detected within a radial region where the normalized mean density
+(¯n−nmin)/(nsrc −nmin) lies between 0.1 and 0.5. Here, nsrc is the mean density at the source
+10
+
+
+and nmin is its minimum on the side where the density decreases outward. Following previous
+SOL studies37, density blobs are identified as connected regions satisfying ˜n > κ˜nrms(x),
+where κ = 2.5 is the detection threshold and ˜nrms(x) is the poloidal standard deviation of
+density fluctuations. Only structures with an area of at least 4ρ2
+s are considered. Density
+holes are identified using the opposite threshold, ˜n < −κ˜nrms(x).
+The Okubo–Weiss criterion distinguishes rotation-dominated from strain-dominated re-
+gions of the instantaneous flow38–40. For the E × B flow, the Okubo–Weiss parameter is
+defined as
+Q = 4(ϕ2
+xy −ϕxxϕyy),
+(18)
+where subscripts denote spatial derivatives. Vortex cores are identified as connected regions
+satisfying Q < −q0Qrms(x), where q0 = 0.2 and Qrms(x) is the poloidal standard deviation
+of Q. Although negative values of Q indicate rotation-dominated flow, vortices detected at
+a given time do not necessarily retain plasma as the flow evolves22,25,30.
+0
+50
+100
+y/ρs
+DW-dominated (g = 0)
+(a)
+density blobs
+transitional (g = 5 × 10−4)
+(b)
+IC-dominated (g = 4 × 10−3)
+(c)
+0
+50
+100
+y/ρs
+(d)
+Okubo–Weiss
+(e)
+(f)
+0
+50
+100
+150
+200
+x/ρs
+0
+50
+100
+y/ρs
+(g)
+ridges
+islands
+0
+50
+100
+150
+200
+x/ρs
+(h)
+0
+50
+100
+150
+200
+x/ρs
+(i)
+−3
+−2
+−1
+0
+1
+2
+3̃
+n/̃nrms
+FIG. 4. Density fluctuations and detected structures in three representative turbulence regimes.
+(a–c) Density blobs (black). (d–f) Okubo–Weiss vortex cores (green). (g–i) FTLE ridges (cyan)
+and low-FTLE islands (purple). Colors represent ˜n/˜nrms, and dashed lines indicate the boundaries
+of the analysis region. The density source is centered at x = 0.
+The FTLE measures how rapidly neighboring fluid elements separate over a time interval
+11
+
+
+T 41. It is defined as
+ΛT(x0) =
+1
+2|T| ln µmax(C),
+(19)
+where µmax is the largest eigenvalue of the tensor C = JTJ, which describes the deformation
+of fluid elements, and J is the Jacobian of the flow map. Unlike the Okubo–Weiss parameter,
+the FTLE accounts for the time evolution of the flow16,41. Regions with high FTLE values
+indicate strong stretching and may be associated with transport barriers23,32,42. We evaluate
+the backward FTLE over 4τe. Regions containing the highest 10% of FTLE values are used
+as an approximation of FTLE ridges, while those containing the lowest 20% are identified
+as weakly stretched islands.
+Rotationally coherent vortices are identified with the Lagrangian-averaged vorticity de-
+viation (LAVD)16,17, which measures how much a plasma element rotates relative to its
+surroundings
+LAVDt0+T
+t0
+(x0) =
+Z t0+T
+t0
+|W(X(t), t) −W(t)| dt,
+(20)
+where W(t) is the mean vorticity sampled by tracers initially distributed within the analysis
+region. Vortices are identified by nearly convex closed LAVD contours surrounding individual
+maxima, evaluated over T = 4τe.
+Unlike density thresholding, the flow-based detection
+methods do not distinguish density excesses from deficits, which propagate in opposite radial
+directions under curvature drive, as discussed in Section II B.
+Figure 4 shows the density fluctuations and detected structures in three representative
+simulations at σ = 6.1 × 10−5, corresponding to DW-dominated (g = 0, fI = 0.00), transi-
+tional (g = 5 × 10−4, fI = 0.36) and IC-dominated (g = 4 × 10−3, fI = 0.96) turbulence.
+While density thresholding identifies regions of enhanced density, the Okubo–Weiss crite-
+rion identifies rotation-dominated vortex cores, and the FTLE identifies regions of strong
+and weak stretching. These detection methods identify different types of structures, whose
+propagation, plasma retention and radial transport are compared in the following sections.
+For each detected blob B, we evaluate its effective radius ℓ=
+p
+|B|/π, mean density
+fluctuation ˜nB and mean E × B velocity ¯vB. Blobs detected at successive times separated
+by 0.12τe are considered part of the same structure if their overlap exceeds 30% of the
+smaller blob area. This allows us to track blobs through splitting and merging events. By
+following the tracers initially inside each blob, we determine the retained fraction R(t) and
+half-retention time τR, as defined in Section II C.
+12
+
+
+IV.
+NUMERICAL RESULTS
+We first compare density fluctuations and the motion of detected structures across the
+DW–IC transition. We then use Lagrangian tracers to investigate how long density blobs
+retain their initial plasma and how far they transport it. Finally, we quantify the radial flux
+carried by retained and newly entrained plasma and examine the mechanisms governing
+plasma retention.
+A.
+Fluctuations and structure motion
+Before examining individual blobs, we compare the statistical properties of density fluc-
+tuations across the DW–IC transition. Figure 5 shows intermittent density fluctuations with
+positive skewness in all three representative states. The skewness decreases weakly with fI,
+with medians of S = 0.77, 0.64 and 0.52 in DW-dominated, transitional and IC-dominated
+turbulence, respectively.
+The Gamma-like probability distributions and the asymmetric
+burst waveforms are consistent with the filtered Poisson process (FPP) model8,43,44. The
+flatness increases quadratically with skewness, consistent with the FPP relation F = 3+ 3
+2S2.
+These statistical properties characterize the intermittency of density fluctuations but do not
+determine whether blobs retain and transport their initial plasma.
+0
+5̃
+n/̃nrms
+10−5
+10−3
+10−1
+101
+PDF of ̃n/̃nrms
+(a)
+FPP
+Gaussian
+0.0
+0.5
+1.0
+S
+3
+4
+5
+6
+F = 3 + 3
+2S2
+Flatness F
+(b)
+DW-dominated
+transitional
+IC-dominated
+−5
+0
+5
+t/τe
+0
+1
+2
+3
+⟨̃n⟩/̃nrms
+(c)
+FIG. 5.
+Density fluctuation statistics.
+(a) Probability density functions (PDFs) of ˜n/˜nrms in
+the three representative states, with FPP (dashed) and Gaussian (dotted) references. (b) Flatness
+versus skewness, with one point per run averaged over the analysis region and colored by turbulence
+regime, and the FPP relation (dashed). (c) Average waveform of peaks above 2.5˜nrms.
+To examine whether the flow structure of the isolated blobs in Fig. 2 persists in turbu-
+13
+
+
+lence, Fig. 6(a) shows the percentage of density blobs overlapping at least one Okubo–Weiss
+core. In DW-dominated turbulence, 98–99% of density blobs overlap a vortex core. This per-
+centage decreases with increasing fI, to 88–96% in transitional and 74–89% in IC-dominated
+turbulence. To estimate the overlap expected by chance, we shift the blob outlines poloidally
+by Ly/2 while keeping the vortex cores fixed. The resulting overlap of 64–82% is comparable
+to that observed in IC-dominated turbulence. These results are consistent with the change
+in density–potential cross-phase discussed in Section II B. DW blobs are closely associated
+with individual vortex cores, whereas IC blobs are not.
+The contribution of detected structures to radial transport also depends on the detection
+method. As shown in Fig. 6(b), the radial flux per unit area within density blobs exceeds
+the mean flux over the analysis region by factors of 5.0–6.2 and 6.2–7.0 in DW- and IC-
+dominated turbulence, respectively. In contrast, Okubo–Weiss cores and LAVD vortices
+carry less radial flux per unit area than this mean. For LAVD vortices, the flux is evaluated
+within vortex boundaries advected by the E × B flow. These results are consistent with
+observations of rotationally coherent vortices in ocean flows17.
+0
+0.5
+1
+fI
+70
+80
+90
+100
+DW
+transitional
+IC
+blobs on a vortex core (%)
+(a)
+0
+0.5
+1
+fI
+0.5
+1
+2
+5
+10
+mean
+DW
+transitional
+IC
+flux per area / mean
+(b)
+Density blobs
+Okubo–Weiss cores
+LAVD vortices
+FIG. 6. Comparison of density blobs and flow-selected vortices. (a) Percentage of density blobs
+overlapping at least one Okubo–Weiss core, colored by turbulence regime. (b) Radial flux share
+divided by area share for density blobs, Okubo–Weiss cores and LAVD vortices, with unity indi-
+cating the mean flux over the analysis region. Each point represents one simulation, with shaded
+regions indicating transitional turbulence.
+We next compare the radial velocities of structures identified by the different detection
+methods. Figure 7(a) shows that the median radial velocity of density blobs increases from
+14
+
+
+0.008cs in DW-dominated turbulence to 0.088cs in IC-dominated turbulence. In contrast,
+Okubo–Weiss cores and low-FTLE islands have median radial velocities close to zero.
+To interpret the radial velocities of density blobs, we combine the inertial and sheath-
+limited velocity scalings5,13,14,45,
+vpred = Cv sign(˜nB)
+p
+g|˜nB|ℓ
+1 + (ℓ/ℓ∗)5/2,
+(21)
+where ℓ∗= (g|˜nB|/σ2)1/5 is the crossover radius and Cv = 1.15 is a fitted coefficient. For
+ℓ≪ℓ∗, the velocity follows the inertial scaling vin =
+p
+g|˜nB|ℓ, whereas ℓ≫ℓ∗gives the
+sheath-limited scaling g|˜nB|/(σℓ2).
+Figure 7(b) shows that the scaling captures the median velocities of blobs and holes
+across the simulations, with an rms deviation of 18%. However, most blobs lie in the inertial
+regime (ℓ≲ℓ∗), and the agreement for individual blobs is poor, with correlation coefficients
+of −0.02–0.34. Some small blobs propagate faster than predicted by the inertial scaling,
+possibly due to the surrounding turbulent flow, as shown in Fig. 7(c). Thus, the scaling
+captures the overall trend across turbulence regimes but does not reliably predict individual
+blob velocities. Whether the plasma inside blobs moves with the density pattern remains
+an open question.
+B.
+Pattern persistence and plasma retention
+To distinguish density-pattern propagation from plasma transport, we follow the plasma
+initially enclosed by detected blobs. Figures 8(a, b) show that the retained plasma fraction
+decreases faster than the fraction of persistent density structures in both DW- and IC-
+dominated turbulence. Most tracked density structures remain detectable after 4τe when
+splitting and merging events are included.
+The median half-retention time τR increases from 0.9τe in DW-dominated turbulence to
+1.8τe and 2.3τe in transitional and IC-dominated turbulence, respectively. After 2τe, only 8%
+of DW blobs retain half their initial plasma, as shown in Fig. 8(c). Extending the tracking
+interval to 12τe confirms this trend.
+The difference between the turbulence regimes is further illustrated by the radial dis-
+placements in Fig. 8(d). Over 2τe, DW blobs move outward by 1.8ρs, while their initial
+plasma moves inward by 3.1ρs. In contrast, IC blobs and their initial plasma both move
+15
+
+
+DW
+transitional
+IC
+−0.05
+0.00
+0.05
+0.10
+0.15
+(a) radial velocity vx (cs)
+Density blobs
+Okubo–Weiss cores
+low-FTLE islands
+−0.1
+0.0
+0.1
+predicted vpred (cs)
+−0.1
+0.0
+0.1
+(b) measured vx (cs)
+DW
+transitional
+IC
+10−1
+100
+ℓ/ℓ*
+0.0
+0.5
+1.0
+1.5
+(c) normalized velocity
+blobs
+holes
+FIG. 7. Radial velocities of detected structures. (a) Median radial velocities and interquartile ranges
+of density blobs, Okubo–Weiss cores and low-FTLE islands in the three representative states. (b)
+Comparison of measured and predicted median velocities of blobs (filled symbols) and holes (open
+symbols). Colors indicate turbulence regimes, and the dashed line marks equality. (c) Normalized
+radial velocity vx sign(˜nB)/(Cvvin) as a function of normalized blob radius ℓ/ℓ∗. Symbols indicate
+median values, and the shaded region shows the interquartile range for blobs. The dashed curve
+shows the theoretical prediction from Eq. (21).
+outward by 7.2ρs and 5.8ρs, respectively. Thus, DW blobs propagate through the plasma,
+whereas IC blobs carry part of their initial plasma outward while exchanging plasma with
+their surroundings.
+0
+1
+2
+3
+4
+t/τe
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(a) DW-dominated
+0
+1
+2
+3
+4
+t/τe
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(b) IC-dominated
+density blob
+initial plasma (R)
+plasma exchanged
+0
+0.5
+1
+fI
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+DW
+transitional
+IC
+(c) fraction after 2τe
+0
+0.5
+1
+fI
+−5
+0
+5
+10
+DW
+transitional
+IC
+(d) Δx/ρs after 2τe
+FIG. 8.
+Persistence of density blobs and retention of their initial plasma.
+(a, b) Fraction of
+detectable blobs (solid) and retained plasma fraction R(t) (dashed) in DW- and IC-dominated
+turbulence.
+The shaded area indicates the difference between the two fractions.
+(c) Fraction
+of persistent blobs and blobs retaining at least half their initial plasma after 2τe.
+(d) Radial
+displacement of density blobs and their initial plasma over 2τe. The point at fI = 1 represents the
+IC-only simulation.
+16
+
+
+The limited plasma retention within individual blobs does not prevent radial transport
+over longer timescales. Figure 9 shows the evolution of a localized cloud of passive tracers
+in the three representative states.
+The E × B flow stretches the tracer cloud into thin
+filaments, which progressively spread throughout the plasma. In DW-dominated turbulence,
+the tracers spread mainly in the poloidal direction and remain inside the radial midpoint
+over the tracking interval. In contrast, a substantial fraction crosses the radial midpoint in
+transitional and IC-dominated turbulence. These results illustrate outward plasma spreading
+over timescales much longer than the retention time of individual blobs.
+C.
+Density evolution and radial flux
+Radial plasma transport depends on both plasma displacement and the evolution of the
+density fluctuation ˜n. As discussed in Section II D, the density fluctuation ˜n changes through
+diffusion, sheath response, particle sources and motion across the mean density gradient. To
+quantify these contributions, we integrate each term of Eq. (15) along tracer trajectories
+over 4τe and evaluate
+rj = cov(Ij, ∆˜n)
+var(∆˜n) ,
+(22)
+where Ij is the integrated contribution of term j and ∆˜n is the total change in ˜n. The co-
+variance and variance are evaluated over all tracers. As shown in Fig. 10(a), motion across
+the mean density gradient dominates in DW-dominated turbulence, contributing 0.90 com-
+pared with 0.09 from diffusion. In contrast, diffusion dominates for fI > 0.3, contributing
+0.62–0.68.
+To examine how plasma exchange contributes to radial transport, we classify the plasma
+according to its location relative to density blobs. A cell inside a blob is classified as retained
+plasma if at least half of its tracers were inside any detected blob one eddy time earlier and as
+newly entrained plasma otherwise. Outside blobs, the same criterion identifies shed plasma,
+with the remaining cells classified as density holes or background plasma. The radial flux of
+each class is
+Γj(x) = ⟨1j˜nvE,x⟩y,t,
+(23)
+where 1j selects class j and ⟨·⟩y,t denotes poloidal and time averaging. The five contributions
+sum to the total radial flux Γ = ⟨˜nvE,x⟩y,t. Their relative contributions are compared using
+(Γj/Aj)/(Γ/A), where Aj and A are the areas of class j and the analysis region, respectively,
+17
+
+
+100
+200
+300
+400
+DW-dominated
+y/ρs
+t = 5 τe
+(a)
+t = 25 τe
+(b)
+t = 100 τe
+(c)
+100
+200
+300
+400
+transitional
+y/ρs
+t = 5 τe
+(d)
+t = 25 τe
+(e)
+t = 100 τe
+(f)
+0
+100
+200
+300
+x/ρs
+100
+200
+300
+400
+IC-dominated
+y/ρs
+t = 5 τe
+(g)
+0
+100
+200
+300
+x/ρs
+t = 25 τe
+(h)
+0
+100
+200
+300
+x/ρs
+t = 100 τe
+(i)
+0
+1
+2
+3
+n
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+n
+0.0
+0.5
+1.0
+1.5
+n
+FIG. 9. Evolution of 100 000 passive tracers (cyan) released at the center of the analysis region
+(white cross). The background shows the plasma density n, with a separate color scale for each
+row. The columns correspond to 5τe, 25τe and 100τe after release, and the rows correspond to DW-
+dominated, transitional and IC-dominated turbulence. The vertical dashed line marks x = Lx/2.
+18
+
+
+and the fluxes are integrated over the analysis region. Figure 10(b) shows that both retained
+and newly entrained plasma carry outward flux per unit area several times larger than the
+mean flux over the analysis region for fI > 0.3.
+In DW-dominated turbulence, newly
+entrained plasma carries outward flux, while retained and shed plasma carry inward flux.
+Figure 10(c) shows substantial plasma exchange in all turbulence regimes. Newly en-
+trained plasma occupies 55% of the blob area in DW-dominated turbulence and 33–39% for
+fI > 0.3. For fI > 0.3, newly entrained plasma accounts for 39–53% of the blob-associated
+radial flux at κ = 2.5, compared with 32–43% and 41–93% at κ = 1.5 and 3.5, respectively.
+The state at fI = 0.20 is excluded because few blobs are detected. Despite the threshold
+dependence, these results show that a substantial fraction of blob-associated transport is
+carried by plasma entering blobs during their propagation.
+0
+0.5
+1
+fI
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+DW
+transitional
+IC
+(a) d̃n/dt budget
+diffusion
+mean-gradient motion
+0
+0.5
+1
+fI
+−10
+0
+10
+20
+30
+DW
+transitional
+IC
+(b) flux per area / mean
+retained
+entrained
+shed
+0
+0.5
+1
+fI
+0
+25
+50
+75
+100
+DW
+transitional
+IC
+(c) entrained area in blobs (%)
+κ = 1.5–3.5
+κ = 2.5
+FIG. 10.
+Density evolution and radial flux as functions of fI.
+(a) Contributions of diffusion
+(Dn∇2
+⊥n) and motion across the mean density gradient (−vE,x∂x¯n), evaluated using Eq. (22). (b)
+Radial flux per unit area of retained, newly entrained and shed plasma, normalized to the mean flux
+over the analysis region. Negative values indicate inward flux. (c) Fraction of the blob area classified
+as newly entrained plasma. Triangles indicate κ = 2.5, and the shaded band covers κ = 1.5–3.5.
+The state at fI = 0.20 is omitted because few blobs are detected. The dotted line in (c) marks one
+half. Grey shading indicates transitional turbulence.
+D.
+Predicting plasma retention
+We now examine whether plasma retention can be estimated from blob properties mea-
+sured at detection. Figure 11(a) compares the measured half-retention time τR with the
+model estimate τ model
+R
+from Eq. (14). The model captures the regime dependence of plasma
+19
+
+
+retention without fitted coefficients but underestimates retention times by a median factor
+of 1.7.
+We also consider a simpler empirical estimate based on the ratio of the advection time
+τadv = ℓ/Vrel to the diffusion time τdiff = ℓ2/Dn,
+τadv
+τdiff
+= Dn
+ℓVrel
+,
+(24)
+where Vrel = |¯vB −vring| is the relative flow speed between the blob and its surroundings.
+Here, vring is the mean E × B velocity within a ring of width ℓaround the blob, excluding
+other blobs.
+A logistic function of ln(τadv/τdiff) is fitted to estimate the probability that a blob retains
+at least half its initial plasma for 2τe. Figure 11(b) compares the predicted and measured
+fractions of such blobs in each simulation. The empirical estimate agrees reasonably well with
+the measurements in transitional and IC-dominated turbulence but overestimates retention
+in DW-dominated turbulence. Since the fit uses the same seven simulations, this comparison
+does not provide an independent validation.
+0.5
+1.0
+1.5
+2.0
+predicted τmodel
+R
+/τe
+0
+1
+2
+3
+4
+measured τR/τe
+(a)
+DW-dominated
+transitional
+IC-dominated
+0
+20
+40
+60
+80
+predicted (%)
+0
+20
+40
+60
+80
+blobs with τR ≥2τe (%)
+(b)
+FIG. 11. Predicted and measured plasma retention. (a) Median half-retention time τR versus the
+model estimate τ model
+R
+, with the dotted line indicating a slope of 1.7. (b) Measured versus predicted
+percentages of blobs satisfying τR ≥2τe. Each point represents one simulation, with error bars
+indicating binomial standard errors. Dashed lines indicate equality.
+V.
+CONCLUSIONS
+In the present work, we investigate plasma retention and radial transport within den-
+sity blobs using Lagrangian tracers in two-dimensional, flux-driven TOKAM2D simulations
+20
+
+
+ranging from DW- to IC-dominated turbulence. Density blobs remain detectable for several
+eddy times in both regimes, but their plasma retention and radial transport differ. In DW-
+dominated turbulence, the half-retention time is only 0.9τe, and blobs propagate outward
+while their initial plasma moves inward. In IC-dominated turbulence, the half-retention time
+increases to 2.3τe, and blobs carry their initial plasma outward by 5.8ρs over 2τe.
+Density blobs carry more radial flux per unit area than the mean flux over the analysis
+region, while rotationally coherent vortices carry less, consistent with observations in ocean
+flows17. For fI > 0.3, newly entrained plasma accounts for 39–53% of the blob-associated
+radial flux at κ = 2.5, with a stronger threshold dependence in transitional turbulence.
+Along plasma trajectories, density fluctuations change mainly through motion across the
+mean density gradient in DW-dominated turbulence and through diffusion for fI > 0.3.
+A reduced model combining relative pattern motion and mixing due to strain and dif-
+fusion captures the regime dependence of plasma retention without fitted coefficients but
+underestimates retention times by a median factor of 1.7. An empirical estimate based on
+advection and diffusion times agrees reasonably well with the measured retention fractions
+in transitional and IC-dominated turbulence but overestimates retention in DW-dominated
+turbulence.
+Overall, the persistence and outward propagation of density blobs do not necessarily
+imply retention and outward transport of their initial plasma. Estimates of plasma transport
+based solely on density-blob tracking should therefore be interpreted with care, particularly
+in DW-dominated turbulence.
+The present study uses an isothermal, two-dimensional model with a linearized sheath
+response.
+Since the tracers follow only the E × B flow, plasma retention measures the
+retention of initially enclosed fluid elements rather than physical particles. The effects of flow
+shear46 and parallel dynamics47 remain to be investigated. Extending this analysis to three-
+dimensional SOL turbulence with temperature evolution and realistic magnetic geometry
+will help clarify the role of blobs in radial plasma transport and plasma-wall interactions.
+ACKNOWLEDGMENTS
+This work was supported in part by the National Research Foundation (NRF), Singa-
+pore, through its core funding programme “Fusion Science for Clean Energy” under the
+21
+
+
+Singapore Alliance with France for Fusion Energy (SAFE), and by the Ministry of Educa-
+tion (MOE), Singapore, through its Academic Research Fund (AcRF) Tier 1 Seed Funding
+Grant (RS38/24). Computational resources were provided in part by the National Super-
+computing Centre (NSCC), Singapore, under Project 12003525.
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+K. Lim: Conceptualization (lead), Methodology (lead), Software (lead), Formal analysis
+(lead), Investigation (lead), Visualization (lead), Writing – original draft (lead), Funding
+acquisition (lead), Project administration (lead). L. S. Chan: Writing – review & editing
+(equal). F. Xing: Writing – review & editing (equal). X. Garbet: Writing – review &
+editing (equal). J. C. Huang: Writing – review & editing (equal). K. Li: Writing – review
+& editing (equal). H. Mao: Writing – review & editing (equal). Z. Qu: Writing – review
+& editing (equal). A. Shaa: Writing – review & editing (equal). C. G. Wan: Writing –
+review & editing (equal). Y. Zhang: Writing – review & editing (equal).
+DATA AVAILABILITY
+The data that support the findings of this study are available from the corresponding
+author upon reasonable request.
+REFERENCES
+1S. I. Krasheninnikov, “On scrape off layer plasma transport,” Phys. Lett. A 283 368–370
+(2001).
+22
+
+
+2S. J. Zweben, J. A. Boedo, O. Grulke, C. Hidalgo, B. LaBombard, R. J. Maqueda, P. Scarin,
+and J. L. Terry, “Edge turbulence measurements in toroidal fusion devices,” Plasma Phys.
+Control. Fusion 49 S1–S23 (2007).
+3S. I. Krasheninnikov, D. A. D’Ippolito, and J. R. Myra, “Recent theoretical progress in
+understanding coherent structures in edge and SOL turbulence,” J. Plasma Phys. 74 679–
+717 (2008).
+4D. A. D’Ippolito, J. R. Myra, and S. J. Zweben, “Convective transport by intermittent
+blob-filaments: Comparison of theory and experiment,” Phys. Plasmas 18 060501 (2011).
+5O. E. Garcia, “Blob Transport in the Plasma Edge: a Review,” Plasma Fusion Res. 4 019
+(2009).
+6N. Bisai, A. Das, S. Deshpande, R. Jha, P. Kaw, A. Sen, and R. Singh, “Formation of a
+density blob and its dynamics in the edge and the scrape-off layer of a tokamak plasma,”
+Phys. Plasmas 12 102515 (2005).
+7F. Militello and J. T. Omotani, “Scrape off layer profiles interpreted with filament dynam-
+ics,” Nucl. Fusion 56 104004 (2016).
+8O. E. Garcia, “Stochastic Modeling of Intermittent Scrape-Off Layer Plasma Fluctuations,”
+Phys. Rev. Lett. 108 265001 (2012).
+9G. Fuchert, G. Birkenmeier, D. Carralero, T. Lunt, P. Manz, H. W. Muller, B. Nold,
+M. Ramisch, V. Rohde, and U. Stroth, “Blob properties in L- and H-mode from gas-puff
+imaging in ASDEX upgrade,” Plasma Phys. Control. Fusion 56 125001 (2014).
+10N. Walkden, F. Militello, J. Harrison, T. A. Farley, S. Silburn, and J. Young, “Identification
+of intermittent transport in the scrape-off layer of MAST through high speed imaging,”
+Nucl. Mater. Energy 12 175–180 (2016).
+11F. Nespoli, I. Furno, B. Labit, P. Ricci, F. Avino, F. D. Halpern, F. Musil, and F. Riva,
+“Blob properties in full-turbulence simulations of the TCV scrape-off layer,” Plasma Phys.
+Control. Fusion 59 055009 (2017).
+12G. Decristoforo, F. Militello, T. Nicholas, J. Omotani, C. Marsden, N. Walkden, and O. E.
+Garcia, “Blob interactions in 2D scrape-off layer simulations,” Phys. Plasmas 27 122301
+(2020).
+13J. R. Myra, D. A. Russell, and D. A. D’Ippolito, “Collisionality and magnetic geometry
+effects on tokamak edge turbulent transport. I. A two-region model with application to
+blobs,” Phys. Plasmas 13 112502 (2006).
+23
+
+
+14J. T. Omotani, F. Militello, L. Easy, and N. R. Walkden, “The effects of shape and ampli-
+tude on the velocity of scrape-off layer filaments,” Plasma Phys. Control. Fusion 58 014030
+(2016).
+15M. C. Denes, G. Froyland, and S. R. Keating, “Persistence and material coherence of a
+mesoscale ocean eddy,” Phys. Rev. Fluids 7 034501 (2022).
+16G. Haller, A. Hadjighasem, M. Farazmand, and F. Huhn, “Defining coherent vortices
+objectively from the vorticity,” J. Fluid Mech. 795 136–173 (2016).
+17R. Abernathey and G. Haller, “Transport by Lagrangian Vortices in the Eastern Pacific,”
+J. Phys. Oceanogr. 48 667–685 (2018).
+18J. R. Myra, D. A. D’Ippolito, S. I. Krasheninnikov, and G. Q. Yu, “Convective transport
+in the scrape-off-layer by nonthermalized spinning blobs,” Phys. Plasmas 11 4267–4274
+(2004).
+19J. Madsen, O. E. Garcia, J. Stærk Larsen, V. Naulin, A. H. Nielsen, and J. Juul Rasmussen,
+“The influence of finite Larmor radius effects on the radial interchange motions of plasma
+filaments,” Phys. Plasmas 18 112504 (2011).
+20J. R. Angus, M. V. Umansky, and S. I. Krasheninnikov, “Effect of drift waves on plasma
+blob dynamics,” Phys. Rev. Lett. 108 215002 (2012).
+21R. Varennes, G. Dif-Pradalier, P. Ghendrih, V. Grandgirard, O. Panico, Y. Sarazin,
+E. Serre, and D. Zarzoso, “Turbulent relaxation patterns in SOL plasma,” Plasma Phys.
+Control. Fusion 66 105008 (2024).
+22W. J. T. Bos, S. Futatani, S. Benkadda, K. Schneider, and M. Farge, “The role of coher-
+ent vorticity in turbulent transport in resistive drift-wave turbulence,” Phys. Plasmas 15
+072305 (2008).
+23K. Padberg, T. Hauff, F. Jenko, and O. Junge, “Lagrangian structures and transport in
+turbulent magnetized plasmas,” New J. Phys. 9 400 (2007).
+24G. Di Giannatale, M. V. Falessi, D. Grasso, F. Pegoraro, and T. J. Schep, “Coherent
+transport structures in magnetized plasmas. II. Numerical results,” Phys. Plasmas 25
+052307 (2018).
+25B. Kadoch, D. del Castillo-Negrete, W. J. T. Bos, and K. Schneider, “Lagrangian condi-
+tional statistics and flow topology in edge plasma turbulence,” Phys. Plasmas 29 102301
+(2022).
+24
+
+
+26T. Gheorghiu, F. Militello, and J. Juul Rasmussen, “On the transport of tracer particles
+in two-dimensional plasma edge turbulence,” Phys. Plasmas 31 013901 (2024).
+27Y. Sarazin and P. Ghendrih, “Intermittent particle transport in two-dimensional edge
+turbulence,” Phys. Plasmas 5 4214–4228 (1998).
+28P. Ghendrih, G. Dif-Pradalier, O. Panico, Y. Sarazin, H. Bufferand, G. Ciraolo, P. Donnel,
+N. Fedorczak, X. Garbet, V. Grandgirard, P. Hennequin, E. Serre, and P. Tamain, “Role of
+avalanche transport in competing drift wave and interchange turbulence,” J. Phys.: Conf.
+Ser. 2397 012018 (2022).
+29A. Hasegawa and M. Wakatani, “Plasma Edge Turbulence,” Phys. Rev. Lett. 50 682–686
+(1983).
+30N. M. Cao and D. Qi, “Nearly integrable flows and chaotic tangles in the Dimits shift
+regime of plasma edge turbulence,” Phys. Plasmas 30 092307 (2023).
+31G. Froyland, “An analytic framework for identifying finite-time coherent sets in time-
+dependent dynamical systems,” Physica D 250 1–19 (2013).
+32A. Hadjighasem, M. Farazmand, D. Blazevski, G. Froyland, and G. Haller, “A critical
+comparison of Lagrangian methods for coherent structure detection,” Chaos 27 053104
+(2017).
+33W. E. Ranz, “Applications of a stretch model to mixing, diffusion, and reaction in laminar
+and turbulent flows,” AIChE J. 25 41–47 (1979).
+34E. Villermaux, “Mixing versus stirring,” Annu. Rev. Fluid Mech. 51 245–273 (2019).
+35P. J. Nolan, M. Serra, and S. D. Ross, “Finite-time Lyapunov exponents in the instanta-
+neous limit and material transport,” Nonlinear Dyn. 100 3825–3852 (2020).
+36G. I. Taylor, “Diffusion by continuous movements,” Proc. London Math. Soc. s2-20 196–
+212 (1922).
+37K. Lim, P. Ricci, and L. Lebrun, “Effect of negative triangularity on scrape-off layer plasma
+turbulence in double-null L-mode plasmas,” J. Plasma Phys. 92 E2 (2026).
+38A. Okubo, “Horizontal dispersion of floatable particles in the vicinity of velocity singular-
+ities such as convergences,” Deep Sea Res. Oceanogr. Abstr. 17 445–454 (1970).
+39J. Weiss, “The dynamics of enstrophy transfer in two-dimensional hydrodynamics,” Physica
+D 48 273–294 (1991).
+40J. Isern-Fontanet, E. García-Ladona, and J. Font, “Identification of marine eddies from
+altimetric maps,” J. Atmos. Oceanic Technol. 20 772–778 (2003).
+25
+
+
+41S. C. Shadden, F. Lekien, and J. E. Marsden, “Definition and properties of Lagrangian
+coherent structures from finite-time Lyapunov exponents in two-dimensional aperiodic
+flows,” Physica D 212 271–304 (2005).
+42G. Haller, “Lagrangian Coherent Structures,” Annu. Rev. Fluid Mech. 47 137–162 (2015).
+43A. Theodorsen and O. E. Garcia, “Probability distribution functions for intermittent
+scrape-off layer plasma fluctuations,” Plasma Phys. Control. Fusion 60 034006 (2018).
+44O. E. Garcia, S. Fritzner, R. Kube, I. Cziegler, B. LaBombard, and J. L. Terry, “Inter-
+mittent fluctuations in the Alcator C-Mod scrape-off layer,” Phys. Plasmas 20 055901
+(2013).
+45R. Kube and O. E. Garcia, “Velocity scaling for filament motion in scrape-off layer plas-
+mas,” Phys. Plasmas 18 102314 (2011).
+46J. R. Myra, W. M. Davis, D. A. D’Ippolito, B. LaBombard, D. A. Russell, J. L. Terry,
+and S. J. Zweben, “Edge sheared flows and the dynamics of blob-filaments,” Nucl. Fusion
+53 073013 (2013).
+47L. Easy, F. Militello, J. Omotani, B. Dudson, E. Havlíčková, P. Tamain, V. Naulin, and
+A. H. Nielsen, “Three dimensional simulations of plasma filaments in the scrape off layer:
+A comparison with models of reduced dimensionality,” Phys. Plasmas 21 122515 (2014).
+26
