@@ -1,0 +1,515 @@
+Title: Gyroradius-selective turbulent screening of impurities
+
+URL Source: https://arxiv.org/pdf/2612.09135v1
+
+Published Time: Tue, 08 Dec 2026 02:49:03 GMT
+
+Number of Pages: 8
+
+Markdown Content:
+## Gyroradius-selective turbulent screening of impurities 
+
+J. Dominski, ∗ F. I. Parra, T. Adkins, T. Barbui, and L. F. Delgado 
+
+Princeton Plasma Physics Laboratory, 100 Stellarator Road, Princeton, New Jersey 08540, USA 
+
+P. Maget and P. Manas 
+
+CEA, IRFM, 13108 Saint-Paul-lez-Durance, France 
+
+(Dated: December 8, 2026) Gyroaveraged turbulent E ×B advection is found to reduce the accumulation of impurities. It low-ers the impurity peaking factor, producing a minimum for impurities with a particular value of the thermal Larmor radius. The reduction in the peaking factor strengthens when the ion temperature gradient increases and can yield flat or hollow impurity density profiles. Both nonlinear gyroki-netic and tracer particle simulations link this behavior to finite-Larmor-radius modifications to the turbulent E ×B drift of the impurities. At small Larmor radii, particles sample short-scale turbu-lence, with clusters of trajectory loops associated with rapid velocity decorrelation. At larger radii, gyroaveraging weakens these structures, bringing the velocity correlations closer to the quasilinear prediction. Thermal averaging of this response favors outward transport driven by the temperature gradient, reducing impurity peaking. This thermodiffusive screening is most effective for a particular value of the impurity thermal gyroradius, providing an explanation for the peaking-factor minimum. 
+
+Introduction. Core impurity accumulation remains a major obstacle to burning-plasma operation [1, 2]. Fuel dilution and impurity radiation can hinder access to ef-ficient burning conditions and even trigger radiative col-lapse [3–6]. Yet impurities are unavoidable: fusion pro-duces helium ash, seeded impurities facilitate divertor detachment, and tungsten enters the plasma through sputtering of plasma-facing components. Experiments also show that impurity accumulation is not inevitable. Flat or hollow core profiles of helium and boron have been observed in ASDEX Upgrade at high neutral-beam power [7], and similarly weak tungsten peaking has been reported in strongly heated WEST plasmas [8]. Quasilin-ear transport calculations, which neglected the nonlinear turbulent E ×B advection, did not reproduce the light im-purity observations [7, 9]. In a complementary study of ASDEX Upgrade, Manas et al. [10] found that quasilin-ear and nonlinear gyrokinetic simulations predicted dif-ferent responses of boron peaking to fast ions at high neutral-beam power. Motivated by these discrepancies, we investigate how nonlinear turbulent E ×B advection affects impurity peaking in a WEST plasma as the ion temperature gradient (ITG) increases. Turbulent impurity transport arises from the fluctuat-ing E ×B drift, vE . The resulting radial particle flux is given by Γturb  
+
+> Z
+
+=
+
+Z 
+
+d3v g Z v rE
+
+
+
+> FS ,t
+
+. (1) In this expression, gZ is the perturbed trace distribution function, v rE is the radial E ×B drift gyroaveraged over the impurity Larmor orbit, and ⟨·⟩ FS ,t denotes a flux-surface and time average. The gyroaveraged E ×B drift vE enters the particle flux directly through its radial component v rE and indirectly through gZ . This indirect dependence is nonlinear be-cause the source term driving gZ , linear in vE at a fixed position, is evaluated along trajectories that are them-selves perturbed by this drift, see Eq. (8). This is the origin of the nonlinear response of gZ to the field. This nonlinearity appears through the gyroaveraged turbulent advection term vE · ∇ gZ of the gyrokinetic equation, see Eq. (5) with ˙R = vE . Quasilinear impurity models omit this term [11–14]. Gyroaveraging makes the turbulent E ×B drift vE de-pend on the impurity gyroradius—a finite-Larmor-radius (FLR) effect—and therefore on its mass mZ and charge number Z. The impurity thermal gyroradius is 
+
+ρZ =
+
+√2mZ Ti
+
+ZeB , (2) where B is the magnetic-field strength, e the proton charge, and Ti is the common temperature of the main ions and impurities, assuming collisional thermal equi-libration. FLR effects on impurity transport have been studied within quasilinear theory [15], which neglects tur-bulent impurity advection. Barnes et al. [16] retained nonlinear turbulent advection, but did not explore finite-gyroradius effects in their heavy-ion scaling analysis. In this Letter, we identify a nonlinear FLR mechanism that reduces impurity penetration by reversing thermod-iffusion – the component of the particle flux driven by the ion temperature gradient. We explain the impurity flux reduction through the decay of particle velocity correla-tions caused by turbulent kicks along nonlinear particle trajectories. Gyroaveraging reduces this memory loss by weakening the influence of small-scale kicks. This mech-anism is distinct from the polarization-drift and parallel-acceleration contributions discussed by Palade [17]. We take as reference a typical plasma discharge at low beta from the tokamak WEST, discharge #61610 at 
+
+r/a ≃ 0.5, where r is the minor-radius flux surface label arXiv:2612.09135v1 [physics.plasm-ph] 5 Dec 2026 2
+
+TABLE I. Normalized logarithmic gradients. Cases: a/L ne a/L Te a/L Ti
+
+Baseline 1.17 3.99 2.56 Strong turbulence 1.17 3.99 4.80 
+
+and a its value at the last closed flux surface. The impu-rity dynamics are governed by electrostatic turbulence: turbulent transport calculated with GX [18] dominates the neoclassical contribution calculated with FACIT [19– 21], while electromagnetic effects are negligible given the small thermal to magnetic pressure ratio β ≃ 0.16%. The normalized logarithmic radial gradients of electron density a/L ne = −a∂ r ln ne and of the ion and elec-tron temperatures a/L Ts = −a∂ r ln Ts are provided in Tab. I, where s = e for electrons and s = i ions. Other plasma parameters and the description of our computa-tional tools are given in Apps. A and B. 
+
+Turbulent screening. Impurity accumulation is char-acterized by the peaking factor (PF), the normalized den-sity gradient at zero radial particle flux. Positive, zero, and negative PF correspond respectively to peaked, flat, and hollow density profiles. The PF follows from decom-posing the radial flux into diffusion, thermodiffusion, and residual pinch: ΓZ
+
+nZ
+
+= DLnZ
+
++ DT
+
+LTi
+
++ Vp, (3) where D is the particle diffusivity, DT is the thermod-iffusion coefficient, and Vp is the residual pinch velocity. The zero-flux peaking factor is therefore PF ≡ RLnZ ΓZ =0 
+
+= − DT
+
+DRLTi
+
+− RV p
+
+D , (4) where R is the tokamak major radius. Figure 1 shows the zero-flux peaking factor of fully stripped trace impurities from helium to tungsten as a function of their thermal gyroradius. Comparing the nonlinear impurity response in solid blue with the quasi-linear response in solid red (description of the QL model in App. C) shows that gyroaveraged turbulent advection lowers the peaking factor throughout the impurity scan and changes its gyroradius dependence, producing a min-imum near ρZ /ρ D ≃ 0.3. The solid and dashed blue curves correspond to simu-lations that retain gyroaveraged turbulent advection but have different turbulent fluctuations because they are driven by different ion temperature gradients, a/L Ti =2.56 and 4 .80, respectively. The steeper gradient further lowers the PF throughout the scan. To explain this additional reduction, we separate the thermodiffusive and pinch contributions to the PF in Fig. 2(a). As a/L Ti increases, the thermodiffusive contri-bution, −(DT /D )R/L Ti , shifts toward stronger screen-0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 
+
+> Z
+
+/ D   
+
+> 01234
+> hollow
+> Gyroaveraged turbulent advection larger a/LTi
+> WXe Kr Ar Si Ne NBHe W30 +
+> Quasilinear impurity response full nonlinear strong turbulence
+> Peaking factor (PF)
+
+FIG. 1. Peaking factor (PF), Eq. (4), versus the impurity thermal gyroradius ρZ , normalized to the deuterium value 
+
+ρD . The baseline response without turbulent E ×B advection (red squares) is compared with the full baseline (solid blue cir-cles) and strong-turbulence (dashed blue triangles) responses. Green symbols mark W 30+ in coronal equilibrium at the sim-ulated radius. 2.56 4.00 4.80 
+
+a/LTi  
+
+> 1
+> 012
+> PF contribution
+> (a)
+> Pinch Thermodiffusion
+> 2.56 4.00 4.80
+
+a/LTi
+
+> -0.05 0.00 0.05
+> DT/D
+> (b)
+> He BNe
+
+FIG. 2. (a) Pinch contribution, −RV p/D (dashed), and thermodiffusive contribution, −(DT /D )R/L Ti (solid), to the peaking factor of He, B, and Ne. Their sum gives the total PF. (b) Normalized thermodiffusive coefficient: −DT /D .
+
+ing, reversing sign for helium and becoming more nega-tive for boron and neon, whereas the normalized pinch contribution, −RV p/D , changes only weakly. This shift reflects the combined increases in R/L Ti and DT /D .Panel (b) isolates the latter effect, showing the de-crease in −DT /D associated with the modification of the deuterium-driven turbulence at larger a/L Ti .
+
+Reduced tracer model. We now focus on tungsten ions, whose thermal gyroradius satisfies ρZ /ρ D = √92 /Z 
+
+when all ions share the same temperature. To isolate the nonlinear FLR effect, we evolve passive trace tungsten in precomputed GX turbulence by solving a reduced gyroki-netic equation along characteristics. Consistent with the large mass and charge of the impurities (see App. D for 3numerical verification), the model neglects parallel prop-agation and retains the magnetic-drift contribution only in the source −vE · e∇f0Z ,
+
+∂g Z
+
+∂t + ˙R · ∇ gZ = −vE · e∇f0Z , (5) where f0Z = nZ (mZ /2πT i)3/2 exp( −ε/T i) is the lowest-order impurity distribution, assumed to be a station-ary Maxwellian at the main-ion temperature Ti, with impurity density nZ constant on flux surfaces. The perturbation gZ (R, ε, μ, t ) depends on gyrocenter posi-tion R, kinetic energy ε = mZ v2/2, magnetic moment 
+
+μ = mZ v2
+
+> ⊥
+
+/(2 B), and time t. Here v⊥ is the veloc-ity component perpendicular to the magnetic field. In Eq. (5), 
+
+e∇f0Z = −f0Z ∇r
+
+ 1
+
+LnZ
+
++ ε/T i − 3/2
+
+LTi
+
+
+
++ f0Z Wd,
+
+Wd = − μ∇B + 2( ε − μB )b·∇ b
+
+Ti
+
+,
+
+(6) represent the mixing of the background density and tem-perature due to the turbulent E ×B drift and the accel-eration of the impurities due work done by the magnetic drift. The impurity gyrocenters move only with the gy-roaveraged E ×B drift, ˙R = vE (R, t ) = B−1b × ∇ ϕ, (7) where b = B/B , B is the magnetic field and ϕ(R, t ) is the turbulent electrostatic potential ϕ averaged over a gyro-ring of radius ρ⊥ = mZ v⊥/(ZeB ) centered at the gyrocenter R.For zero initial perturbation, we obtain the nonlinear (NL) response in the prescribed GX field by integrat-ing the source along the trajectories of several impurity markers, 
+
+gZ ≃ − w0
+
+X
+
+> p
+
+δ(R − Rtp)
+
+Z t
+
+> 0
+
+dτ vE (Rt−τp , t − τ ) · e∇f0Z .
+
+(8) Here, p indexes the markers, w0 is their common fixed spatial quadrature weight, δ(x) is the 3D Dirac delta function, and 
+
+R tp = Rp(t) = R0 
+
+> p
+
++
+
+Z t
+
+> 0
+
+ds vE (Rsp, s ) (9) denotes the position of marker p at time t. The advecting drift ˙R sp = v sE = vE (R sp , s ) enters the trajectory inte-gral and changes where the source is sampled, making gZ
+
+nonlinear in ¯ϕ. The QL closure sets ˙R = 0 in Eq. (5), fixing the sampling position at Rt−τp = R0 
+
+> p
+
+throughout the integral in Eq. (8), making gZ linear in ¯ϕ.Substituting gZ into Eq. (1), we identify the transport coefficients by separating the density, temperature, and 1.0 1.5 2.0 2.5 3.0              
+
+> PF
+> (a) Peaking factoṙ
+> Rp=vE(NL)̇
+> Rp= 0 (QL)̇
+> Rp=vĖ
+> Rp=vLP
+> E
+> 0.00 0.25 0.50 0.75 1.00
+> ρZ/ρD
+> −1.0 −0.5 0.0 0.5 1.0 1.5
+> −DT
+> DRLTi
+> (b) Thermodiffusive contribution
+> 74 55 45 35 30 25 20 15 10
+> GX NL GX QL
+
+FIG. 3. (a) Peaking factor and (b) thermodiffusive contribu-tion −(DT /D )R/L Ti . The color code is given by the labels in (a); diamonds show GX simulation, while solid lines corre-spond to marker studies. Numbers in (b) give the tungsten charge states Z for the black GX diamonds. Green: low-pass filtering is applied such that only k⊥ρs ≤ 1.2 contribute to the advecting gyroaveraged E ×B drift. 
+
+magnetic-drift contributions, 
+
+D = 1
+
+nZ
+
+Z 
+
+d3v f 0Z D
+
+
+
+> θ
+
+,DT = 1
+
+nZ
+
+Z 
+
+d3v f 0Z
+
+ εTi
+
+− 32
+
+
+
+D
+
+
+
+> θ
+
+,Vp = − 1
+
+nZ
+
+Z 
+
+d3v f 0Z (W rd D + W yd Dry )
+
+
+
+> θ
+
+,
+
+(10) where W rd and W yd are the radial and binormal compo-nents of Wd, and ⟨ ⟩ θ denotes a poloidal average. The local accumulated radial-velocity correlation is 
+
+D =
+
+
+
+v rE (R tp , t )
+
+Z τmax 
+
+> 0
+
+dτ v rE (R t−τp , t − τ )
+
+| {z }
+
+> integrated along the characteristic
+
+
+
+> p,t
+
+, (11) with the average taken over markers and sampling times at fixed θ. The accumulated correlation Dry replaces the radial component of the E ×B drift in the integral along the characteristics of Eq. (11) with the binormal component. The correlation Dry contributes only to Vp.In our simulations, the correlation integral in Eq. (11) converges for times greater than τmax = 50 a/c s.
+
+Tungsten trace response. The marker model cap-tures the GX trends for both closures (Fig. 3). For the 4NL closure (black), panel (b) links the PF minimum to a corresponding minimum in the thermodiffusive contri-bution. The QL (orange) thermodiffusive contribution instead promotes peaking that increases with gyroradius. This QL trend agrees qualitatively with the thermodiffu-sion predicted by Eq. (14) of Ref. [15]. To isolate FLR effects on nonlinear trajectories, we advect markers with the ungyroaveraged drift ˙Rp = vE
+
+(blue). The resulting PF approaches the QL estimate. This comparison indicates that the gyroradius depen-dence of impurity trajectories is the origin of the non-monotonic dependence of the PF on gyroradius observed in the NL closure. To isolate the effect of short-scale turbulent advection, we low-pass filter the advecting drift ˙Rp (green), retain-ing k⊥ρs ≤ 1.2. We emphasize that the E ×B drift on the right side of Eq. (5) is not filtered. The low-pass-filtered advecting drift changes the trajectories sampled in D
+
+while both gyroaveraged velocity factors retain the full turbulent spectrum. The resulting PF also approaches the QL estimate. This comparison demonstrates the im-portance of short scales through their influence on impu-rity trajectories. Consistent with this, increasing the GX spectral resolution deepened the PF minimum: converg-ing impurity transport required modes up to ky ρs ≃ 2.4(ρs is the deuterium sound gyroradius), beyond those needed for the ITG heat flux, as also found in W7-X simulations [22]. 
+
+Trajectories and velocity memory. To understand this sensitivity to short scales, Fig. 4(a) compares two particles starting at the same position with different gyro-radii: zero and 4 ρD . The zero-gyroradius trajectory con-tains numerous small clusters of loops. For the larger ra-dius, gyroaveraging weakens these short-scale structures and the trajectory is smoother. We characterize this difference using the effective frac-tal dimension df of the trajectories (App. E). A larger df
+
+indicates more pronounced short-scale trajectory struc-ture over the fitted scales. Figure 4(b) shows that df
+
+is larger at small ρ⊥ and decreases as gyroaveraging re-moves the fine structure. This occurs over the same range of Larmor radii where the accumulated velocity correla-tion, D, is reduced relative to the QL estimate, Fig. 4(c). The correspondence supports the interpretation that re-peated changes in drift direction within the clusters of trajectory loops accelerate loss of velocity memory. The dimension provides the geometric diagnostic; D measures the resulting transport response. As ρ⊥ increases, these clusters weaken and D approaches the QL result. At still larger radii, gyroaveraging attenuates the drift itself and both responses decrease. The NL response therefore rises and then falls, whereas the frozen response decreases throughout the range shown. 
+
+Thermodiffusive screening. The Maxwellian distri-bution weights the trajectory responses at different Lar-mor radii to determine the total impurity flux. Note that 0.0 0.5 1.0                              
+
+> x/Lx
+> 0.3 0.5 0.7
+> y/Ly
+> ρ⟂/ρD= 0
+> ρ⟂/ρD≃ 4 (a) Trajectories
+> 01234
+> ρ⟂/ρD
+> 510 15
+> 
+> (c) Accumulated radial-velocity correlation ̇
+> Rp=vĖ
+> Rp= 0
+> 01234
+> ρ⟂/ρD
+> 1.15 1.20 1.25 1.30
+> df
+> (b) Effective fractal dimension
+> FIG. 4. Baseline turbulence at θ= 0. (a) Trajectories at
+> ρ⊥/ρ D= 0 (purple) and ≃4 (green). (b) Mean effective frac-tal dimension. (c) Accumulated radial-velocity correlationof QL (orange dashed line) and NL (black full line) simulations.
+
+D depends on μ but not ε, allowing analytical integration over ε. Defining the local normalized radius ˆ ρ⊥ = ρ⊥/ρ Z
+
+gives 
+
+D =
+
+Z ∞
+
+> 0
+
+dˆ ρ⊥ 2ˆ ρ⊥ exp( −ˆρ2
+
+> ⊥
+
+) ⟨D⟩ θ (ˆ ρ⊥),DT =
+
+Z ∞
+
+> 0
+
+dˆ ρ⊥ 2ˆ ρ⊥ exp( −ˆρ2
+
+> ⊥
+
+)(ˆ ρ2 
+
+> ⊥
+
+− 1) ⟨D⟩ θ (ˆ ρ⊥).
+
+(12) Here, ˆ ρ⊥ = pmZ v2
+
+> ⊥
+
+/2Ti is a gyroradius, normalized by the thermal gyroradius, and ⟨D⟩ θ is evaluated at fixed ˆ ρ⊥.For a decreasing temperature profile (1 /L Ti > 0), impu-rity particles with lower perpendicular energies cause an inward flux and particles with higher energies an outward flux. Preferential suppression of the low-radius response therefore weakens the inward contribution. Integration by parts (IBP) expresses the same ther-modiffusion through the slope of the accumulated corre-lation: 
+
+DT =
+
+Z ∞
+
+> 0
+
+dˆ ρ⊥ ˆρ2 
+
+> ⊥
+
+exp( −ˆρ2
+
+> ⊥
+
+) d⟨D⟩ θ
+
+dˆ ρ⊥
+
+| {z } 
+
+> ⟨K⟩ θ( ˆ ρ⊥)
+
+. (13) A D that increases with ˆ ρ⊥ contributes positively to DT ,favoring screening, while a D that decreases with ˆρ⊥50 1 2 3 4̂         
+
+> ρ⟂
+> 0.6 0.8 1.0
+> ⟨⟩θ/D
+> (a) W30 +
+> W10 +
+> W30 + strong turb.
+> 01234̂
+> ρ⟂
+> −2 0246
+> ⟨⟩θ/D
+> ×10 −2 (b)
+> FIG. 5. (a) Accumulated correlation and (b) thermodiffusion kernel defined in Eq. (13), poloidally averaged at fixed ˆ ρ⊥.Each curve is normalized by its total diffusivity D.
+
+contributes negatively and favors peaking. The weight ˆρ2 
+
+> ⊥
+
+exp( −ˆρ2
+
+> ⊥
+
+) emphasizes the slope of D near ˆ ρ⊥ = 1. The signed IBP kernel ⟨K⟩ θ (ˆ ρ⊥) thus relates the impu-rity thermodiffusive screening or peaking to the slope of the accumulated correlation D.Figure 5 illustrates the connection of D with the kernel 
+
+⟨K⟩ θ for W 30+ and W 10+ . For W 30+ , the accumulated correlation D in panel (a) increases with ˆ ρ⊥ across the thermally weighted range near ˆ ρ⊥ = 1, producing a posi-tive IBP contribution. For W 10+ , the larger thermal gy-roradius makes the Maxwellian sample a broader range of physical gyroradii. The rise in D at lower ˆ ρ⊥ favors screening, and the fall at higher ˆ ρ⊥ opposes it. These observations explain the formation of a PF min-imum. As ρZ → 0, the accumulated radial-velocity cor-relation, D, is nearly constant over the thermally sam-pled radii, so DT tends to zero. Increasing ρZ first gives greater weight to the rising part of D, strengthening screening. At larger ρZ , the weighting also samples the falling part, which opposes screening. 
+
+Stronger turbulence. The tracer analysis also ex-plains why DT /D increases at a larger ion temperature gradient in Fig. 2(b). Multiplying D by a constant leaves this ratio unchanged, so the change comes from the shape of the trajectory response. For W 30+ , stronger turbu-lence steepens the normalized accumulated correlation D
+
+in the thermally weighted range [Fig. 5(a)], increasing the positive IBP contribution in panel (b). 
+
+Conclusion. Gyroaveraged turbulent advection re-duces impurity peaking in the WEST ITG-dominated regime studied here. The peaking factor decreases for all impurities studied, with a species-dependent nonlinear FLR effect producing a minimum at a particular Larmor radius. A higher ion-temperature gradient strengthens turbulence and further enhances thermodiffusive screen-ing, deepening this minimum. We show that the quasi-linear impurity closure misses this physics. This mech-anism suggests a route to reducing core impurity accu-mulation through operating scenarios that enhance tur-bulent screening and lower impurity peaking. Gyroradius-dependent impurity trajectories reduce the PF. At small Larmor radii, clusters of short-scale loops are associated with rapid loss of velocity memory. Gy-roaveraging weakens these structures before attenuating the drift at larger radii. Together, these effects shape the accumulated radial-velocity correlation, D.Short-scale turbulent advection accelerates velocity decorrelation along characteristics, reducing the PF. Capturing this mechanism requires higher spectral reso-lution for impurity particle fluxes than for the deuterium turbulent heat flux. Maxwellian averaging connects the Larmor-radius de-pendence of D to thermodiffusion: a correlation that in-creases with the size of the Larmor radius favors screen-ing, whereas a correlation that decreases with Larmor radius opposes it. The balance between these contribu-tions explains the PF minimum. 
+
+Acknowledgments. The authors would like to thank N. Mandell for discussions about the GX code. This research was supported by the SciDAC project ‘Computational Evaluation and Design of Actuators for Core- Edge Integration’ (CEDA) under Contract Number DE-AC02-09CH11466. The United States Government retains a non-exclusive, paid-up, irrevocable, world-wide license to publish or reproduce the published form of this manuscript, or allow others to do so, for United States Government purposes. This research used resources of the National Energy Research Scientific Computing Center (NERSC), a De-partment of Energy Office of Science User Facility using NERSC Award ERCAP0028234. This work has been carried out within the framework of the EUROfusion Consortium, funded by the European Union via the Euratom Research and Training Program (Grant Agreement No 101052200 - EUROfusion). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Commission. Neither the Euro-pean Union nor the European Commission can be held responsible for them.                   
+
+> ∗jdominsk@pppl.gov [1] C. Angioni, The impact of tungsten and tungsten trans-port on h-mode plasmas, experiments and modeling, Nu-clear Fusion 65 , 062001 (2025). [2] L. F. Delgado-Aparicio, M. Ono, and J. E. Menard, Gen-eralized Lawson-Cordey-Mills accessibility of fusion igni-tion, Phys. Rev. Lett. 137 , 115102 (2026). [3] T. Puetterich, R. Neu, R. Dux, A. D. Whiteford, M. G. O’Mullane, and H. P. Summers, Calculation and exper-imental test of the cooling factor of tungsten, Nuclear Fusion 50 , 025012 (2010). [4] V. Ostuni, J. Morales, J.-F. Artaud, C. Bourdelle, P. Manas, N. Fedorczak, R. Dumont, M. Goniche, P. Maget, Y. Peysson, and the WEST Team, Core radia-
+
+6
+
+tive collapse characterisation and integrated modelling in WEST plasmas, Nuclear Fusion 62 , 106034 (2022). [5] A. Bierwage, K. Shinohara, Y. Kazakov, V. Kiptily, P. Lauber, M. Nocente, Z. Stancar, S. Sumida, M. Yagi, J. Garcia, S. Ide, and J. Contributors, Energy-selective confinement of fusion-born alpha particles during inter-nal relaxations in a tokamak plasma, Nature Communi-cations 13 , 3941 (2022). [6] A. H. Boozer, The tritium burn-fraction in DT fusion (2021), arXiv:2106.01304 [physics.plasm-ph]. [7] A. Kappatou, R. M. McDermott, C. Angioni, et al. , Un-derstanding helium transport: experimental and theoret-ical investigations of low-Z impurity transport at ASDEX Upgrade, Nuclear Fusion 59 , 056014 (2019). [8] M. Goniche, V. Ostuni, C. Bourdelle, et al. , Tungsten behavior in west lower-hybrid-current-drive plasmas, in 
+
+AIP Conference Proceedings , Vol. 2254 (2020) p. 030002. [9] R. M. McDermott, C. Angioni, M. Cavedon, A. Kap-patou, R. Dux, R. Fischer, P. Manas, and the ASDEX Upgrade Team, Validation of low-Z impurity transport theory using boron perturbation experiments at ASDEX Upgrade, Nuclear Fusion 62 , 026006 (2022). [10] P. Manas, A. Kappatou, C. Angioni, R. M. McDermott, and the ASDEX Upgrade Team, Light impurity trans-port in tokamaks: on the impact of neutral beam fast ions, Nuclear Fusion 60 , 056005 (2020). [11] C. Angioni and A. G. Peeters, Direction of impurity pinch and auxiliary heating in tokamak plasmas, Physical Re-view Letters 96 , 095003 (2006). [12] C. Bourdelle, X. Garbet, F. Imbeaux, A. Casati, N. Dubuit, R. Guirlet, and T. Parisot, A new gyrokinetic quasilinear transport model applied to particle trans-port in tokamak plasmas, Physics of Plasmas 14 , 112501 (2007). [13] T. F¨ ul¨ op and H. Nordman, Turbulent and neoclassical impurity transport in tokamak plasmas, Physics of Plas-mas 16 , 032306 (2009). [14] A. Tema Biwole, J. Candy, E. A. Belli, I. Sfiligoi, N. T. Howard, T. Odstrcil, and P. Rodriguez-Fernandez, Asymptotic mass and charge scaling for trace impurity transport in tokamaks, Physics of Plasmas 33 , 093904 (2026). [15] P. Helander and A. Zocco, Quasilinear particle transport from gyrokinetic instabilities in general magnetic geom-etry, Plasma Physics and Controlled Fusion 60 , 084006 (2018). [16] M. Barnes, F. I. Parra, and W. Dorland, Turbulent trans-port and heating of trace heavy ions in hot magnetized plasmas, Physical Review Letters 109 , 185003 (2012). [17] D. I. Palade, Peaking and hollowness of low-Z impurity profiles: an interplay between ITG and TEM induced turbulent transport, Nuclear Fusion 63 , 046007 (2023). [18] N. R. Mandell, W. Dorland, I. Abel, R. Gaur, P. Kim, M. Martin, and T. Qian, GX: a gpu-native gyrokinetic turbulence code for tokamak and stellarator design, Jour-nal of Plasma Physics 90 , 905900402 (2024). [19] P. Maget, P. Manas, J. Frank, T. Nicolas, O. Agullo, and X. Garbet, An analytic model for the collisional trans-port and poloidal asymmetry distribution of impurities in tokamak plasmas, Plasma Physics and Controlled Fu-sion 62 , 105001 (2020). [20] P. Maget, P. Manas, J. Frank, T. Nicolas, O. Agullo, and X. Garbet, Corrigendum: An analytic model for the col-lisional transport and poloidal asymmetry distribution of impurities in tokamak plasmas (2020 plasma phys. con-trol. fusion 62 105001), Plasma Physics and Controlled Fusion 64 , 069501 (2022). [21] D. Fajardo, C. Angioni, P. Maget, and P. Manas, Analyt-ical model for collisional impurity transport in tokamaks at arbitrary collisionality, Plasma Physics and Controlled Fusion 64 , 055017 (2022). [22] J. M. Garc´ ıa-Rega˜ na, M. Barnes, I. Calvo, F. I. Parra, J. Alcus´ on, R. Davies, A. Gonz´ alez-Jerez, A. Moll´ en, E. S´ anchez, J. L. Velasco, and A. Zocco, Turbulent im-purity transport simulations in Wendelstein 7-X plasmas, Journal of Plasma Physics 87 , 855870103 (2021). [23] B. S. Patel, P. Hill, L. Pattinson, M. Giacomin, A. Bokshi, D. Kennedy, H. G. Dudding, J. F. Parisi, T. F. Neiser, A. C. Jayalekshmi, D. Dickinson, and J. Ruiz Ruiz, Pyrokinetics - a python library to standard-ise gyrokinetic analysis, Journal of Open Source Software 
+
+9, 5866 (2024). [24] J. Dominski, R. M. Churchill, A. Sanchez-Villar, and F. I. Parra, DATAMAK, DOE CODE (2026), software Record 62. [25] A. Moll´ en, I. Pusztai, T. F¨ ul¨ op, and S. Moradi, Impurity transport in trapped electron mode driven turbulence, Physics of Plasmas 20 , 032310 (2013). [26] K. Falconer, Fractal Geometry: Mathematical Founda-tions and Applications , 2nd ed. (John Wiley & Sons, 2003). [27] J. Theiler, Estimating the fractal dimension of chaotic time series, The Lincoln Laboratory Journal 3, 63 (1990). 
+
+Appendix A: Plasma parameters 
+
+The baseline parameters of this plasma are Ti/T e ≃
+
+0.618, a/L nD ≃ a/L ne ≃ 1.17, a/L Ti ≃ 2.56, a/L Te ≃
+
+3.99, νD ≃ 0.004 cs/a , and νe ≃ 0.118 cs/a . The small thermal to magnetic pressure ratio β ≃ 0.16%. Self-collisions of trace impurities ( nZ /n e = 10 −5) are neg-ligible. The geometry parameters computed with Py-rokinetics [23] are: r/a ≃ 0.48, R0/a ≃ 5.53, q ≃ 1.88, ˆs ≃ 0.777, shift ≃ − 0.073, κ ≃ 1.14, dκ/dr ≃ 0.039, 
+
+δ ≃ − 0.014, and dδ/dr ≃ 0.23. The numerical parame-ters for the baseline GX simulation are y0 = 20 (binor-mal box length in units of 2 πρ s), nx = 320 (radial grid points), and ny = 144 (binormal grid points). 
+
+Appendix B: Computational tools 
+
+GX-Replay. GX-Replay (GX-R) evolves trace im-purities in turbulent fields previously computed with GX [18]. The main-plasma turbulence is computed once, and we reuse its saved history while varying impurity species, gradients, or the equations of motion for the trace particles. Prescribing the fields does not impose a quasilinear impurity response: gyroaveraged turbulent advection is included unless explicitly removed. Replay-ing the same turbulence enables controlled comparisons between impurity models without changes in the turbu-7lence realization, and reduces the cost of parameter scans. 
+
+Tracer-particle code. For each sampled pair ( θj , μ k), we load 1,024 markers at independent uniform random radial and binormal positions in the periodic perpendicu-lar domain. This full-f tracer representation uses equal, fixed marker weights. We advance each marker with the advecting drift ˙Rp at fixed θj and μk. The source in-tegral along each trajectory gives the marker’s contribu-tion to gZ [Eq. (8)]. Poloidal planes are selected from the uniform GX θ grid. The baseline μ grid is nonuniform, with denser sampling near zero. The spatial-Jacobian-weighted poloidal average is ⟨A⟩θ = P 
+
+> j
+
+Jj Aj / P 
+
+> j
+
+Jj ,where Jj is the spatial Jacobian at θj . The μ grid is used to integrate the response over magnetic mo-ment when evaluating transport coefficients. After gy-rophase integration, the velocity-space measure is d 3v =(2 πB/m Z ) d μ dv∥. At fixed μ, changing from v∥ to ε adds a Jacobian factor 1 /(mZ |v∥|) for each sign of v∥.
+
+Agentic assistance. OpenAI Codex 5.5, 5.6, 6.1 sup-ported the development and debugging of GX-Replay and its postprocessing scripts. Datamak [24] and its Lite skill (see below) supported Codex-based agent work-flows for simulation orchestration and provenance track-ing. Codex-based agents were used to check derivation, grammar, text flow, as well as launch existing scripts. All analysis procedures were defined by the authors, who independently verified the generated code, numerical re-sults, and figures. 
+
+Datamak. After a one-time installation of the open-source Datamak Lite tool [24], the agentic assistant records and organizes the computational work automat-ically as the physicist interacts with it. Figures and re-sults are linked to their simulations, source code, input data, and analysis scripts, including storage and archive locations (Fig. 6). This reduces the uncertainty related to delegating tasks to an agent. Interacting with the agent makes the work traceable and reproducible, helps reduce errors, and keeps the physicist in control of the published results. 
+
+> Appendix C: Quasilinear impurity model
+
+For impurities, the quasilinear model couples a linear impurity response to the main-plasma turbulence. Kap-patou et al. [7] modeled this turbulence with linear modes weighted by a spectrum informed by earlier nonlinear simulations [25]. Here, the turbulence comes directly from a nonlinear electron–deuterium GX simulation. The impurity response remains linear in both cases. This linear impurity response omits turbulent advec-tion, vE ·∇ gZ . In the reduced tungsten model, this omis-sion freezes the characteristics, ˙Rp = 0. Replaying the same nonlinear field history for QL and NL impurity re-sponses isolates the effect of turbulent impurity advec-tion.  
+
+> FIG. 6. Datamak Lite records the connections between com-putational work and research products as the physicist inter-acts with an agent. Conceptual illustration generated with OpenAI ImageGen.
+> Appendix D: Reduced-dynamics tests
+
+Figure 7 compares four electrostatic GX-R responses to the same prescribed nonlinear turbulence in a separate tungsten scan with lower resolution: y0 = 28 .2, nx = 250, and ny = 100. Table II lists the tested equations, with 
+
+hZ = gZ + ( Zef 0Z /T i)ϕ and the negligible collision term omitted.                                                
+
+> TABLE II. Gyrokinetic equations for the four GX-Replay models compared in Fig. 7. Model Evolution equation Full response ∂tgZ+v∥∇∥hZ−μmZ
+> ∇∥B ∂ v∥hZ
+> + ( vd+vE)· ∇ hZ=−vE· ∇ f0Z.
+> No parallel dynamics ∂tgZ+ ( vd+vE)· ∇ hZ=−vE· ∇ f0Z.E×Bonly (FLR) ∂tgZ+vE· ∇ gZ=−vE· ∇ f0Z.E×Bonly (no FLR) ∂tgZ+vE· ∇ gZ=−vE· ∇ f0Z.
+> In the no-FLR case, gyroaveraging is also removed from the particle-flux diagnostic.
+
+Removing parallel dynamics barely changes the curves. Removing magnetic drifts shifts the convection and PF, while a PF minimum persists. Removing all FLR effects makes the PF nearly zero and independent of Larmor radius. Note that the E × B only (FLR) case omits the magnetic-drift source in addition to not including the magnetic drift in the motion of the markers, whereas Eq. (5) retains it through Wd. These tests support the 80.00 0.25 0.50 0.75 1.00 
+
+> Z
+
+/ D
+
+> 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+> D
+
+Remove FLR (a) Diffusion Full response No parallel dynamics 
+
+E × B only (FLR) 
+
+E × B only (no FLR)     
+
+> 0.00 0.25 0.50 0.75 1.00
+> Z
+
+/ D
+
+> 1.50
+> 1.25
+> 1.00
+> 0.75
+> 0.50
+> 0.25
+> 0.00 0.25
+> V
+
+Remove FLR (b) Total convection     
+
+> 0.00 0.25 0.50 0.75 1.00
+> Z
+
+/ D
+
+> 1.5
+> 1.0
+> 0.5
+> 0.0 0.5 1.0 1.5 2.0
+> PF
+
+Only vE, no FLR With FLR: vE
+
+(c) Peaking factor 
+
+FIG. 7. Reduced-dynamics GX-R tests for tungsten: (a) diffusion; (b) total convection; (c) PF. Arrows indicate removal of all FLR effects. Black curves are always underneath the purple ones in this figure. 
+
+reduced tracer model which is compared directly with GX in Fig. 3. 
+
+Appendix E: Finite-scale fractal dimension of tracer trajectories 
+
+We use box counting, a technique from fractal geome-try [26, Secs. 3.1 and 3.2], to probe short-scale structures in particle trajectories. The resulting effective dimension characterizes the complexity of the trajectory over a fi-nite range of resolved scales. This does not imply that the trajectories are fractal. For each marker p, we count the number Np(ϵ) of square boxes of side ϵ that its trajectory crosses. Smaller boxes resolve finer structures. The effective dimension 
+
+df is obtained by fitting the logarithmic count averaged over all particles, 1
+
+M
+
+> M
+
+X
+
+> p=1
+
+ln Np(ϵ) = c − df ln ϵ, (E1) where M is the number of markers. We use the same fit interval, ϵ ≃ ρs–16 ρs in tracer length units at every Larmor radius. A larger df means that the geometric-mean box count grows more rapidly as the box size decreases. Here, df
+
+quantifies the geometric importance of small trajectory loops over the chosen scales. Its value depends on the fit interval, finite sampling, and grid alignment; a noninteger slope alone does not establish fractality [27].

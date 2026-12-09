@@ -1,0 +1,1703 @@
+BOUT++-K: A kinetic–fluid hybrid extension of BOUT++
+Kaixuan Fan1,∗
+, Chang Liu2
+, Xueqiao Xu3
+, Yang Chen4
+, Jian Bao5
+, Yao Zhou1
+,
+Yanlong Li6
+, and Tianyang Xia6
+1Institute of Natural Science, School of Physics and Astronomy, Shanghai Jiao Tong University, Shanghai 200240,
+China
+2School of Physics, Peking University, Beijing 100871, China
+3Lawrence Livermore National Laboratory, Livermore, CA 94551, USA
+4University of Colorado at Boulder, Boulder, Colorado 80309, USA
+5Beijing National Laboratory for Condensed Matter Physics and CAS Key Laboratory of Soft Matter Physics,
+Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China
+6Institute of Plasma Physics, Chinese Academy of Sciences, Hefei 230031, China
+∗Author to whom any correspondence should be addressed.
+E-mail: kxfan@sjtu.edu.cn
+Keywords: energetic particles, hybrid simulation, Alfv´en eigenmodes, BOUT++
+Abstract
+We present BOUT++-K, a hybrid extension of BOUT++ that couples a gyrokinetic
+description of energetic particles to a reduced two-fluid model of the bulk plasma. A δf
+particle-in-cell module advances energetic particles in the evolving electromagnetic fields
+and deposits the parallel and perpendicular energetic particle pressure perturbations on
+the shared field-aligned mesh. The pressure perturbations feed back on the bulk plasma
+via the vorticity equation. Single particle tests reproduce the orbits characteristics of
+passing and trapped particles. Markers are recycled at both radial boundary, resetting
+weight to be zero. We also benchmark linear simulations of reversed-shear Alfv´en
+eigenmodes (RSAEs) using the equilibrium from DIII-D discharge #159243 at 805 ms. For
+toroidal Alfv´en eigenmodes (TAEs), we perform linear simulations using the International
+Tokamak Physics Activity (ITPA) equilibrium. The results for both instabilities agree well
+with those from other codes, supporting the capability of BOUT++-K for Alfv´en
+eigenmode studies and as a baseline for BOUT++ hybrid simulation development.
+1
+Introduction
+Energetic ions produced by neutral-beam injection or fusion reactions can exchange energy
+resonantly with Alfv´en eigenmodes. When this drive exceeds damping, the modes grow and can
+redistribute the fast ions that sustain them [1, 2, 3]. In DIII-D experiments with several
+overlapping Alfv´en eigenmodes, the fast-ion density profiles changed little as the drive increased
+above a critical threshold [4]. The two eigenmode families considered here have distinct spatial
+structures. Reversed-shear Alfv´en eigenmodes (RSAEs) localize near the minimum of the
+safety-factor profile, and their frequencies are sensitive to the value of that minimum [5, 6].
+Toroidicity-induced Alfv´en eigenmodes (TAEs) can form in the gap opened in the shear-Alfv´en
+continuum by toroidal coupling of adjacent poloidal harmonics [7].
+Hybrid kinetic–magnetohydrodynamic (MHD) models describe the bulk plasma as a fluid while
+retaining the kinetic response of energetic ions. This approach is a conventional way to study
+alpha-particle-driven TAEs [8, 9, 10]. In the pressure-coupling formulation, the energetic-ion
+pressure tensor supplies a force on the MHD fluid. M3D-C1-K supports both pressure and current
+coupling [11], while JOREK uses a full-f particle model with anisotropic pressure coupling and has
+been benchmarked on the circular-tokamak TAE [12]. GMEC computes the perturbed
+energetic-ion pressure from δf markers on a field-aligned mesh and has applied this model to both
+TAEs and RSAEs [13, 14].
+BOUT++ provides field-aligned fluid models of tokamak edge plasmas and has been used to
+study peeling–ballooning instabilities and edge-localized mode (ELM) crashes [15, 16, 17]. Its
+test-particle module has also been used to follow impurity-ion orbits in prescribed fields in divertor
+geometry [18]. Fast-ion loss measurements in ASDEX Upgrade revealed a population of beam ions
+that gained tens of keV during ELMs [19]. Nonlinear hybrid simulations with MEGA found that
+resonant energy and momentum exchange with edge fast ions could in turn alter the ELM
+1
+arXiv:2612.10417v1  [physics.plasm-ph]  7 Dec 2026
+
+
+amplitude and crash timing [20]. These results motivate incorporating energetic-ion feedback into
+the BOUT++ fluid models.
+In this work, we introduce BOUT++-K, a kinetic–fluid extension of BOUT++ that evolves a
+selected ion population kinetically. Here we apply it to energetic ions. Gyrokinetic markers sample
+the electromagnetic fields on the BOUT++ field-aligned mesh. Their δf weights supply the
+parallel and perpendicular pressure perturbations on the same mesh, and these moments enter the
+reduced-MHD vorticity equation. Single-particle orbits and marker recycling are tested first. After
+that we assess the coupled model against two published linear benchmarks. For the RSAEs in
+DIII-D discharge #159243 at 805 ms, a multi-code comparison found closer agreement in the real
+frequencies than in the growth rates of the dominant modes [21]. Landau-fluid calculations with
+MAS also examined the structure and damping of the n = 4 RSAE in this equilibrium [22]. We use
+the DIII-D case to test radial localization and the variation of frequency and growth rate with
+toroidal mode number. The circular-tokamak n = 6 TAE benchmark provides a complementary test
+of poloidal harmonic coupling and of the dependence of frequency and growth rate on energetic-ion
+temperature [23, 11]. We also examine the sensitivity of the TAE growth rate to hyper-resistivity.
+The paper is organized as follows. We first introduce the reduced-MHD equations and kinetic
+pressure coupling in Section 2. The energetic-ion gyrokinetic model, including the
+distribution-function evolution and pressure moments, is described in Section 3. Single-particle
+orbit and marker-recycling tests are presented in Section 4. The coupled model is then
+benchmarked against published RSAE calculations for a DIII-D equilibrium in Section 5. Section 6
+extends the comparison to a TAE benchmark, examining the dependence on EP temperature and
+the sensitivity to hyper-resistivity. The main findings and directions for further development are
+summarized in Section 7. Supporting details on normalization, field-aligned coordinates and
+numerical implementation are provided in Appendices A, B and C, respectively.
+2
+Background plasma fluid model with kinetic particle pressure coupling
+A hybrid-simulation scheme is used in BOUT++-K. The background plasma is described by
+reduced two-fluid equations for the magnetic flux ψ, vorticity U, and thermal pressure P of the
+bulk plamsa. The energetic-particle contribution enters through a pressure-coupling source. The
+control equations for simulation are
+∂
+∂tψ = −1
+B0
+∇∥ϕ −η
+B0
+j∥+ ηH
+B0
+∇2
+⊥j∥,
+(1)
+∂
+∂tU = B2
+0∇∥
+ J∥
+B0
+
++ 2b × κ · ∇P + SEP + ν∥∇2
+∥U + ν⊥∇2
+⊥U,
+(2)
+∂
+∂tP = −VE · ∇P −2βc
+B b × κ · ∇ϕ.
+(3)
+U = mini
+B
+
+∇2
+⊥ϕ + 1
+ni
+∇⊥ni · ∇⊥ϕ +
+1
+Zeni
+∇2
+⊥δPi
+
+,
+(4)
+J∥= J∥0 + j∥,
+j∥= −1
+µ0
+∇2
+⊥(B0ψ)
+(5)
+where ni is the background ion density, P = P0 + δP is the total pressure with P0 and δP to be the
+equilibrium and perturbed background pressure, J∥0 is the equilibrium current, B0 is the
+equilibrium magnetic field, and ψ = A∥/B0. δPi is perturbed ion pressure of background plasma
+and contributes to a diamagnetic term in the vorticity which induces two-fluid effect. A∥denotes
+the the parallel component of the perturbed magnetic vector potential and perpendicular
+component is neglected. The coefficient βc is
+βc =
+γGKP
+1 + γGKP0/(2B2
+0),
+(6)
+which is corresponding to the high-β reduced MHD compressibility closure [24]. Here γGK is the
+gyrokinetic specific heat ratio [25]. The gyrokinetic specific heat ratio is defined as,
+γGK = Pe0 + 1.75Pi0
+Pe0 + Pi0
+,
+(7)
+where Pe0 = ne0Te0 and Pi0 = ni0Ti0 are electron and ion pressure respectively. Thus βc ≃γGKP
+when P0/(2B2
+0) ≪1. Therefore, in the low-β limit the compressibility term in Eq. (3) is the reduced
+2
+
+
+representation of −γP∇· VE. VE denotes the E × B drift velocity, VE = −∇ϕ × B/B2. A constant
+adiabatic heat ratio γ = 5/3 is also available in the code. However, the equilibrium mean flow by
+equilibrium electrostatic potential Φ0 and that by external electric field [26] are not included here.
+The energetic particle contribution is involved by pressure coupling which is a source term SEP
+in vorticity equation[13],
+SEP = 2b × κ · ∇
+δPEP∥+ δPEP⊥
+2
+
+,
+(8)
+where δPEP∥and δPEP⊥are the perturbed parallel and perpendicular pressure deposited by
+energetic particles.
+The equilibrium torsion is not obtained by directly differencing b near the magnetic axis. It is
+reconstructed from the equilibrium current,
+τ = b · ∇× b = µ0J∥0
+B0
+,
+(9)
+and
+∇× b = (b × κ)⊥+ τb.
+(10)
+The interpolated b is renormalised in the local metric, and the small discrete parallel component of
+b × κ is projected out before Eq. (10) is formed.
+The parallel unit vector and curvature are
+b = B0
+B0
+,
+κ = b · ∇b.
+(11)
+The perturbation of magnetic field is calculated by
+δB = ∇× (A∥b) = ∇A∥× b + A∥∇× b
+= ∇A∥× b + A∥
+
+b × κ + µ0J∥0
+B0
+b
+
+.
+(12)
+The parallel gradient is denoted by
+∇∥= (b + δB/B0) · ∇.
+(13)
+In comparison with the previous BOUT++ simulation models [16, 27], the second and third terms
+on the RHS of Eq.(12) are additional. Therefore, the parallel magnetic perturbation is also
+partially included. The perpendicular and parallel magnetic perturbation are
+δB⊥= ∇A∥× b + A∥(b × κ),
+(14)
+δB∥= B1∥b = A∥τb.
+(15)
+3
+Energetic-particle gyrokinetic model
+3.1
+Magnetic geometry and gyrocenter characteristics
+The energetic particles have mass mEP and charge qEP. The magnetic perturbation and
+equilibrium geometry are those introduced in Section 2. The parallel component associated with
+A∥b is a consequence of that geometry rather than an independently evolved compressional
+magnetic-field variable.
+The electric field is
+E1 = −∇ϕ −∂A∥
+∂t b.
+(16)
+In the fluid-consistent parallel-electric-field treatment, the parallel electrostatic term uses the same
+discrete parallel derivative as the fluid induction equation. The inductive term is obtained from
+that equation at the same field state. This matching cancels the ideal contributions to E∥at the
+discrete-operator level and retains the non-ideal contributions, including resistivity and
+hyper-resistivity.
+Finite Larmor Radius (FLR) effects are represented by averages of the perturbation fields
+around a local Larmor ring. Let E = ⟨E1⟩ρL and
+B∗=
+ B0 + ⟨B1∥⟩ρL
+
+b + P⊥⟨δB⊥⟩ρL + mEPv∥
+qEP
+∇× b,
+(17)
+3
+
+
+where P⊥= I −bb projects the gathered perturbation onto the plane perpendicular to the
+gyrocenter field direction. mEP and qEP are the energetic-ion mass and charge. Its parallel
+projection is
+B∗
+∥= b · B∗= B0 + ⟨B1∥⟩ρL + mEPv∥
+qEP
+τ.
+(18)
+In the gyrokinetic equations, the magnetic-moment force is
+Gµ = ∇B0 + ⟨∇B1∥⟩ρL/
+√
+2.
+(19)
+The equilibrium quantities in Eqs. (17)–(19) are evaluated at the gyrocenter. The separate ρL/
+√
+2
+average represents the magnetic-moment response [28].
+Energetic ions are described by a gyrokinetic model in the five-dimensional phase space
+(X, v∥, µ), where X is the gyrocenter position, v∥is the parallel velocity, and µ is the magnetic
+moment. The gyrocenter characteristics are
+˙X ≡d
+dtX = 1
+B∗
+∥
+
+v∥B∗−b ×
+
+E −
+µ
+qEP
+Gµ
+
+,
+(20)
+˙v∥≡d
+dtv∥=
+B∗
+mEPB∗
+∥
+·
+ qEPE −µGµ
+
+,
+˙µ ≡d
+dtµ = 0.
+(21)
+The magnetic moment labels perpendicular velocity in the equilibrium-field representation,
+µ = mEPv2
+⊥
+2B0
+.
+(22)
+Setting the perturbation fields to zero gives the equilibrium characteristics,
+B∗
+0 = B0 + mEPv∥
+qEP
+∇× b,
+B∗
+∥0 = b · B∗
+0,
+(23)
+Therefore, for the unperturbed orbit particles, motion is determined by
+d
+dtX0 = v∥B∗
+0 + (µ/qEP)b × ∇B0
+B∗
+∥0
+,
+(24)
+d
+dtv∥0 = −
+µB∗
+0
+mEPB∗
+∥0
+· ∇B0.
+(25)
+The full and equilibrium characteristics are evaluated at the same marker state to form the
+perturbation operator used below.
+3.2
+Reference distribution and δf weights
+The particle distribution is decomposed as f = f0 + δf and the weight is defined as
+w = δf
+f = 1 −f0
+f .
+(26)
+For collisionless evolution, Df/Dt = 0, where
+D
+Dt = ∂
+∂t + ˙X · ∇+ ˙v∥
+∂
+∂v∥
+.
+(27)
+Differentiating Eq. (26) gives
+dw
+dt = −1
+f
+Df0
+Dt = −(1 −w)D ln f0
+Dt
+.
+(28)
+The factor (1 −w) follows from the total-distribution denominator. It is retained in the nonlinear
+formulation [11].
+The prescribed reference distribution is an isotropic local Maxwellian,
+f0(X, v∥, µ) = n0(X)
+
+mEP
+2πT0(X)
+3/2
+exp
+
+−
+H0
+T0(X)
+
+,
+H0 =
+mEPv2
+∥
+2
++ µB0
+(29)
+4
+
+
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+R[m]
+-0.75
+-0.50
+-0.25
+0.00
+0.25
+0.50
+0.75
+Z[m]
+(a)
+Endpoints
+Passing particle
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+R[m]
+-0.75
+-0.50
+-0.25
+0.00
+0.25
+0.50
+0.75
+(b)
+Endpoints
+Trapped particle
+0
+50
+100
+150
+200
+250
+302
+t/τA
+Start
+End
+Figure 1. Single-particle trajectories in the DIII-D equilibrium. (a) Passing orbit with bv∥= 0.05 and bµ = 0.001. (b)
+Trapped orbit with bv∥= 0.05 and bµ = 0.01. Open circles and filled squares mark the initial and final positions,
+respectively. Trajectory colour indicates t/τA, and the grey curves show the radial boundaries of the computational
+domain.
+Here n0 and T0 are the reference energetic particle density and temperature. A prescribed number
+of markers is loaded per retained physical cell; the density profile is represented by their sampling
+weights. We prescribe a time-independent local Maxwellian f0. Finite-width equilibrium orbits can
+sample its radial gradients, giving L0f0̸ = 0 even when ∂tf0 = 0. In the weight evolution, we omit
+this equilibrium-orbit contribution and retain the weight source −δL ln f0 driven by the perturbed
+fields. Therefore, rewrite D/Dt = ∂/∂t + δL for local Maxwellian initial distribution, with
+δL = δ ˙X · ∇+ δ ˙v∥
+∂
+∂v∥
+,
+(30)
+where,
+δ ˙X = ˙X −˙X0,
+δ ˙v∥= ˙v∥−˙v∥0.
+(31)
+The differences in Eq. (31) are between characteristics at one phase-space position, not between
+two independently integrated trajectories. Under the stationary-reference approximation,
+∂f0/∂t = 0, the weight equation becomes
+dw
+dt = −(1 −w) δL ln f0,
+(32)
+with
+δL ln f0 = δ ˙X ·
+
+∇ln n0 +
+H0
+T0
+−3
+2
+
+∇ln T0 −µ
+T0
+∇B0
+
+−mEPv∥
+T0
+δ ˙v∥.
+Spatial derivatives are taken at fixed v∥and µ. A local Maxwellian with radial gradients is generally
+not stationary along finite-width equilibrium orbits. Equation (32) adopts the stationary-reference
+approximation by retaining the perturbation-induced source and omitting ∂ln f0/∂t; Eq. (28) gives
+the corresponding expression without that approximation. The resulting marker weights are used
+to evaluate the energetic-particle pressure moments, as described in the next subsection.
+3.3
+FLR averaging and pressure deposition
+Let g denote the marker sampling distribution, defined with respect to the same phase-space
+measure as f, including the gyrocenter Jacobian. For a marker at Zp = (Xp, v∥p, µp), the total
+5
+
+
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+R[m]
+-0.75
+-0.50
+-0.25
+0.00
+0.25
+0.50
+0.75
+Z[m]
+(a)
+Inner-boundary recycling
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+R[m]
+-0.75
+-0.50
+-0.25
+0.00
+0.25
+0.50
+0.75
+(b)
+Outer-boundary recycling
+0
+50
+100
+150
+200
+250
+300
+360
+t/τA
+Start
+End
+Recycling map
+Figure 2. Representative trajectories with symmetry-based recycling at (a) the inner and (b) the outer radial
+boundary. Open circles and filled squares denote initial and final positions, respectively, and colour indicates t/τA.
+The grey curves delimit the radial domain. The jump in poloidal position is the map in Eq. (44), which preserves the
+physical toroidal angle.
+sampling weight Fp and the perturbation weight δWp are
+Fp = f
+g
+
+Zp
+,
+δWp = δf
+g
+
+Zp
+= Fpwp.
+(33)
+The normalization of g accounts for the finite number of markers used to sample the distribution.
+At loading (t = 0), we set wp = 0 for every marker, so that f = f0 at each sampled phase-space
+point. The total sampling weight assigned to marker p at that time is
+W0p ≡f0(Zp(t))
+g(Zp(t), t)
+
+t=0
+.
+During collisionless, source-free evolution, f and g are transported along the same gyrocenter
+characteristics. Their ratio therefore retains its loading value, Fp = W0p, and the weight entering
+the perturbed pressure moments is δWp(t) = W0pwp(t).
+To include finite-Larmor-radius effects in the pressure deposition, we average the deposition
+shape function over the Larmor ring of each marker. The physical Larmor radius is
+ρL =
+√2mEPµB0
+|qEP|B0
+.
+(34)
+A local perpendicular frame is constructed from a radial seed s = ∇x/√gxx,
+e1 = s −(s · b)b
+|s −(s · b)b|,
+e2 = b × e1,
+(35)
+where x is the radial coordinate in the BOUT++ field-aligned coordinate system. The coordinate
+is described in details in Appendix B. For Ngyro equally spaced gyro-angles,
+Xℓ= X + ρL(cos αℓe1 + sin αℓe2),
+αℓ=
+2πℓ
+Ngyro
+,
+(36)
+and the average of a field Q is
+⟨Q⟩ρL =
+1
+Nvalid
+X
+ℓ∈V
+Q(Xℓ).
+(37)
+6
+
+
+To account for the finite Larmor radius, we sample the perturbed fields at 4 equally spaced
+gyrophases on the Larmor ring, Ngyro = 4. In the zero-Larmor-radius (ZLR) limit, the gyroaverage
+reduces to the local field value, ⟨Q⟩ρL=0 = Q(X).
+The parallel and perpendicular EP pressure moments specify the gyrotropic pressure tensor
+relative to the equilibrium field direction b,
+δPEP = δPEP⊥I + (δPEP∥−δPEP⊥)bb.
+(38)
+BOUT++-K deposits the parallel and perpendicular moments separately on the fluid mesh. In the
+reduced-MHD closure of Eq. (8), their arithmetic mean, (δPEP∥+ δPEP⊥)/2, enters the curvature
+source in the vorticity equation. For an isotropic perturbation, δPEP∥= δPEP⊥, the EP source has
+the same form as the thermal-pressure curvature term. The two moments are obtained from δf as
+δPEP∥(X, t) =
+Z
+mEPv2
+∥δf d3v,
+(39a)
+δPEP⊥(X, t) =
+Z
+µB0 δf d3v = 1
+2
+Z
+mEPv2
+⊥δf d3v.
+(39b)
+The discrete moments use δWp = Fpwp,
+δPEP∥,i = 1
+Vi
+X
+p
+Fpwp mEPv2
+∥p Sip,
+(40a)
+δPEP⊥,i = 1
+Vi
+X
+p
+Fpwp µpB0(Xp) Sip,
+(40b)
+where Vi = |Ji∆xi∆yi∆zi| is the physical mesh volume. These equations use dimensional
+quantities. Let Si(X) be the cloud-in-cell (CIC) weight for depositing at mesh point i from
+position X. In the zero-Larmor-radius limit, Sip = Si(Xp), where Xp is the gyrocenter position.
+With finite-Larmor-radius averaging,
+Sip =
+1
+Nvalid,p
+X
+ℓ∈Vp
+Si(Xpℓ),
+(41)
+where Xpℓis the position of quadrature point ℓon the Larmor ring of marker p, and Nvalid,p is the
+number of valid ring points in Vp. For the four-point quadrature with all points inside the radial
+domain, each point contributes with weight 1/4.
+If no ring point lies inside the radial domain, deposition falls back to the gyrocenter. The
+normalized shapes satisfy P
+i Sip = 1, giving, for example,
+X
+i
+ViδPEP∥,i =
+X
+p
+Fpwp mEPv2
+∥p.
+(42)
+Partition of unity therefore preserves each marker’s contribution to the volume-integrated pressure
+moments during deposition.
+The perpendicular moment in Eq. (40) uses B0 at the gyrocenter. It retains the µB0δf
+contribution and does not add separate µB1∥f0 or µB1∥δf terms. This reduced pressure closure is
+specified independently of the nonlinear factor in the weight equation and of the magnetic
+perturbations retained in the orbit equations.
+4
+Single-particle tests
+4.1
+Passing and trapped orbits
+Single-particle calculations first examine the orbit response independently of the fluid–kinetic
+feedback. Markers are advanced in the equilibrium magnetic field reconstructed for DIII-D
+discharge #159243 at 805 ms, an equilibrium used in previous Alfv´en-eigenmode studies [22]. The
+same equilibrium is used for marker recycling tests and RSAE simulations below.
+Fig. 1 compares two trajectories initialized with the same normalized parallel velocity,
+bv∥= 0.05, and different magnetic moments. For bµ = 0.001, the particle circulates poloidally and v∥
+retains its sign. For bµ = 0.01, the particle reverses its parallel motion at the mirror points and
+traces a banana orbit in the (R, Z) plane. This transition is consistent with conservation of the
+equilibrium energy, H0 = mEPv2
+∥/2 + µB0. At fixed initial v∥, a larger magnetic moment reduces
+the increase in B0 required for reflection. For the two cases, the particles start from the same
+7
+
+
+1.0
+1.5
+2.0
+0.8
+0.6
+0.4
+0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+Z[m]
+, n=3
+(a)
+0.2
+0.4
+0.6
+0.8
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+m=6
+m=7
+m=8
+m=9
+m=10
+m=11
+m=12
+m=13
+m=14
+m=15
+m=16
+m=17
+m=18
+m=19
+m=20
+qmin
+(e)
+1.0
+1.5
+2.0
+0.8
+0.6
+0.4
+0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+Z[m]
+, n=4
+(b)
+0.2
+0.4
+0.6
+0.8
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+m=6
+m=7
+m=8
+m=9
+m=10
+m=11
+m=12
+m=13
+m=14
+m=15
+m=16
+m=17
+m=18
+m=19
+m=20
+qmin
+(f)
+1.0
+1.5
+2.0
+0.8
+0.6
+0.4
+0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+Z[m]
+, n=5
+(c)
+0.2
+0.4
+0.6
+0.8
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+m=6
+m=7
+m=8
+m=9
+m=10
+m=11
+m=12
+m=13
+m=14
+m=15
+m=16
+m=17
+m=18
+m=19
+m=20
+qmin
+(g)
+1.0
+1.5
+2.0
+R[m]
+0.8
+0.6
+0.4
+0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+Z[m]
+, n=6
+(d)
+0.2
+0.4
+0.6
+0.8
+t
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+m=6
+m=7
+m=8
+m=9
+m=10
+m=11
+m=12
+m=13
+m=14
+m=15
+m=16
+m=17
+m=18
+m=19
+m=20
+qmin
+(h)
+1.0
+0.5
+0.0
+0.5
+1.0
+1.0
+0.5
+0.0
+0.5
+1.0
+1.0
+0.5
+0.0
+0.5
+1.0
+1.0
+0.5
+0.0
+0.5
+1.0
+Figure 3. RSAE mode structures for n = 3, 4, 5, and 6, from top to bottom. The left column shows the perturbed
+electrostatic potential in the poloidal plane. The right column shows radial envelopes of the poloidal harmonics
+which are normalized to the largest amplitude of perturbation. Vertical dashed lines indicate the position of the
+minimum safety factor.
+8
+
+
+40
+60
+80
+100
+f [kHz]
+3
+4
+5
+6
+toroidal mode number
+0
+1
+2
+3
+4
+5
+[104 s 1]
+RSAE linear dispersion
+EUTERPE
+GEM
+GTC
+GYRO
+ORB5
+FAR3D
+MEGA
+NOVA
+M3D-C1
+BOUT++
+Figure 4. RSAE mode frequency and linear growth rate as functions of toroidal mode number. BOUT++ results
+are compared with the published calculations. Reference calculations are reproduced from Ref. [11] and identified in
+the legends.
+location. In the thin-orbit approximation, the passing–trapped boundary is obtained by setting
+v∥= 0 at the maximum field strength on the launch flux surface. The critical magnetic moment for
+passing and trapped particles is
+µc =
+mEPv2
+∥
+2(Bmax −Binit),
+(43)
+where Binit is the magnetic field strength at initial location and Bmax is the maximum magnetic
+field strength at the launch magnetic flux surface. With a normalized parallel velocity 0.05, the
+critical normalized magnetic moment is ˆµc = 0.00617 at this start location. Therefore, the orbit
+behaviors of the two particles with different initial magnetic moment but same parallel velocity are
+correct in the simulations.
+4.2
+Symmetry-based marker recycling
+For approximately up–down-symmetric equilibria like tokamak, a symmetry-based boundary option
+recycles markers that reach either global radial boundary. In physical flux coordinates, the map is
+(ψp, θ, φ, v∥, µ, F, w) −→(ψp, −θ, φ, v∥, µ, F, 0),
+(44)
+where ψp is the poloidal magnetic flux, θ and φ are the poloidal and physical toroidal angles, and
+F is the marker’s total-distribution sampling weight. The map is applied to the last accepted
+in-domain state; the rejected trial state identifies the inner or outer exit. The physical toroidal
+angle is preserved through the shifted-coordinate transformation. Neither v∥nor µ is changed, and
+resetting w removes the perturbation contribution δW = Fw without altering F.
+Fig. 2 shows trajectories with inner- and outer-boundary recycling events. After the map, the
+same marker continues through the remaining integration interval, without creating an additional
+marker. This procedure provides a numerical boundary treatment for the stated symmetry
+assumption. It represents neither material-wall interactions nor a physical particle source. The
+simulations in this article use symmetry-based marker recycling as the default treatment at both
+radial boundaries. An optional absorbing boundary condition that permanently removes markers
+that cross either boundary is also available in the code.
+5
+Linear RSAE simulations and benchmarks
+Linear RSAE calculations use the DIII-D equilibrium introduced in Section 4. The linear weight
+equation is
+dw
+dt = −δL ln f0,
+(45)
+9
+
+
+9.5
+10.0
+10.5
+R [m]
+−1.0
+−0.5
+0.0
+0.5
+1.0
+Z [m]
+(a)
+ϕ
+−1.0
+−0.8
+−0.6
+−0.4
+−0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+0.2
+0.4
+0.6
+0.8
+1.0
+√ψt
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(b)
+ϕm, n = 6
+m = 8
+m = 9
+m = 10
+m = 11
+m = 12
+m = 13
+Figure 5. Structure of the n = 6 TAE at TEP = 400 keV in the ZLR calculation. (a) Perturbed electrostatic
+potential ϕ in the poloidal plane. (b) Radial envelopes of the poloidal harmonics, showing the dominant components
+m = 10 and m = 11.
+with the deposited marker contribution δWk = Fkwk. The definition of the relative weight is
+unchanged. The mesh resolution is Nx × Ny × Nz = 516 × 64 × 16, with 10 markers per retained
+physical cell. EP FLR effect is included using 4-point gyroaveraging. Background-ion FLR and
+gyroviscous [29, 30] corrections are omitted. Dirichlet boundary conditions are imposed on U, δP,
+ψ, and ϕ at the radial boundaries. Normalized resistivity ˆη is uniform at 10−10, and normalized
+hyper-resistivity ˆηH is uniform at 1.0 × 10−14. The poloidal boundaries use the twist-shift
+condition, and the toroidal direction is periodic. Each calculation starts from a single harmonic of
+ψ in z, with a Gaussian envelope in the x and y coordinates.
+Fig. 3 shows the electrostatic potential structures for n = 3–6. The dominant poloidal harmonics
+are m = 9, 12, 15, and 18, respectively, and their radial envelopes are localized near the minimum of
+the q profile. This localization and the corresponding harmonic sequence are characteristic of the
+RSAEs in the reversed-shear equilibrium. Fig. 4 compares the BOUT++ predictions for the RSAE
+frequency and linear growth rate with published results. The frequency increases with toroidal
+mode number from n = 3 to n = 6 and lies within the range of published values at each n. The
+BOUT++ growth rate peaks at n = 5 and decreases at n = 6 due to FLR effect.
+6
+Linear TAE simulations
+6.1
+Benchmark configuration and temperature dependence
+We also performed n = 6 TAE simulations using the ITPA configuration [23, 11], with
+q(ψt) = 1.71 + 0.16ψt.
+(46)
+The background ions are hydrogen, with spatially uniform density ni = 2 × 1019 m−3 and
+temperatures Ti = Te = 1 keV. Thus, the background thermal-pressure gradient does not support
+an instability drive. The EPs are deuterium, with density profile
+nEP(ψt) = nref 0.521298 exp
+
+−0.6664 tanh
+√ψt −0.49123
+0.198739
+
+,
+(47)
+where nref = 1.4431 × 1017 m−3 and ψt is the normalized toroidal magnetic flux. The EP
+temperature TEP is uniform in space and is varied from 200 keV to 800 keV while the density profile
+is held fixed. Consequently, the scan changes both the resonant particle speeds and the
+energetic-ion pressure. The nominal mesh resolution is Nx × Ny × Nz = 516 × 64 × 16, with five
+markers per retained physical cell. Boundary conditions and resistivity and are the same as in the
+RSAE calculations. Normalized hyper-resistivity is ˆηH = 5 × 10−14. All BOUT++ TAE results
+reported here use the ZLR limit: the fields and pressure moments are evaluated at the gyrocenter,
+without a finite-radius gyro-average. Magnetic drifts and finite orbit excursions remain in the
+gyrocenter characteristics.
+10
+
+
+0
+200
+400
+600
+800
+TEP / keV
+0
+10
+20
+30
+40
+50
+60
+γ / (103 s−1)
+(a)
+GYGLES (ZLR)
+AE3D-K (ZLR)
+NOVA-K (ZLR)
+HMGC (ZLR)
+MEGA (ZLR)
+CKA-EUTERPE (ZLR)
+VENUS (ZLR)
+ORB5 (ZLR)
+M3D-C1 (ZLR)
+BOUT++ (ZLR)
+0
+200
+400
+600
+800
+TEP / keV
+3.6
+3.7
+3.8
+3.9
+4.0
+4.1
+4.2
+4.3
+4.4
+4.5
+ω /(105 rad s−1)
+(b)
+LIGKA (gk)
+GYGLES
+ORB5 (FLR, dashed: ZLR)
+HMGC
+MEGA
+M3D-C1 (FLR, dashed: ZLR)
+BOUT++(ZLR)
+Figure 6. Dependence of (a) the linear growth rate and (b) the mode frequency of the n = 6 TAE on EP
+temperature. Black stars are the BOUT++ ZLR results. Reference calculations are reproduced from Ref. [11].
+The poloidal structure of ϕ for TEP = 400 keV is shown in Fig. 5(a). At √ψt = 0.5, For this
+equilibrium, the safety factor q is around 1.75. Here exist a TAE gap for m = 10, 11 and n = 6
+shear-Alfv´en continuum branches [13]. As shown in Fig. 5(b), BOUT++ simulation shows the
+consistent result with theoretical analysis that the dominant poloidal modes are m = 10 and
+m = 11. The temperature dependence of the growth rate and mode frequency is compared with the
+reference calculations in Fig. 6. Over the range 200–800 keV, the TAE frequency increases with
+energetic-ion temperature and closely follows the M3D-C1-K ZLR result. Both codes predict a
+maximum growth rate near 500 keV, although BOUT++-K gives lower growth rates. The black
+stars denote the BOUT++-K results, and the comparison series are taken from Ref. [11]. These
+results support the ability of BOUT++-K to capture the linear TAE response to energetic ions.
+The following subsection examines the sensitivity of the growth rate to hyper-resistivity.
+6.2
+Sensitivity to hyper-resistivity
+In the simulations, we found that hyper-resistivity smooths fine-scale structures and changes the
+linear growth rate. Hyper-resistivity is illustrated as electron anomalous viscosity and plays an
+important role in ELM profile relaxation [16] and magnetic reconnection [31]. For the n = 6 TAE
+at an EP temperature of 400 keV, we scan the normalized hyper-resistivity bηH from 10−15 to
+2 × 10−13 while holding all other inputs fixed. In locally uniform geometry, the hyper-resistive term
+in Eq. (1) damps magnetic perturbations at a rate proportional to ηHk4
+⊥, acting most strongly at
+short perpendicular wavelengths.
+Fig. 7(a) shows that the linear growth rate rises from approximately 2.4 × 104 s−1 at
+bηH = 10−15 to 3.75 × 104 s−1 at 10−13 and changes little with further increases over the range
+shown. The normalized current profiles reveal how the radial structure changes over the same scan.
+At the inner midplane indicated by Fig. 7(b), the profile at 10−15 has several closely spaced peaks.
+At 5 × 10−14 and 10−13, these give way to a smooth main peak near √ψt = 0.5. At the outer
+midplane shown in Fig. 7(c), a peak near √ψt = 0.5 persists at all three coefficients, while the peak
+near 0.44 becomes more prominent relative to it.
+The increase in TAE growth rate accompanies smoother current profiles at both midplanes.
+Finite-marker sampling introduces noise into the deposited EP pressure, which couples to the
+electromagnetic fields through the fluid equations. Hyper-resistive damping of short-wavelength
+magnetic perturbations may reduce the influence of this noise on the computed mode. GMEC also
+employs numerical smoothing to control PIC noise, applying perpendicular diffusion to the EP
+pressure perturbation that enters the vorticity equation [13]. In BOUT++-K, hyper-resistivity also
+modifies the inductive parallel electric field acting on the energetic ions through ∂A∥/∂t in
+Eq. (16). The plateau indicates weak growth-rate sensitivity to bηH over this interval at the mesh
+resolution and marker number used here.
+7
+Conclusions
+BOUT++-K couples energetic-ion gyrocenter motion to reduced-MHD fields on the field-aligned
+mesh of BOUT++. The fields drive the marker-based δf response, and the parallel and
+perpendicular EP pressure moments feed back on the fluid vorticity. Single-particle tests in the
+11
+
+
+10−15
+10−14
+10−13̂
+ηH
+25.0
+27.5
+30.0
+32.5
+35.0
+37.5
+γ/103 s−1
+(a)
+Tf = 400keV
+0.3
+0.4
+0.5
+0.6
+√ψt
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+RMS(j ∥) / Max(j ∥)
+(b) IMP̂
+ηH = 10−13̂
+ηH = 5 × 10−14̂
+ηH = 10−15
+0.3
+0.4
+0.5
+0.6
+0.7
+√ψt
+(c) OMP
+Figure 7. Hyper-resistivity scan for the n = 6 TAE at an EP temperature of 400 keV without FLR effect. (a)
+Linear growth rate γ versus the normalized hyper-resistive coefficient bηH. (b,c) Normalized root-mean-square profiles
+of the perturbed parallel current at the inner (IMP) and outer (OMP) midplanes, versus √ψt. The black
+dash-dotted, red dotted and green solid curves correspond to bηH = 10−13, 5 × 10−14 and 10−15, respectively.
+DIII-D equilibrium recover passing and magnetically trapped orbits. Boundary tests demonstrate
+marker recycling at both radial boundaries.
+Two benchmarks test the coupled response. In the DIII-D discharge #159243 equilibrium, the
+RSAEs for n = 3–6 localize near the minimum of the safety factor, and their frequencies increase
+with n within the range of published values. In the circular-equilibrium n = 6 TAE case,
+BOUT++-K resolves the coupled m = 10 and m = 11 harmonics. Its frequency closely follows the
+M3D-C1-K ZLR result over 200–800 keV, and both codes predict a linear growth rate maximum
+near 500 keV, but BOUT++-K gives lower growth rates. The reliance on hyper-resistivity is
+illustrated. Together, the benchmarks support the use of BOUT++-K to predict linear mode
+structure, frequency and trends in EP-driven growth in these equilibria.
+We plan to extend the particle domain across the separatrix into the scrape-off layer (SOL) and
+to develop a full-f formulation that evolves the entire particle distribution in the presence of
+sources and losses along open field lines. For long orbit integrations, we will assess Boris-type
+pushers for full-orbit motion and symplectic integrators for the gyrocenter equations by measuring
+drift in energy and canonical toroidal momentum in a static, axisymmetric equilibrium. GPU
+acceleration of particle pushing, field gathering and pressure deposition will target the cost of
+simulations with larger marker populations.
+Coupling the EP model to existing BOUT++ models of edge-localized modes (ELMs) would
+allow us to determine how EP affects peeling–ballooning stability in the pedestal. Building on the
+BOUT++ fluid studies of impurity effects on peeling–ballooning modes [32], we plan to treat
+impurity ions as a gyrokinetic species. This extension would allow us to investigate how impurity
+orbits affect ELM stability, how edge turbulence transports impurities and how the impurity
+response modifies the fluctuations that drive that transport.
+Acknowledgments
+We thank Haotian Chen and Meng Chit Ho, Shiyang Liu, Guoyong Fu, Zeyu Li and Yumeng Chen
+for useful discussions. We are grateful to the BOUT++ development team. This research is
+supported by the National MCF R&D Program under Grant Number 2024YFE03230400. The
+numerical calculations were performed on the Siyuan High Performance Computing Cluster at
+Shanghai Jiao Tong University.
+A
+Normalization and dimensional quantities
+The reference scales are
+VA =
+¯B
+√µ0mi¯n,
+τA =
+¯L
+VA
+,
+(48)
+where mi is the background-ion mass. Pressure is normalized as
+bP = 2µ0P
+¯B2 .
+(49)
+The principal normalizations are listed in Table 1. ¯B is the constant reference field.
+12
+
+
+Table 1. Normalization conventions. Temperatures are expressed in energy units.
+Quantity
+Dimensionless form
+Position and time
+c
+X = X/¯L,
+bt = t/τA
+Magnetic field
+bB = B/ ¯B
+Electrostatic potential
+bϕ = ϕ/( ¯BVA ¯L)
+Parallel vector potential
+bA∥= A∥/( ¯B ¯L)
+Thermal and EP pressure
+bP = 2µ0P/ ¯B2
+EP parallel velocity
+bv∥= v∥/VA
+EP magnetic moment
+bµ = µ ¯B/(mEPV 2
+A)
+EP temperature
+bTEP = TEP/(mEPV 2
+A)
+EP density in moment normalization
+bnEP = 2mEPnEP/(mi¯n)
+Resistivity
+bη = η/(µ0VA ¯L)
+Hyper-resistivity
+bηH = ηH/(µ0VA ¯L3)
+Viscosity
+bν = ν/(VA ¯L)
+Larmor radius
+bρL = ρL/¯L
+The EP energy is normalized to mEPV 2
+A,
+bH0 =
+H0
+mEPV 2
+A
+=
+bv2
+∥
+2 + bµ bB0.
+(50)
+Thus the input values for a single particle specify bv∥and bµ, rather than dimensional velocity or
+magnetic moment. The EP density convention ensures
+bnEP bTEP = 2µ0nEPTEP
+¯B2
+,
+(51)
+which is the pressure normalization used by the fluid solver. The signed orbit parameter is
+ρ∗= mEPVA
+qEP ¯B ¯L .
+(52)
+It retains the charge sign, whereas the Larmor radius in Eq. (34) is non-negative.
+B
+Field-aligned coordinates
+The coordinate convention follows the BOUT++ field-aligned formulation [15]. The expressions
+below refer to the prescribed axisymmetric equilibrium.
+B.1
+Coordinate map and equilibrium field
+Let ψp be the poloidal magnetic flux in the convention |∇ψp| = R|Bpol|, θ a periodic poloidal
+coordinate and φ the physical toroidal angle. In the orthogonal flux-coordinate representation, the
+poloidal arc-length element is dℓpol = hθ dθ, where hθ > 0. The signed poloidal and toroidal field
+components are denoted by Bpol and Btor, and B2
+0 = B2
+pol + B2
+tor. The local field-line pitch and its
+accumulated toroidal angle are
+ν(ψp, θ) = B0 · ∇φ
+B0 · ∇θ = Btorhθ
+BpolR ,
+(53)
+χ(ψp, θ) =
+Z θ
+θ0
+ν(ψp, θ′) dθ′.
+(54)
+Thus ν = dφ/dθ along an equilibrium field line. The coordinate θ parametrizes a poloidal circuit;
+uniform computational spacing in θ does not require uniform spacing in the geometric poloidal
+angle.
+With σ = Bpol/|Bpol|, the field-aligned coordinates are
+x = σ(ψp −ψp0),
+y = θ,
+z = σ
+
+φ −χ(ψp, θ)
+
+.
+(55)
+Here ψp0 and θ0 are reference values, and σ is constant within the coordinate patch. The radial
+coordinate increases outwards. The equilibrium flux ψp is distinct from the evolved magnetic
+perturbation ψ in section 2.
+13
+
+
+For ui = (x, y, z), define the coordinate basis and reciprocal basis by ei = ∂r/∂ui and ei = ∇ui.
+The equilibrium field has the Clebsch representation
+B0 = ∇z × ∇x = ey
+J ,
+J −1 = (∇x × ∇y) · ∇z = Bpol
+hθ
+.
+(56)
+The Jacobian J = hθ/Bpol is signed in the y = θ convention. Physical volumes use
+dV = |J | dx dy dz.
+(57)
+For Bpol < 0, reversing the poloidal coordinate to η = σθ gives the equivalent right-handed
+representation with positive Jacobian hθ/|Bpol|. The formulas here retain y = θ and its signed
+Jacobian.
+B.2
+Metric and differential operators
+The integrated local shear is
+I(ψp, θ) = ∂χ
+∂ψp
+=
+Z θ
+θ0
+∂ν(ψp, θ′)
+∂ψp
+dθ′.
+(58)
+The covariant and contravariant metrics are gij = ei · ej and gij = ∇ui · ∇uj, with gikgkj = δ j
+i .
+For the orthogonal flux-coordinate construction used above,
+gij =
+
+
+I2R2 + (RBpol)−2
+σIνR2
+IR2
+σIνR2
+J 2B2
+0
+σνR2
+IR2
+σνR2
+R2
+
+,
+(59)
+and
+gij =
+
+
+
+
+(RBpol)2
+0
+−I(RBpol)2
+0
+h−2
+θ
+−σνh−2
+θ
+−I(RBpol)2
+−σνh−2
+θ
+I2(RBpol)2 +
+B2
+0
+(RBpol)2
+
+
+
+.
+(60)
+In particular, det(gij) = J 2. The off-diagonal entries describe the non-orthogonality introduced by
+following the equilibrium field.
+A vector is represented as V = V iei = Vi∇ui, where Vi = gijV j; repeated indices are summed.
+For a scalar Q,
+∇Q = (∂iQ)∇ui,
+∇· V = 1
+J ∂i(J V i),
+∂i ≡
+∂
+∂ui .
+(61)
+Equation (56) then gives the equilibrium parallel derivative and parallel divergence,
+∂∥0Q = b · ∇Q =
+1
+J B0
+∂Q
+∂y ,
+∇· (Qb) = B0 ∂∥0
+ Q
+B0
+
+.
+(62)
+Thus a field-aligned mesh places the equilibrium parallel derivative along one coordinate direction
+while retaining the geometry in its metric factors. The geometrical perpendicular operator can be
+written in divergence form as
+∇· ∇⊥Q = 1
+J ∂i
+
+J
+ gij −bibj
+∂jQ
+
+,
+bi =
+δ i
+y
+J B0
+.
+(63)
+For particles, the coordinate rates are ˙ui = ˙X · ∇ui. The velocity v∥= ˙X · b associated with
+parallel motion is therefore distinct from a coordinate rate such as ˙y.
+B.3
+Shifted metric and twist-shift periodicity
+The accumulated pitch also defines the toroidal coordinate used in a locally shifted representation,
+zs = z + σχ = σφ,
+zShift = σχ,
+I = ∂zShift
+∂x
+.
+(64)
+The corresponding chain rule is
+∂
+∂x
+
+y,z
+=
+∂
+∂x
+
+y,zs
++ I ∂
+∂zs
+,
+∂
+∂y
+
+x,z
+= ∂
+∂y
+
+x,zs
++ σν ∂
+∂zs
+.
+(65)
+14
+
+
+Shifted-metric radial stencils compare neighbouring radial points after the appropriate toroidal
+shifts. This removes the accumulated coordinate shear from the local radial basis while retaining
+field-line connectivity through the shifts. It does not impose vanishing physical magnetic shear.
+For a closed flux surface, define the signed safety factor and the net toroidal shift by
+q(ψp) = 1
+2π
+Z θ0+2π
+θ0
+ν(ψp, θ) dθ,
+∆z(ψp) = 2πσq(ψp).
+(66)
+The quantity ∆z is the change in zShift over a poloidal circuit, corresponding to ShiftAngle.
+Physical periodicity at fixed toroidal angle becomes the twist-shift condition
+Q(x, y + 2π, z) = Q(x, y, z + ∆z),
+(67)
+with toroidal arguments taken modulo the simulated toroidal period. This condition connects the
+two ends of a field-aligned poloidal domain.
+Finally, the physical toroidal angle is recovered from
+φ = σz + χ(ψp, θ).
+(68)
+This inverse map defines fixed-φ sections for mode analysis and preserves the physical toroidal
+angle when a marker is mapped between poloidal positions. Scalar fields follow the coordinate map,
+whereas vector components must also transform with their basis. The same distinction applies to
+field gathering, pressure deposition and particle motion.
+C
+Numerical implementation
+C.1
+Field gathering and marker integration
+Markers are stored in the field-aligned coordinates of Appendix B. An optional loading buffer
+leaves Nbuffer radial grid layers empty at each radial boundary at initialization. The mesh is
+partitioned along x and y, and each marker is assigned to the MPI rank containing its gyrocenter.
+Field gathering and pressure deposition use all in-domain points of the four-point Larmor ring,
+including points on neighboring ranks. At the poloidal twist-shift boundary, the toroidal shift is
+applied at each radial node before interpolation. At a physical radial boundary, each of the
+Nvalid > 0 retained ring points receives weight 1/Nvalid. If all four points fall outside the domain,
+pressure is deposited at the gyrocenter. In each case the deposition weights sum to unity, giving
+the volume-integrated parallel pressure in Eq. (42). The same identity holds for the perpendicular
+pressure with µpB0(Xp) in place of mEPv2
+∥p.
+At each marker, the equilibrium fields and their gradients are evaluated from the same local
+interpolation polynomials. Derivatives and vector components are expressed in a common local
+basis, and the interpolated field direction is normalized using the local metric. Torsion follows from
+Eq. (9). The perturbation fields are reconstructed from the A∥and ϕ used by the fluid solver.
+Markers advance in frozen mesh fields using either explicit fourth-order Runge–Kutta
+integration with a optional second-order one. Limits on coordinate displacement and velocity
+change determine the particle sub-step, with the final sub-step shortened to reach the coupling
+time. At each integration stage, the gyro-ring positions, interpolated fields and gyrocenter
+characteristics are evaluated at the current marker state.
+C.2
+Time coupling between the fluid and energetic particles
+For the prescribed time-independent equilibrium, let u = (Y, Z) denote the fluid and marker states
+and D(Y, Z) the deposited EP pressure response. The coupled equations and the vector fields for
+their two sub-steps are
+˙Y = a(Y, Z) ≡F
+ Y, D(Y, Z)
+
+,
+˙Z = b(Y, Z) ≡G(Y, Z),
+(69)
+A(u) = (a, 0),
+B(u) = (0, b).
+(70)
+During the fluid sub-step A, PVODE advances Y implicitly with marker coordinates, weights and
+event counters fixed. Any dependence of D on the trial fluid state is evaluated at each
+right-hand-side call. During the particle sub-step B, the particles sample the frozen fields as
+described in Appendix C.1. The inductive electric field is evaluated from the Ohm’s law equation
+right-hand side at that field state.
+15
+
+
+200
+400
+600
+800
+TEP / keV
+20
+25
+30
+35
+γ/103 s−1
+(a)
+Strang
+Lie
+200
+400
+600
+800
+TEP / keV
+4.0
+4.2
+4.4
+ω/105 rad s−1
+(b)
+Figure 8. (a) Linear growth rate γ and (b) mode frequency ω of the n = 6 TAE as functions of EP temperature
+TEP. Black triangles denote Strang splitting and red squares denote Lie splitting
+Let Φτ
+X denote the flow of the vector field X over time τ. For a coupling interval h, the Lie [33]
+and Strang [34] updates are
+Lh = Φh
+B ◦Φh
+A,
+Sh = Φh/2
+A
+◦Φh
+B ◦Φh/2
+A .
+(71)
+In the Lie update, particles sample the endpoint fluid fields, and the pressure deposited at the end
+of the macro-step enters the next fluid advance. The linear benchmarks use this endpoint ordering
+with accepted-step coupling. In the Strang update, particles sample the fields from the first fluid
+half-step, and the updated pressure enters the second fluid half-step.
+PVODE may step beyond a requested coupling time and interpolate back to it. Before changing
+the particle response, the synchronized solver restarts its multi-step history from that endpoint.
+Only the particle sub-step advances the markers. Diagnostics and restart files use committed states
+satisfying
+tfluid = tPVODE = tparticles.
+(72)
+The output interval, coupling interval and particle sub-step are set independently.
+For exact subflows, define the local splitting error as the split state minus the coupled state
+after one macro-step from u. With [A, B] = B′A −A′B, where primes denote derivatives with
+respect to u, the two errors are
+Lh(u) −Φh
+A+B(u) = h2
+2 [A, B](u) + O(h3) = h2
+2
+−(∂Za) b
+(∂Y b) a
+
+u
++ O(h3),
+(73)
+Sh(u) −Φh
+A+B(u) = −h3
+24
+ [A, [A, B]] + 2[B, [A, B]]
+
+(u) + O(h4).
+(74)
+The two components of the leading Lie error arise from the lag in pressure feedback to the fluid
+and the use of endpoint fields for particle motion. The symmetric Strang update cancels this term.
+The leading local splitting error is O(h2) for Lie splitting and O(h3) for Strang splitting. Over a
+fixed physical time T, these errors accumulate over T/h macro-steps, giving global state errors of
+O(h) and O(h2), respectively, for smooth, stable evolution with sufficiently accurate sub-steps.
+This order analysis applies between discrete loss or recycling events. For nonlinear studies of
+resonant trapping and EP redistribution, the midpoint coupling is preferable for resolving the
+particle–wave phase. Its accuracy can be assessed by varying h and comparing EP power transfer
+and the amplitude and timing of mode saturation.
+BOUT++-K supports both Lie and Strang splitting for the fluid–kinetic coupling. To compare
+the two schemes, we repeated the energetic-particle temperature scan for the n = 6 TAE in the
+ITPA equilibrium described in Section 6. Fig. 8 shows that the two schemes give nearly identical
+linear growth rates and mode frequencies over the range 200–800 keV. Both predict peak growth
+near 500 keV and a mode frequency that increases throughout the scan. In these simulations,
+Strang splitting required more wall-clock time than Lie splitting with all other parameters fixed.
+However, for future nonlinear simulations, we prefer Strang splitting.
+16
+
+
+References
+[1] Nikolai N Gorelenkov, SD Pinches, and K Toi. Energetic particle physics in fusion research in
+preparation for burning plasma experiments. Nuclear Fusion, 54(12):125001, 2014.
+[2] Liu Chen and Fulvio Zonca. Physics of Alfv´en waves and energetic particles in burning
+plasmas. Rev. Mod. Phys, 88(1):015008, 2016.
+[3] MA Van Zeeland, WW Heidbrink, RK Fisher, Manuel Garc´ıa Mu˜noz, GJ Kramer, DC Pace,
+RB White, S Aekaeslompolo, ME Austin, JE Boom, et al. Measurements and modeling of
+Alfv´en eigenmode induced fast ion transport and loss in DIII-D and ASDEX Upgrade. Physics
+of Plasmas, 18(5), 2011.
+[4] C. Collins, William W. Heidbrink, Max E. Austin, Gerrit Kramer, D. C. Pace, C. C. Petty,
+L. Stagner, M. A. Van Zeeland, Roscoe B. White, Y. B. Zhu, and DIII-D team. Observation of
+Critical-Gradient behavior in Alfv´en-Eigenmode-Induced Fast-Ion transport. Physical Review
+Letters, 116(9):095001, 2016.
+[5] HL Berk, DN Borba, BN Breizman, SD Pinches, and SE Sharapov. Theoretical interpretation
+of Alfv´en cascades in tokamaks with nonmonotonic q profiles. Physical Review Letters,
+87(18):185002, 2001.
+[6] BN Breizman, HL Berk, MS Pekker, SD Pinches, and SE Sharapov. Theory of Alfv´en
+eigenmodes in shear reversed plasmas. Physics of Plasmas, 10(9):3649–3660, 2003.
+[7] C. Z. Cheng and M. S. Chance. Low-n shear Alfv´en spectra in axisymmetric toroidal plasmas.
+The Physics of Fluids, 29(11):3695–3701, 1986.
+[8] W. Park, Scott Parker, Hamid Biglari, M. S. Chance, L. Chen, C. Z. Cheng, T. S. Hahm,
+W. W. Lee, Russel Kulsrud, Donald A. Monticello, Linda E. Sugiyama, and Roscoe B. White.
+Three-dimensional hybrid gyrokinetic-magnetohydrodynamics simulation. Physics of Fluids B
+Plasma Physics, 4(7):2033–2037, 1992.
+[9] S. Briguglio, G. Vlad, F. Zonca, and C. Kar. Hybrid magnetohydrodynamic-gyrokinetic
+simulation of toroidal Alfv´en modes. Physics of Plasmas, 2(10):3711–3723, 1995.
+[10] G. Y. Fu, W. Park, Henry R. Strauss, Joshua Breslau, J. Chen, S.C. Jardin, and Linda E.
+Sugiyama. Global hybrid simulations of energetic particle effects on the n=1 mode in
+tokamaks: Internal kink and fishbone instability. Physics of Plasmas, 13(5), 2006.
+[11] Chang Liu, Stephen C Jardin, Hong Qin, Jianyuan Xiao, Nathaniel M Ferraro, and Joshua
+Breslau. Hybrid simulation of energetic particles interacting with magnetohydrodynamics
+using a slow manifold algorithm and GPU acceleration. Computer Physics Communications,
+275:108313, 2022.
+[12] Timo Jos Bogaarts, M. Hoelzl, G. T. A. Huijsmans, Xin Wang, and JOREK Team.
+Development and application of a hybrid MHD-kinetic model in JOREK. Physics of Plasmas,
+29(12), 2022.
+[13] ZY Liu, PY Jiang, SY Liu, LL Zhang, and GY Fu. Development of a gyrokinetic-MHD
+energetic particle simulation code. ii. linear simulations of Alfv´en eigenmodes driven by
+energetic particles. Physics of Plasmas, 31(7), 2024.
+[14] SY Liu, PY Jiang, and GY Fu. cuGMEC: A high-performance code for gyrokinetic-MHD
+hybrid simulation on GPUs with CUDA C++. Computer Physics Communications, page
+110249, 2026.
+[15] BD Dudson, MV Umansky, XQ Xu, PB Snyder, and HR Wilson. BOUT++: A framework for
+parallel plasma fluid simulations. Computer Physics Communications, 180(9):1467–1480, 2009.
+[16] XQ Xu, B Dudson, PB Snyder, MV Umansky, and H Wilson. Nonlinear simulations of
+peeling-ballooning modes with anomalous electron viscosity and their role in edge localized
+mode crashes. Physical Review Letters, 105(17):175005, 2010.
+[17] BD Dudson, XQ Xu, MV Umansky, HR Wilson, and PB Snyder. Simulation of edge localized
+modes using BOUT++. Plasma Physics and Controlled Fusion, 53(5):054005, 2011.
+17
+
+
+[18] Xiaotao Xiao, Xueqiao Xu, and Bin Gui. Impurity migration pattern simulated by test
+particle module under BOUT++ framework. Communications in Computational Physics,
+26(3):913–927, 2019.
+[19] J. Gald´on-Quiroga, M. Garc´ıa-Mu˜noz, K. G. McClements, M. Nocente, M. Hoelzl, A. S.
+Jacobsen, F. Orain, J. F. Rivero-Rodr´ıguez, M. Salewski, L. Sanchis-Sanchez, W. Suttrop,
+E. Viezzer, the ASDEX Upgrade Team, and the Eurofusion MST1 Team. Beam-Ion
+acceleration during edge localized modes in the ASDEX upgrade tokamak. Physical Review
+Letters, 121(2):025002, 2018.
+[20] J. Dom´ınguez-Palacios, S. Futatani, M. Garc´ıa-Mu˜noz, A. Jansen van Vuuren, E. Viezzer,
+J. Gonzalez-Martin, M. Toscano-Jimenez, P. Oyola, Y. Todo, Y. Suzuki, L. Sanchis-Sanchez,
+J. Rueda-Rueda, J. Gald´on-Quiroga, J. Hidalgo-Salaverri, H. Chen, J. F. Rivero-Rodr´ıguez,
+Lina Velarde, the ASDEX Upgrade Team, Edoardo Alessi, and Martin Balden. Effect of
+energetic ions on edge-localized modes in tokamak plasmas. Nature Physics, 21(1):43–51, 2025.
+[21] Sam Taimourzadeh, Eric M. Bass, Y. Chen, C. Collins, N. N. Gorelenkov, Axel K¨onies, Zhixin
+Lu, Donald A. Spong, Y. Todo, Max E. Austin, Jian Bao, A. Biancalani, Matthias Borchardt,
+A. Bottino, William W. Heidbrink, Ralf Kleiber, Zhihong Lin, A. Mishchenko, L. Shi, and
+Yuanyuan Zhu. Verification and validation of integrated simulation of energetic particles in
+fusion plasmas. Nuclear Fusion, 59(6):066006, 2019.
+[22] J. Bao, W.L. Zhang, D. Li, Z. Lin, G. Dong, C. Liu, H.S. Xie, G. Meng, J.Y. Cheng, C. Dong,
+and J.T. Cao. Mas: a versatile landau-fluid eigenvalue code for plasma stability analysis in
+general geometry. Nuclear Fusion, 63(7):076021, jun 2023.
+[23] Axel K¨onies, S Briguglio, N Gorelenkov, T Feh´er, M Isaev, Ph Lauber, Alexey Mishchenko,
+Donald A Spong, Yasushi Todo, Wilfred A Cooper, et al. Benchmark of gyrokinetic, kinetic
+MHD and gyrofluid codes for the linear calculation of fast particle driven tae dynamics.
+Nuclear Fusion, 58(12):126027, 2018.
+[24] R. D. Hazeltine and J. D. Meiss. Plasma Confinement. Dover Publications, 2003.
+[25] J Bao, WL Zhang, D Li, and Z Lin. Effects of plasma diamagnetic drift on Alfv´en continua
+and discrete eigenmodes in tokamaks. Journal of Fusion Energy, 39(6):382–389, 2020.
+[26] Y. Zhang, Zhibin Guo, X. Q. Xu, and Jun Chen. Edge state selection by modulating e × b
+shearing profile in toroidally confined plasmas. Physics of Plasmas, 2019.
+[27] Ben Zhu, Haruki Seto, Xue-qiao Xu, and Masatoshi Yagi. Drift reduced landau fluid model for
+magnetized plasma turbulence simulations in BOUT++ framework. Computer Physics
+Communications, 267:108079, 2021.
+[28] L Chen, Y Lin, X Y Wang, and J Bao. A new particle simulation scheme using
+electromagnetic fields. Plasma Physics and Controlled Fusion, 61(3):035004, jan 2019.
+[29] XQ Xu, PW Xi, A Dimits, Ilon Joseph, MV Umansky, TY Xia, B Gui, SS Kim, GY Park,
+T Rhee, et al. Gyro-fluid and two-fluid theory and simulations of edge-localized-modes.
+Physics of Plasmas, 20(5), 2013.
+[30] PW Xi, XQ Xu, TY Xia, WM Nevins, and SS Kim. Impact of a large density gradient on
+linear and nonlinear edge-localized mode simulations. Nuclear Fusion, 53(11):113020, 2013.
+[31] H. Che, J. F. Drake, and Marc Swisdak. A current filamentation mechanism for breaking
+magnetic field lines during reconnection. Nature, 474(7350):184–187, 2011.
+[32] Jiangyi Li and Xueqiao Xu. Impact of impurities on peeling–ballooning modes and turbulence
+in tokamak plasmas. Plasma Physics and Controlled Fusion, 68(3):035013, 2026.
+[33] Hale Freeman Trotter. On the product of Semi-Groups of operators. Proceedings of the
+American Mathematical Society, 10(4):545, 1959.
+[34] Gilbert Strang. On the construction and comparison of difference schemes. SIAM Journal on
+Numerical Analysis, 5(3):506–517, 1968.
+18

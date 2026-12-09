@@ -1,0 +1,57 @@
+{
+  "date": "20261209",
+  "date_label": "",
+  "generated_at": "2026-12-09 04:52:34 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.10417v1",
+      "route": "202612/09/2612.10417v1-bout-k-a-kinetic--fluid-hybrid-extension-of-bout",
+      "title": "BOUT++-K: A kinetic--fluid hybrid extension of BOUT++",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "回旋动理学-流体混合代码并在DIII-D上验证",
+      "first_seen_at": "2026-12-09 04:52:34 UTC",
+      "updated_at": "2026-12-09 04:52:34 UTC"
+    },
+    {
+      "paper_id": "2612.09135v1",
+      "route": "202612/09/2612.09135v1-gyroradius-selective-turbulent-screening-of-impurities",
+      "title": "Gyroradius-selective turbulent screening of impurities",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "湍流E×B杂质输运的非线性回旋动理学模拟",
+      "first_seen_at": "2026-12-09 04:52:34 UTC",
+      "updated_at": "2026-12-09 04:52:34 UTC"
+    },
+    {
+      "paper_id": "2612.09728v1",
+      "route": "202612/09/2612.09728v1-plasmaflow-data-driven-simulation-of-tokamak-plasma-diagnostics",
+      "title": "PLASMAFLOW: Data-driven simulation of tokamak plasma diagnostics",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "tokamak-phys"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "基于机器学习的托卡马克ELM诊断模拟器",
+      "first_seen_at": "2026-12-09 04:52:34 UTC",
+      "updated_at": "2026-12-09 04:52:34 UTC"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-09T04:52:24.552001+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 3,
+    "quick_skim_target": 11,
+    "quick_selected": 3
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.10417v1",
+      "source": "arxiv",
+      "title": "BOUT++-K: A kinetic--fluid hybrid extension of BOUT++",
+      "abstract": "We present BOUT++-K, a hybrid extension of BOUT++ that couples a gyrokinetic description of energetic particles to a reduced two-fluid model of the bulk plasma. A $δf$ particle-in-cell module advances energetic particles in the evolving electromagnetic fields and deposits the parallel and perpendicular energetic particle pressure perturbations on the shared field-aligned mesh. The pressure perturbations feed back on the bulk plasma via the vorticity equation. Single particle tests reproduce the orbits characteristics of passing and trapped particles. Markers are recycled at both radial boundary, resetting weight to be zero. We also benchmark linear simulations of reversed-shear Alfvén eigenmodes (RSAEs) using the equilibrium from DIII-D discharge #159243 at $805\\,\\mathrm{ms}$. For toroidal Alfvén eigenmodes (TAEs), we perform linear simulations using the International Tokamak Physics Activity (ITPA) equilibrium. The results for both instabilities agree well with those from other codes, supporting the capability of BOUT++-K for Alfvén eigenmode studies and as a baseline for BOUT++ hybrid simulation development.",
+      "authors": [
+        "Kaixuan Fan",
+        "Chang Liu",
+        "Xueqiao Xu",
+        "Yang Chen",
+        "Jian Bao",
+        "Yao Zhou",
+        "Yanlong Li",
+        "Tianyang Xia"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-12-07T06:20:25+00:00",
+      "link": "https://arxiv.org/pdf/2612.10417v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 7.0,
+      "llm_evidence_en": "gyrokinetic-fluid hybrid code benchmarked on DIII-D for tokamak plasmas",
+      "llm_evidence_cn": "回旋动理学-流体混合代码并在DIII-D上验证",
+      "llm_evidence": "回旋动理学-流体混合代码并在DIII-D上验证",
+      "canonical_evidence": "回旋动理学-流体混合代码并在DIII-D上验证",
+      "llm_tldr_en": "A hybrid code couples gyrokinetic energetic particles to a reduced two-fluid bulk plasma, benchmarked against DIII-D reversed-shear Alfven eigenmodes, enabling kinetic-fluid tokamak modeling.",
+      "llm_tldr_cn": "现有回旋动理学与流体模型难以兼顾高能粒子动力学与宏观等离子体演化。作者提出BOUT++-K混合框架，用δf粒子模拟高能粒子并将压强扰动反馈到双流体体等离子体。单粒子轨道测试与DIII-D放电的反剪切阿尔芬本征模线性基准验证了实现正确性。该代码为托卡马克动理学-流体集成建模提供了可复用的开源工具。",
+      "llm_tldr": "现有回旋动理学与流体模型难以兼顾高能粒子动力学与宏观等离子体演化。作者提出BOUT++-K混合框架，用δf粒子模拟高能粒子并将压强扰动反馈到双流体体等离子体。单粒子轨道测试与DIII-D放电的反剪切阿尔芬本征模线性基准验证了实现正确性。该代码为托卡马克动理学-流体集成建模提供了可复用的开源工具。",
+      "llm_title_zh": "BOUT++-K：BOUT++的动理学-流体混合扩展",
+      "llm_motivation_cn": "现有流体代码难以自洽刻画高能粒子对托卡马克等离子体稳定性的动理学影响。",
+      "llm_method_cn": "将δf粒子模拟的高能粒子回旋动理学模块与约化双流体模型通过涡量方程耦合，并做边界粒子回收。",
+      "llm_result_cn": "单粒子轨道测试复现通行与捕获粒子特征，线性基准再现DIII-D反剪切阿尔芬本征模。",
+      "llm_conclusion_cn": "BOUT++-K为托卡马克动理学-流体混合模拟提供了经过基准验证的可扩展平台。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "Locate gyrokinetic and integrated modeling studies with code validation or machine learning acceleration for reactor relevant tokamak scenarios.",
+      "matched_requirement_id": "req-10",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "7"
+    },
+    {
+      "id": "2612.09135v1",
+      "source": "arxiv",
+      "title": "Gyroradius-selective turbulent screening of impurities",
+      "abstract": "Gyroaveraged turbulent E$\\times$B advection is found to reduce the accumulation of impurities. It lowers the impurity peaking factor, producing a minimum for impurities with a particular value of the thermal Larmor radius. The reduction in the peaking factor strengthens when the ion temperature gradient increases and can yield flat or hollow impurity density profiles. Both nonlinear gyrokinetic and tracer particle simulations link this behavior to finite-Larmor-radius modifications to the turbulent E$\\times$B drift of the impurities. At small Larmor radii, particles sample short-scale turbulence, with clusters of trajectory loops associated with rapid velocity decorrelation. At larger radii, gyroaveraging weakens these structures, bringing the velocity correlations closer to the quasilinear prediction. Thermal averaging of this response favors outward transport driven by the temperature gradient, reducing impurity peaking. This thermodiffusive screening is most effective for a particular value of the impurity thermal gyroradius, providing an explanation for the peaking-factor minimum.",
+      "authors": [
+        "J. Dominski",
+        "F. I. Parra",
+        "T. Adkins",
+        "T. Barbui",
+        "L. F. Delgado",
+        "P. Maget",
+        "P. Manas"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-12-05T19:33:06+00:00",
+      "link": "https://arxiv.org/pdf/2612.09135v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "nonlinear gyrokinetic simulation of turbulent E×B impurity transport",
+      "llm_evidence_cn": "湍流E×B杂质输运的非线性回旋动理学模拟",
+      "llm_evidence": "湍流E×B杂质输运的非线性回旋动理学模拟",
+      "canonical_evidence": "湍流E×B杂质输运的非线性回旋动理学模拟",
+      "llm_tldr_en": "Nonlinear gyrokinetic and tracer simulations show gyroaveraged turbulent E×B advection reduces impurity peaking via finite-Larmor-radius effects on drift and velocity decorrelation.",
+      "llm_tldr_cn": "杂质在等离子体芯部积累是磁约束聚变面临的问题，湍流输运对其影响尚需厘清。作者采用非线性回旋动理学与示踪粒子模拟，研究回旋平均后的湍流E×B对流如何改变杂质聚集。结果显示该效应降低杂质峰化因子，并在特定热拉莫尔半径处出现极小值，且随离子温度梯度增强而更明显。有限拉莫尔半径修正湍流漂移与速度去相关是机制根源，为杂质输运控制提供依据。",
+      "llm_tldr": "杂质在等离子体芯部积累是磁约束聚变面临的问题，湍流输运对其影响尚需厘清。作者采用非线性回旋动理学与示踪粒子模拟，研究回旋平均后的湍流E×B对流如何改变杂质聚集。结果显示该效应降低杂质峰化因子，并在特定热拉莫尔半径处出现极小值，且随离子温度梯度增强而更明显。有限拉莫尔半径修正湍流漂移与速度去相关是机制根源，为杂质输运控制提供依据。",
+      "llm_title_zh": "回旋半径选择性的湍流杂质屏蔽",
+      "llm_motivation_cn": "杂质在芯部积累影响聚变性能，需要理解湍流E×B输运对杂质分布的调控机制。",
+      "llm_method_cn": "采用非线性回旋动理学模拟与示踪粒子模拟，考察有限拉莫尔半径对杂质湍流漂移的影响。",
+      "llm_result_cn": "回旋平均降低杂质峰化因子，并在特定热拉莫尔半径处形成极小，离子温度梯度增大时更显著。",
+      "llm_conclusion_cn": "有限拉莫尔半径导致的湍流漂移修正与速度去相关可抑制杂质积累，为输运控制提供依据。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "gyrokinetic simulation of turbulent transport in tokamak pedestal and core plasmas",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.09728v1",
+      "source": "arxiv",
+      "title": "PLASMAFLOW: Data-driven simulation of tokamak plasma diagnostics",
+      "abstract": "Simulators of fusion reactors can support the search for plasma control strategies. They must be able to predict Edge Localized Modes (ELMs): instability events that come with the planned operating regime, but can damage reactor components. Physics-based simulation of ELMs is computationally demanding, so we develop a data-driven simulator of tokamak diagnostics, trained on experimental data from TCV. ELM timing cannot be reliably predicted from the available conditioning information, and a timing-oracle experiment shows that this, not model capacity, prevents deterministic predictors from producing ELM peaks. We address this with PlasmaFlow, a Flow Matching model on a U-Net backbone that autoregressively samples five diagnostic channels, conditioned on a history window and three actuator covariates. We introduce timing-tolerant ELM metrics and show that PlasmaFlow reproduces the ELM peaks that deterministic baselines average away, and generates rollouts of full discharges of up to 2.4s without collapse. These results are a baseline toward fast learned plasma simulators, and suggest that generative models suit other domains where transients occur at unpredictable times.",
+      "authors": [
+        "Milan Tresoor",
+        "Mohammadmahdi Mehmanchi",
+        "Simon Martinus Koop",
+        "Vlado Menkovski"
+      ],
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "physics.plasm-ph"
+      ],
+      "published": "2026-12-06T13:45:46+00:00",
+      "link": "https://arxiv.org/pdf/2612.09728v1",
+      "tags": [
+        "keyword:tokamak-phys",
+        "query:tokamak-phys"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "ML flow-matching simulator for tokamak ELM diagnostics",
+      "llm_evidence_cn": "基于机器学习的托卡马克ELM诊断模拟器",
+      "llm_evidence": "基于机器学习的托卡马克ELM诊断模拟器",
+      "canonical_evidence": "基于机器学习的托卡马克ELM诊断模拟器",
+      "llm_tldr_en": "Physics-based ELM simulation is costly, so PlasmaFlow trains a Flow Matching model on TCV data to autoregressively sample diagnostic channels for ELM prediction and control.",
+      "llm_tldr_cn": "基于物理的边界局域模（ELM）模拟计算代价高昂，难以支撑等离子体控制策略研究。作者提出PlasmaFlow，一种基于U-Net主干与流匹配的生成模型，利用TCV实验数据自回归地采样五个诊断通道，并以时间预言实验说明ELM时刻难以确定预测的原因。结果表明限制来自可用条件信息而非模型容量，为数据驱动的ELM诊断模拟与控制提供了新途径。",
+      "llm_tldr": "基于物理的边界局域模（ELM）模拟计算代价高昂，难以支撑等离子体控制策略研究。作者提出PlasmaFlow，一种基于U-Net主干与流匹配的生成模型，利用TCV实验数据自回归地采样五个诊断通道，并以时间预言实验说明ELM时刻难以确定预测的原因。结果表明限制来自可用条件信息而非模型容量，为数据驱动的ELM诊断模拟与控制提供了新途径。",
+      "llm_title_zh": "PLASMAFLOW：托卡马克等离子体诊断的数据驱动模拟",
+      "llm_motivation_cn": "基于物理的ELM模拟计算量大，难以支撑反应堆等离子体控制策略的快速搜索。",
+      "llm_method_cn": "提出PlasmaFlow，一种基于U-Net主干的流匹配生成模型，用TCV数据自回归采样多通道诊断信号。",
+      "llm_result_cn": "时间预言实验显示ELM峰值难以确定预测源于条件信息不足，而非模型容量限制。",
+      "llm_conclusion_cn": "数据驱动的诊断模拟可作为物理模拟的补充，用于托卡马克ELM相关控制研究。",
+      "llm_tags": [
+        "query:tokamak-phys"
+      ],
+      "matched_query_tag": "query:tokamak-phys",
+      "matched_query_text": "Locate gyrokinetic and integrated modeling studies with code validation or machine learning acceleration for reactor relevant tokamak scenarios.",
+      "matched_requirement_id": "req-10",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}
